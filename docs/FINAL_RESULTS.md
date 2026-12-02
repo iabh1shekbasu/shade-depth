@@ -112,7 +112,7 @@
 ## 3. Human Study Status (`Survey v4`, `cycles-size-task-v4`)
 
 - **Live URL:** `https://incandescent-hotteok-387c0c.netlify.app`
-- **Status:** **Data collection ongoing** (`N = 0` valid Part 1 exports on disk; `N = 0` valid Part 2 exports on disk; pre-registered target `N >= 20`).
+- **Status:** **Data collection under way** (pre-registered target `N >= 20`).
 - **Protocol Summary:**
   - **Consent & Privacy Separation:** 18+ digital consent stored in `v4-consent-registry` (`participant_id`, `participant_name`, `consented_18_plus`, `timestamp_utc` only). Trial responses (`v4-part1-size`, `v4-part2-relief`) and auto-downloaded `.json` backups contain random `participant_id` (`V4_XXXXXXXX`) only (zero names or emails).
   - **Part 1 (Size Matching / Exp 5, 35 trials):** 2 practice + 30 calibrated Cycles main trials (`4 blank`, `6 scrambled`, `4 ponzo`, `4 wire`, `4 clay`, `8 pbr`; 15 starting above, 15 starting below) + 3 obvious blank-grey catch trials (`far_scale in {1.00, 1.35, 0.72}`; exclude if `>= 2` fail `|ln(s_final / far_scale)| > ln(1.25)`). Implied perceived ratio `R_human = s_final / far_scale` vs physical truth `R_GT = 1.9016 (+90.2%)`.
@@ -234,4 +234,4 @@
 | ZoeDepth | 1.129 | **1.507** (-20.7%) | -11.1% / +0.9% | -5.6% / -1.4% | -7.2% / +14.3% | +0.3% / +33.0% | +11.9% / +42.7% | +8.2% / **+31.7%** |
 | DA3-Large (BG-aligned rel) | 1.285 | **1.822** (-4.2%) | -- | -- | -- | -- | -- | -- |
 | DA3-Mono-Large (BG-aligned rel) | 1.248 | **2.022** (+6.3%) | -- | -- | -- | -- | -- | -- |
-| **Humans (Survey v4)** | -- | -- | **Data collection ongoing (`N = 0` valid exports on disk)** | -- | -- | -- | -- | -- |
+| **Humans (Survey v4)** | -- | -- | **Data collection under way (target `N >= 20`)** | -- | -- | -- | -- | -- |

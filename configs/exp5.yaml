@@ -1,0 +1,51 @@
+# Experiment 5: Calibrated corridor size scaling and 6-stage realism ladder
+experiment: exp5
+name: exp5_corridors_and_ladder
+hypothesis: emmert_size_constancy
+seed: 42
+
+paths:
+  data_root: "${DATA_ROOT:-data/exp5}"
+  output_root: "${OUT_ROOT:-outputs/exp5}"
+  results_json: "results/exp5_corridors_and_ladder.json"
+  survey_dir: "survey"
+
+rendering:
+  engine: CYCLES
+  blender_version: "4.3.0"
+  resolution: [768, 512]
+  samples: 64
+  smoke_resolution: [384, 256]
+  smoke_samples: 8
+  fov_deg: 52.0
+  camera_loc: [0.0, 0.0, 1.45]
+  camera_look_at: [0.0, 6.0, 0.45]
+  n_corridors: 4
+  ground_truth_depth_ratio_corridors: 1.901
+  ground_truth_depth_ratio_ladder: 1.902
+  ladder_stages:
+    - blank
+    - scrambled
+    - ponzo
+    - wire
+    - clay
+    - pbr
+  n_ladder_stimuli: 30
+
+corridor_models:
+  - depthpro
+  - moge2
+  - metric3d_vitl
+  - zoedepth
+  - da3_large
+  - da3mono_large
+
+ladder_models:
+  - depthpro
+  - moge2
+  - metric3d_vitl
+  - zoedepth
+
+stats:
+  n_bootstrap: 10000
+  ci_level: 0.95

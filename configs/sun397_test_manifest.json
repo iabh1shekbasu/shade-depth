@@ -1,0 +1,214 @@
+[
+ {
+  "id": "c003",
+  "cls": "food court",
+  "io": "indoor",
+  "shard": "test-00003.parquet",
+  "row": 4
+ },
+ {
+  "id": "c020",
+  "cls": "galley",
+  "io": "indoor",
+  "shard": "test-00003.parquet",
+  "row": 391
+ },
+ {
+  "id": "c025",
+  "cls": "game room",
+  "io": "indoor",
+  "shard": "test-00003.parquet",
+  "row": 443
+ },
+ {
+  "id": "c027",
+  "cls": "game room",
+  "io": "indoor",
+  "shard": "test-00003.parquet",
+  "row": 445
+ },
+ {
+  "id": "c032",
+  "cls": "garage indoor",
+  "io": "indoor",
+  "shard": "test-00003.parquet",
+  "row": 493
+ },
+ {
+  "id": "c033",
+  "cls": "garage indoor",
+  "io": "indoor",
+  "shard": "test-00003.parquet",
+  "row": 494
+ },
+ {
+  "id": "c034",
+  "cls": "garage indoor",
+  "io": "indoor",
+  "shard": "test-00003.parquet",
+  "row": 495
+ },
+ {
+  "id": "c059",
+  "cls": "gymnasium indoor",
+  "io": "indoor",
+  "shard": "test-00003.parquet",
+  "row": 1047
+ },
+ {
+  "id": "c074",
+  "cls": "recreation room",
+  "io": "indoor",
+  "shard": "test-00010.parquet",
+  "row": 27
+ },
+ {
+  "id": "c087",
+  "cls": "restaurant",
+  "io": "indoor",
+  "shard": "test-00010.parquet",
+  "row": 223
+ },
+ {
+  "id": "c105",
+  "cls": "riding arena",
+  "io": "indoor",
+  "shard": "test-00010.parquet",
+  "row": 420,
+  "note": "SUN397 class is ambiguous; these two images are covered indoor arenas (checked by eye)"
+ },
+ {
+  "id": "c107",
+  "cls": "riding arena",
+  "io": "indoor",
+  "shard": "test-00010.parquet",
+  "row": 427,
+  "note": "SUN397 class is ambiguous; these two images are covered indoor arenas (checked by eye)"
+ },
+ {
+  "id": "c120",
+  "cls": "ballroom",
+  "io": "indoor",
+  "shard": "test-00010.parquet",
+  "row": 721
+ },
+ {
+  "id": "c122",
+  "cls": "ballroom",
+  "io": "indoor",
+  "shard": "test-00010.parquet",
+  "row": 723
+ },
+ {
+  "id": "c123",
+  "cls": "ballroom",
+  "io": "indoor",
+  "shard": "test-00010.parquet",
+  "row": 724
+ },
+ {
+  "id": "c007",
+  "cls": "forest path",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 196
+ },
+ {
+  "id": "c012",
+  "cls": "forest road",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 263
+ },
+ {
+  "id": "c013",
+  "cls": "forest road",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 264
+ },
+ {
+  "id": "c014",
+  "cls": "forest road",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 265
+ },
+ {
+  "id": "c035",
+  "cls": "gas station",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 591
+ },
+ {
+  "id": "c036",
+  "cls": "gas station",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 593
+ },
+ {
+  "id": "c039",
+  "cls": "gas station",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 597
+ },
+ {
+  "id": "c051",
+  "cls": "golf course",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 892
+ },
+ {
+  "id": "c054",
+  "cls": "golf course",
+  "io": "outdoor",
+  "shard": "test-00003.parquet",
+  "row": 897
+ },
+ {
+  "id": "c079",
+  "cls": "residential neighborhood",
+  "io": "outdoor",
+  "shard": "test-00010.parquet",
+  "row": 74
+ },
+ {
+  "id": "c100",
+  "cls": "rice paddy",
+  "io": "outdoor",
+  "shard": "test-00010.parquet",
+  "row": 370
+ },
+ {
+  "id": "c102",
+  "cls": "rice paddy",
+  "io": "outdoor",
+  "shard": "test-00010.parquet",
+  "row": 377
+ },
+ {
+  "id": "c117",
+  "cls": "runway",
+  "io": "outdoor",
+  "shard": "test-00010.parquet",
+  "row": 674
+ },
+ {
+  "id": "c128",
+  "cls": "sandbar",
+  "io": "outdoor",
+  "shard": "test-00010.parquet",
+  "row": 774
+ },
+ {
+  "id": "c129",
+  "cls": "sandbar",
+  "io": "outdoor",
+  "shard": "test-00010.parquet",
+  "row": 775
+ }
+]

@@ -1,0 +1,19 @@
+model,label,family,sphere_frac,pass_sphere_090,camA_top_acc,camA_bot_acc,camA_flip180,camB_crop_flip180,camB_full_flip180,phi0_deg,r2_cosine
+da2_large,DA-V2-Large,relative,1.0,True,0.95,0.15,0.8,0.4,0.2125,-7.62,0.9692
+da3mono_large,DA3-Mono-Large,relative,1.0,True,0.9125,0.1625,0.775,0.2625,0.1375,5.11,0.966
+moge2_normal,MoGe-2 Normals,normal,1.0,True,0.875,0.1875,0.6875,0.275,0.1818,5.12,0.9829
+da2_large_rotft,DA-V2-L (RotFT),finetuned,1.0,True,0.8375,0.2375,0.625,0.125,0.2375,-5.13,0.9677
+da2_base_rotft,DA-V2-B (RotFT),finetuned,1.0,True,0.8375,0.2625,0.6,0.225,0.375,6.68,0.9079
+da2_base,DA-V2-Base,relative,1.0,True,0.8125,0.2625,0.575,0.35,0.375,15.11,0.9317
+marigold_normals,Marigold Normals,diffusion_normal,0.2014,False,0.7083,0.3417,0.55,0.4625,0.4833,-2.19,0.9546
+lotus_normals,Lotus Normals,diffusion_normal,0.5556,False,0.7792,0.3083,0.5208,0.4083,0.2958,11.88,0.7906
+moge2,MoGe-2,metric,1.0,True,0.7237,0.359,0.4459,0.4,0.3205,5.41,0.8674
+depthpro,Depth Pro,metric,0.4792,False,0.6875,0.325,0.4375,0.3125,0.25,8.53,0.9526
+metric3d_vitl,Metric3D v2,metric,1.0,True,0.65,0.375,0.35,0.275,0.1875,-7.02,0.955
+dsine,DSINE,normal,1.0,True,0.475,0.4625,0.3375,0.425,0.3625,-2.27,0.6775
+dpt_large,DPT-Large,relative,0.9167,True,0.5375,0.4125,0.325,0.325,0.3875,5.88,0.8389
+da2_small_rotft,DA-V2-S (RotFT),finetuned,1.0,True,0.7125,0.3875,0.325,0.3625,0.4211,-14.39,0.9714
+marigold,Marigold (ens=10),diffusion,0.3889,False,0.6667,0.4208,0.3208,0.1,0.0875,-24.0,0.8864
+zoedepth,ZoeDepth,metric,0.0,False,0.6875,0.3875,0.3,0.075,0.625,0.84,0.9895
+da2_small,DA-V2-Small,relative,1.0,True,0.6375,0.35,0.2875,0.3875,0.425,-4.45,0.9538
+da3_large,DA3-Large,relative,0.9583,True,0.5125,0.4375,0.275,0.2625,0.275,-96.42,0.2636

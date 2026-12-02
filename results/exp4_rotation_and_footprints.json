@@ -1,0 +1,636 @@
+{
+  "experiment": "exp4_rotation_and_footprints",
+  "hypothesis": "H2",
+  "n_sun397_test": 30,
+  "n_relief_scenes": 40,
+  "cropped_rescue_split": {
+    "camA": 48.6,
+    "cropB": 33.6,
+    "fullB": 28.6,
+    "local_oblique_pct": 75.0,
+    "horizon_pct": 25.0
+  },
+  "sun397_models": [
+    {
+      "model": "da2_small",
+      "label": "DA-V2-Small",
+      "protocol": "10k steps, batch 16, 3 seeds",
+      "params": "24.8M",
+      "err180_base": 0.2886,
+      "err180_ft": 0.1302,
+      "upright_r": 0.9955,
+      "pooled_shift180": -12.81,
+      "seed_shifts": [
+        -11.025553951500797,
+        -15.511328667210904,
+        -11.89032398453844
+      ],
+      "med_abs_shift": 29.84,
+      "photos_gt_90": [
+        1,
+        0,
+        0
+      ],
+      "scene_share": 0.3191,
+      "pass_90_bar": "0/3"
+    },
+    {
+      "model": "da2_base",
+      "label": "DA-V2-Base",
+      "protocol": "10k steps, batch 16, 3 seeds",
+      "params": "97.5M",
+      "err180_base": 0.2449,
+      "err180_ft": 0.1095,
+      "upright_r": 0.9961,
+      "pooled_shift180": -8.68,
+      "seed_shifts": [
+        -7.06742620159406,
+        -18.51040168060436,
+        -0.48556849689924775
+      ],
+      "med_abs_shift": 22.5,
+      "photos_gt_90": [
+        2,
+        3,
+        1
+      ],
+      "scene_share": 0.2688,
+      "pass_90_bar": "0/3"
+    },
+    {
+      "model": "da2_large",
+      "label": "DA-V2-Large",
+      "protocol": "10k steps, batch 16, 3 seeds",
+      "params": "335.3M",
+      "err180_base": 0.2386,
+      "err180_ft": 0.0906,
+      "upright_r": 0.997,
+      "pooled_shift180": 0.74,
+      "seed_shifts": [
+        4.105824272051024,
+        -5.556994128824613,
+        3.6694130109354717
+      ],
+      "med_abs_shift": 18.35,
+      "photos_gt_90": [
+        0,
+        0,
+        0
+      ],
+      "scene_share": 0.2691,
+      "pass_90_bar": "0/3"
+    },
+    {
+      "model": "da3_large",
+      "label": "DA3-Large",
+      "protocol": "Zero-shot",
+      "params": "410.9M",
+      "upright_r": 1.0,
+      "pooled_shift180": -13.9,
+      "pooled_shift180_ci": [
+        -25.04,
+        -2.87
+      ],
+      "med_abs_shift": 18.17,
+      "scene_share": 0.1412
+    },
+    {
+      "model": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "protocol": "Zero-shot",
+      "params": "334.2M",
+      "upright_r": 1.0,
+      "pooled_shift180": 2.41,
+      "pooled_shift180_ci": [
+        -12.21,
+        15.51
+      ],
+      "med_abs_shift": 20.59,
+      "scene_share": 0.2709
+    }
+  ],
+  "footprint_models": [
+    {
+      "model": "da2_large",
+      "label": "DA-V2-Large",
+      "family": "relative",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.95,
+      "camA_bot_acc": 0.15,
+      "camA_flip180": 0.8,
+      "camA_flip180_ci": [
+        0.6875,
+        0.9
+      ],
+      "camB_crop_flip180": 0.4,
+      "camB_crop_flip180_ci": [
+        0.2625,
+        0.55
+      ],
+      "camB_full_flip180": 0.2125,
+      "camB_full_flip180_ci": [
+        0.1125,
+        0.325
+      ],
+      "phi0_deg": -7.62,
+      "r2_cosine": 0.9692,
+      "sh180_deg": 4.52,
+      "survey_p2_camA_flip": 0.75,
+      "survey_p2_camB_flip": 0.1429
+    },
+    {
+      "model": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "family": "relative",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.9125,
+      "camA_bot_acc": 0.1625,
+      "camA_flip180": 0.775,
+      "camA_flip180_ci": [
+        0.65,
+        0.8875
+      ],
+      "camB_crop_flip180": 0.2625,
+      "camB_crop_flip180_ci": [
+        0.1625,
+        0.375
+      ],
+      "camB_full_flip180": 0.1375,
+      "camB_full_flip180_ci": [
+        0.0625,
+        0.225
+      ],
+      "phi0_deg": 5.11,
+      "r2_cosine": 0.966,
+      "sh180_deg": -5.74,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.0
+    },
+    {
+      "model": "moge2_normal",
+      "label": "MoGe-2 Normals",
+      "family": "normal",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.875,
+      "camA_bot_acc": 0.1875,
+      "camA_flip180": 0.6875,
+      "camA_flip180_ci": [
+        0.5625,
+        0.8
+      ],
+      "camB_crop_flip180": 0.275,
+      "camB_crop_flip180_ci": [
+        0.15,
+        0.4
+      ],
+      "camB_full_flip180": 0.1818,
+      "camB_full_flip180_ci": [
+        0.0909,
+        0.2727
+      ],
+      "phi0_deg": 5.12,
+      "r2_cosine": 0.9829,
+      "sh180_deg": -3.97,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.0
+    },
+    {
+      "model": "da2_large_rotft",
+      "label": "DA-V2-L (RotFT)",
+      "family": "finetuned",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.8375,
+      "camA_bot_acc": 0.2375,
+      "camA_flip180": 0.625,
+      "camA_flip180_ci": [
+        0.4875,
+        0.7625
+      ],
+      "camB_crop_flip180": 0.125,
+      "camB_crop_flip180_ci": [
+        0.05,
+        0.2125
+      ],
+      "camB_full_flip180": 0.2375,
+      "camB_full_flip180_ci": [
+        0.1375,
+        0.35
+      ],
+      "phi0_deg": -5.13,
+      "r2_cosine": 0.9677,
+      "sh180_deg": 2.86,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.25
+    },
+    {
+      "model": "da2_base_rotft",
+      "label": "DA-V2-B (RotFT)",
+      "family": "finetuned",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.8375,
+      "camA_bot_acc": 0.2625,
+      "camA_flip180": 0.6,
+      "camA_flip180_ci": [
+        0.4625,
+        0.7375
+      ],
+      "camB_crop_flip180": 0.225,
+      "camB_crop_flip180_ci": [
+        0.125,
+        0.3375
+      ],
+      "camB_full_flip180": 0.375,
+      "camB_full_flip180_ci": [
+        0.25,
+        0.5
+      ],
+      "phi0_deg": 6.68,
+      "r2_cosine": 0.9079,
+      "sh180_deg": 1.98,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.4286
+    },
+    {
+      "model": "da2_base",
+      "label": "DA-V2-Base",
+      "family": "relative",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.8125,
+      "camA_bot_acc": 0.2625,
+      "camA_flip180": 0.575,
+      "camA_flip180_ci": [
+        0.4375,
+        0.7125
+      ],
+      "camB_crop_flip180": 0.35,
+      "camB_crop_flip180_ci": [
+        0.2375,
+        0.4625
+      ],
+      "camB_full_flip180": 0.375,
+      "camB_full_flip180_ci": [
+        0.2625,
+        0.4875
+      ],
+      "phi0_deg": 15.11,
+      "r2_cosine": 0.9317,
+      "sh180_deg": -5.08,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.4286
+    },
+    {
+      "model": "marigold_normals",
+      "label": "Marigold Normals",
+      "family": "diffusion_normal",
+      "sphere_frac": 0.2014,
+      "pass_sphere_090": false,
+      "camA_top_acc": 0.7083,
+      "camA_bot_acc": 0.3417,
+      "camA_flip180": 0.55,
+      "camA_flip180_ci": [
+        0.4458,
+        0.65
+      ],
+      "camB_crop_flip180": 0.4625,
+      "camB_crop_flip180_ci": [
+        0.3667,
+        0.5542
+      ],
+      "camB_full_flip180": 0.4833,
+      "camB_full_flip180_ci": [
+        0.4042,
+        0.5625
+      ],
+      "phi0_deg": -2.19,
+      "r2_cosine": 0.9546,
+      "sh180_deg": -7.03,
+      "survey_p2_camA_flip": 0.6667,
+      "survey_p2_camB_flip": 0.5833
+    },
+    {
+      "model": "lotus_normals",
+      "label": "Lotus Normals",
+      "family": "diffusion_normal",
+      "sphere_frac": 0.5556,
+      "pass_sphere_090": false,
+      "camA_top_acc": 0.7792,
+      "camA_bot_acc": 0.3083,
+      "camA_flip180": 0.5208,
+      "camA_flip180_ci": [
+        0.4,
+        0.6417
+      ],
+      "camB_crop_flip180": 0.4083,
+      "camB_crop_flip180_ci": [
+        0.3167,
+        0.4958
+      ],
+      "camB_full_flip180": 0.2958,
+      "camB_full_flip180_ci": [
+        0.2042,
+        0.3917
+      ],
+      "phi0_deg": 11.88,
+      "r2_cosine": 0.7906,
+      "sh180_deg": -2.54,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.4583
+    },
+    {
+      "model": "moge2",
+      "label": "MoGe-2",
+      "family": "metric",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.7237,
+      "camA_bot_acc": 0.359,
+      "camA_flip180": 0.4459,
+      "camA_flip180_ci": [
+        0.3108,
+        0.5811
+      ],
+      "camB_crop_flip180": 0.4,
+      "camB_crop_flip180_ci": [
+        0.275,
+        0.525
+      ],
+      "camB_full_flip180": 0.3205,
+      "camB_full_flip180_ci": [
+        0.2051,
+        0.4487
+      ],
+      "phi0_deg": 5.41,
+      "r2_cosine": 0.8674,
+      "sh180_deg": -7.01,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.3333
+    },
+    {
+      "model": "depthpro",
+      "label": "Depth Pro",
+      "family": "metric",
+      "sphere_frac": 0.4792,
+      "pass_sphere_090": false,
+      "camA_top_acc": 0.6875,
+      "camA_bot_acc": 0.325,
+      "camA_flip180": 0.4375,
+      "camA_flip180_ci": [
+        0.3125,
+        0.5625
+      ],
+      "camB_crop_flip180": 0.3125,
+      "camB_crop_flip180_ci": [
+        0.225,
+        0.4
+      ],
+      "camB_full_flip180": 0.25,
+      "camB_full_flip180_ci": [
+        0.1625,
+        0.35
+      ],
+      "phi0_deg": 8.53,
+      "r2_cosine": 0.9526,
+      "sh180_deg": 5.86,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.375
+    },
+    {
+      "model": "metric3d_vitl",
+      "label": "Metric3D v2",
+      "family": "metric",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.65,
+      "camA_bot_acc": 0.375,
+      "camA_flip180": 0.35,
+      "camA_flip180_ci": [
+        0.2125,
+        0.4875
+      ],
+      "camB_crop_flip180": 0.275,
+      "camB_crop_flip180_ci": [
+        0.1625,
+        0.3875
+      ],
+      "camB_full_flip180": 0.1875,
+      "camB_full_flip180_ci": [
+        0.1,
+        0.2875
+      ],
+      "phi0_deg": -7.02,
+      "r2_cosine": 0.955,
+      "sh180_deg": 2.59,
+      "survey_p2_camA_flip": 0.25,
+      "survey_p2_camB_flip": 0.25
+    },
+    {
+      "model": "dsine",
+      "label": "DSINE",
+      "family": "normal",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.475,
+      "camA_bot_acc": 0.4625,
+      "camA_flip180": 0.3375,
+      "camA_flip180_ci": [
+        0.2125,
+        0.475
+      ],
+      "camB_crop_flip180": 0.425,
+      "camB_crop_flip180_ci": [
+        0.325,
+        0.525
+      ],
+      "camB_full_flip180": 0.3625,
+      "camB_full_flip180_ci": [
+        0.25,
+        0.475
+      ],
+      "phi0_deg": -2.27,
+      "r2_cosine": 0.6775,
+      "sh180_deg": null,
+      "survey_p2_camA_flip": 0.5,
+      "survey_p2_camB_flip": 0.375
+    },
+    {
+      "model": "dpt_large",
+      "label": "DPT-Large",
+      "family": "relative",
+      "sphere_frac": 0.9167,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.5375,
+      "camA_bot_acc": 0.4125,
+      "camA_flip180": 0.325,
+      "camA_flip180_ci": [
+        0.2,
+        0.4625
+      ],
+      "camB_crop_flip180": 0.325,
+      "camB_crop_flip180_ci": [
+        0.225,
+        0.425
+      ],
+      "camB_full_flip180": 0.3875,
+      "camB_full_flip180_ci": [
+        0.2875,
+        0.4875
+      ],
+      "phi0_deg": 5.88,
+      "r2_cosine": 0.8389,
+      "sh180_deg": 11.19,
+      "survey_p2_camA_flip": 0.0,
+      "survey_p2_camB_flip": 0.625
+    },
+    {
+      "model": "da2_small_rotft",
+      "label": "DA-V2-S (RotFT)",
+      "family": "finetuned",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.7125,
+      "camA_bot_acc": 0.3875,
+      "camA_flip180": 0.325,
+      "camA_flip180_ci": [
+        0.2,
+        0.4625
+      ],
+      "camB_crop_flip180": 0.3625,
+      "camB_crop_flip180_ci": [
+        0.2375,
+        0.4875
+      ],
+      "camB_full_flip180": 0.4211,
+      "camB_full_flip180_ci": [
+        0.3026,
+        0.5395
+      ],
+      "phi0_deg": -14.39,
+      "r2_cosine": 0.9714,
+      "sh180_deg": 5.55,
+      "survey_p2_camA_flip": 0.75,
+      "survey_p2_camB_flip": 0.5
+    },
+    {
+      "model": "marigold",
+      "label": "Marigold (ens=10)",
+      "family": "diffusion",
+      "sphere_frac": 0.3889,
+      "pass_sphere_090": false,
+      "camA_top_acc": 0.6667,
+      "camA_bot_acc": 0.4208,
+      "camA_flip180": 0.3208,
+      "camA_flip180_ci": [
+        0.2166,
+        0.4333
+      ],
+      "camB_crop_flip180": 0.1,
+      "camB_crop_flip180_ci": [
+        0.0375,
+        0.175
+      ],
+      "camB_full_flip180": 0.0875,
+      "camB_full_flip180_ci": [
+        0.0333,
+        0.15
+      ],
+      "phi0_deg": -24.0,
+      "r2_cosine": 0.8864,
+      "sh180_deg": -0.63,
+      "survey_p2_camA_flip": 0.0833,
+      "survey_p2_camB_flip": 0.0
+    },
+    {
+      "model": "zoedepth",
+      "label": "ZoeDepth",
+      "family": "metric",
+      "sphere_frac": 0.0,
+      "pass_sphere_090": false,
+      "camA_top_acc": 0.6875,
+      "camA_bot_acc": 0.3875,
+      "camA_flip180": 0.3,
+      "camA_flip180_ci": [
+        0.1875,
+        0.425
+      ],
+      "camB_crop_flip180": 0.075,
+      "camB_crop_flip180_ci": [
+        0.025,
+        0.1375
+      ],
+      "camB_full_flip180": 0.625,
+      "camB_full_flip180_ci": [
+        0.525,
+        0.725
+      ],
+      "phi0_deg": 0.84,
+      "r2_cosine": 0.9895,
+      "sh180_deg": -4.61,
+      "survey_p2_camA_flip": 0.0,
+      "survey_p2_camB_flip": 0.625
+    },
+    {
+      "model": "da2_small",
+      "label": "DA-V2-Small",
+      "family": "relative",
+      "sphere_frac": 1.0,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.6375,
+      "camA_bot_acc": 0.35,
+      "camA_flip180": 0.2875,
+      "camA_flip180_ci": [
+        0.1625,
+        0.425
+      ],
+      "camB_crop_flip180": 0.3875,
+      "camB_crop_flip180_ci": [
+        0.2625,
+        0.5125
+      ],
+      "camB_full_flip180": 0.425,
+      "camB_full_flip180_ci": [
+        0.3,
+        0.5625
+      ],
+      "phi0_deg": -4.45,
+      "r2_cosine": 0.9538,
+      "sh180_deg": 4.31,
+      "survey_p2_camA_flip": 0.25,
+      "survey_p2_camB_flip": 0.7143
+    },
+    {
+      "model": "da3_large",
+      "label": "DA3-Large",
+      "family": "relative",
+      "sphere_frac": 0.9583,
+      "pass_sphere_090": true,
+      "camA_top_acc": 0.5125,
+      "camA_bot_acc": 0.4375,
+      "camA_flip180": 0.275,
+      "camA_flip180_ci": [
+        0.175,
+        0.375
+      ],
+      "camB_crop_flip180": 0.2625,
+      "camB_crop_flip180_ci": [
+        0.175,
+        0.35
+      ],
+      "camB_full_flip180": 0.275,
+      "camB_full_flip180_ci": [
+        0.175,
+        0.375
+      ],
+      "phi0_deg": -96.42,
+      "r2_cosine": 0.2636,
+      "sh180_deg": null,
+      "survey_p2_camA_flip": 0.25,
+      "survey_p2_camB_flip": 0.25
+    }
+  ]
+}

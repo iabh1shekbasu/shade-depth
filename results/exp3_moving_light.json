@@ -1,0 +1,301 @@
+{
+  "experiment": "exp3_moving_light",
+  "n_layouts": 24,
+  "static_drift_max": 0.0022,
+  "models": [
+    {
+      "key": "depthcrafter",
+      "label": "DepthCrafter",
+      "family": "Video Diffusion",
+      "G": 0.4884814708038466,
+      "pure_ref": 8.021642681232755,
+      "pure_ref_ci": [
+        5.2476188207482934,
+        10.792275414010625
+      ],
+      "pure_bare": 25.871892859609897,
+      "pure_bare_ci": [
+        20.71546514399405,
+        31.466692791047336
+      ],
+      "orbit_ref": 19.270514344856483,
+      "orbit_ref_ci": [
+        14.598887233335939,
+        24.657488790371254
+      ]
+    },
+    {
+      "key": "metric3d_vitl",
+      "label": "Metric3D v2",
+      "family": "Metric (single-frame)",
+      "G": 1.0742,
+      "pure_ref": 10.95,
+      "pure_ref_ci": [
+        4.26,
+        17.62
+      ],
+      "pure_bare": 21.04,
+      "pure_bare_ci": [
+        11.44,
+        29.65
+      ],
+      "orbit_ref": -0.33999999999999997,
+      "orbit_ref_ci": [
+        -5.87,
+        5.3
+      ]
+    },
+    {
+      "key": "moge2",
+      "label": "MoGe-2",
+      "family": "Metric (single-frame)",
+      "G": 1.05689,
+      "pure_ref": 14.69,
+      "pure_ref_ci": [
+        8.58,
+        20.76
+      ],
+      "pure_bare": 41.17,
+      "pure_bare_ci": [
+        34.38,
+        47.4
+      ],
+      "orbit_ref": -20.18,
+      "orbit_ref_ci": [
+        -26.68,
+        -13.61
+      ]
+    },
+    {
+      "key": "depthpro",
+      "label": "Depth Pro",
+      "family": "Metric (single-frame)",
+      "G": 1.0962708280083202,
+      "pure_ref": 17.2024896366107,
+      "pure_ref_ci": [
+        9.852243022420344,
+        24.424927933667703
+      ],
+      "pure_bare": 40.051868609825334,
+      "pure_bare_ci": [
+        33.862293563409665,
+        46.01124160312231
+      ],
+      "orbit_ref": -2.1629067660579455,
+      "orbit_ref_ci": [
+        -12.303492859047878,
+        7.4224021767856945
+      ]
+    },
+    {
+      "key": "da2_base",
+      "label": "DA-V2-Base",
+      "family": "Relative (single-frame)",
+      "G": 1.03679,
+      "pure_ref": 19.38,
+      "pure_ref_ci": [
+        7.91,
+        29.34
+      ],
+      "pure_bare": 42.72,
+      "pure_bare_ci": [
+        32.5,
+        52.15
+      ],
+      "orbit_ref": -22.869999999999997,
+      "orbit_ref_ci": [
+        -45.48,
+        -4.53
+      ]
+    },
+    {
+      "key": "vda_large",
+      "label": "VDA-Large",
+      "family": "Video Relative",
+      "G": 0.8327025985080692,
+      "pure_ref": 20.627214714774205,
+      "pure_ref_ci": [
+        15.865489583559592,
+        25.14562319748529
+      ],
+      "pure_bare": 47.82302758187995,
+      "pure_bare_ci": [
+        42.4897456907294,
+        53.369835551387744
+      ],
+      "orbit_ref": -3.5093535488467276,
+      "orbit_ref_ci": [
+        -12.200341605903105,
+        4.38650426089181
+      ]
+    },
+    {
+      "key": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "family": "Relative (single-frame)",
+      "G": 1.05077,
+      "pure_ref": 22.95,
+      "pure_ref_ci": [
+        13.16,
+        31.929999999999996
+      ],
+      "pure_bare": 59.43000000000001,
+      "pure_bare_ci": [
+        49.76,
+        68.91000000000001
+      ],
+      "orbit_ref": -24.38,
+      "orbit_ref_ci": [
+        -38.56,
+        -11.459999999999999
+      ]
+    },
+    {
+      "key": "vda_small",
+      "label": "VDA-Small",
+      "family": "Video Relative",
+      "G": 0.6569529308755898,
+      "pure_ref": 25.93022648223743,
+      "pure_ref_ci": [
+        12.577378611864809,
+        36.430859043340405
+      ],
+      "pure_bare": 32.854708801897075,
+      "pure_bare_ci": [
+        22.464221512348907,
+        41.65778779789674
+      ],
+      "orbit_ref": 38.510005636615894,
+      "orbit_ref_ci": [
+        28.16147811914702,
+        50.176692156645544
+      ]
+    },
+    {
+      "key": "da2_large",
+      "label": "DA-V2-Large",
+      "family": "Relative (single-frame)",
+      "G": 1.086430106903558,
+      "pure_ref": 28.63237183790303,
+      "pure_ref_ci": [
+        23.69228537690395,
+        33.557651140348035
+      ],
+      "pure_bare": 49.525113423412634,
+      "pure_bare_ci": [
+        43.9667073802107,
+        54.75689597229341
+      ],
+      "orbit_ref": -1.1477250470540334,
+      "orbit_ref_ci": [
+        -7.895195911011347,
+        4.869896993367324
+      ]
+    },
+    {
+      "key": "marigold",
+      "label": "Marigold (3 seeds)",
+      "family": "Diffusion (single-frame)",
+      "G": 0.90475,
+      "pure_ref": 30.599999999999998,
+      "pure_ref_ci": [
+        3.7600000000000002,
+        58.89
+      ],
+      "pure_bare": 23.98,
+      "pure_bare_ci": [
+        -12.83,
+        61.150000000000006
+      ],
+      "orbit_ref": 60.050000000000004,
+      "orbit_ref_ci": [
+        41.410000000000004,
+        83.98
+      ]
+    },
+    {
+      "key": "dpt_large",
+      "label": "DPT-Large",
+      "family": "Relative (single-frame)",
+      "G": 0.85913,
+      "pure_ref": 38.800000000000004,
+      "pure_ref_ci": [
+        9.91,
+        70.08
+      ],
+      "pure_bare": 36.55,
+      "pure_bare_ci": [
+        16.55,
+        61.09
+      ],
+      "orbit_ref": 57.269999999999996,
+      "orbit_ref_ci": [
+        6.64,
+        100.18
+      ]
+    },
+    {
+      "key": "da2_small",
+      "label": "DA-V2-Small",
+      "family": "Relative (single-frame)",
+      "G": 1.12447,
+      "pure_ref": 50.3,
+      "pure_ref_ci": [
+        36.85,
+        62.23
+      ],
+      "pure_bare": 72.43,
+      "pure_bare_ci": [
+        61.980000000000004,
+        83.02000000000001
+      ],
+      "orbit_ref": 39.300000000000004,
+      "orbit_ref_ci": [
+        18.64,
+        56.24
+      ]
+    },
+    {
+      "key": "da3_large",
+      "label": "DA3-Large",
+      "family": "Relative (single-frame)",
+      "G": 1.05007,
+      "pure_ref": 65.13,
+      "pure_ref_ci": [
+        50.83,
+        83.35000000000001
+      ],
+      "pure_bare": 76.59,
+      "pure_bare_ci": [
+        64.44,
+        92.15
+      ],
+      "orbit_ref": 33.629999999999995,
+      "orbit_ref_ci": [
+        12.120000000000001,
+        55.82
+      ]
+    },
+    {
+      "key": "zoedepth",
+      "label": "ZoeDepth",
+      "family": "Metric (single-frame)",
+      "G": 1.10498,
+      "pure_ref": 79.08,
+      "pure_ref_ci": [
+        61.56,
+        97.85000000000001
+      ],
+      "pure_bare": 69.83,
+      "pure_bare_ci": [
+        48.82,
+        92.02
+      ],
+      "orbit_ref": 78.86999999999999,
+      "orbit_ref_ci": [
+        53.32,
+        110.41000000000001
+      ]
+    }
+  ]
+}

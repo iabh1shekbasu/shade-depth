@@ -1,0 +1,114 @@
+{
+  "experiment": "exp5_corridors_and_ladder",
+  "R_GT_corridors": 1.901,
+  "R_GT_ladder": 1.902,
+  "corridors": [
+    {
+      "model": "depthpro",
+      "label": "Depth Pro",
+      "mode": "raw_metric",
+      "float_R": 1.504445642232895,
+      "shadow_R": 1.9409071803092957
+    },
+    {
+      "model": "moge2",
+      "label": "MoGe-2",
+      "mode": "raw_metric",
+      "float_R": 1.2981424927711487,
+      "shadow_R": 1.8549432158470154
+    },
+    {
+      "model": "da3_large",
+      "label": "DA3-Large",
+      "mode": "bg_aligned_relative",
+      "float_R": 1.2847,
+      "shadow_R": 1.8216
+    },
+    {
+      "model": "metric3d_vitl",
+      "label": "Metric3D v2",
+      "mode": "raw_metric_exact_fx",
+      "float_R": 1.5131,
+      "shadow_R": 1.8084
+    },
+    {
+      "model": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "mode": "bg_aligned_relative",
+      "float_R": 1.2484,
+      "shadow_R": 2.0215
+    },
+    {
+      "model": "zoedepth",
+      "label": "ZoeDepth",
+      "mode": "raw_metric",
+      "float_R": 1.128586232662201,
+      "shadow_R": 1.506913185119629
+    }
+  ],
+  "ladder_pct": {
+    "depthpro": {
+      "blank|sphere": 0.7,
+      "blank|sphere_shadow": 1.28,
+      "clay|sphere": 17.2,
+      "clay|sphere_shadow": 93.28,
+      "pbr|sphere": 6.36,
+      "pbr|sphere_shadow": 90.25,
+      "ponzo|sphere": 3.74,
+      "ponzo|sphere_shadow": 28.49,
+      "scrambled|sphere": 3.28,
+      "scrambled|sphere_shadow": 1.2,
+      "wire|sphere": 33.6,
+      "wire|sphere_shadow": 82.46
+    },
+    "moge2": {
+      "blank|sphere": 2.49,
+      "blank|sphere_shadow": -1.1,
+      "clay|sphere": 7.44,
+      "clay|sphere_shadow": 86.67,
+      "pbr|sphere": 0.7,
+      "pbr|sphere_shadow": 85.34,
+      "ponzo|sphere": 1.88,
+      "ponzo|sphere_shadow": 22.82,
+      "scrambled|sphere": -0.38,
+      "scrambled|sphere_shadow": 5.64,
+      "wire|sphere": 7.89,
+      "wire|sphere_shadow": 73.29
+    },
+    "metric3d_vitl": {
+      "blank|sphere": -3.28,
+      "blank|sphere_shadow": 26.7,
+      "clay|sphere": 34.45,
+      "clay|sphere_shadow": 73.91,
+      "pbr|sphere": 27.94,
+      "pbr|sphere_shadow": 79.79,
+      "ponzo|sphere": 1.15,
+      "ponzo|sphere_shadow": 50.01,
+      "scrambled|sphere": -2.04,
+      "scrambled|sphere_shadow": -0.1,
+      "wire|sphere": 35.64,
+      "wire|sphere_shadow": 74.66
+    },
+    "zoedepth": {
+      "blank|sphere": -11.12,
+      "blank|sphere_shadow": 0.86,
+      "clay|sphere": 11.85,
+      "clay|sphere_shadow": 42.71,
+      "pbr|sphere": 8.16,
+      "pbr|sphere_shadow": 31.69,
+      "ponzo|sphere": -7.2,
+      "ponzo|sphere_shadow": 14.3,
+      "scrambled|sphere": -5.63,
+      "scrambled|sphere_shadow": -1.44,
+      "wire|sphere": 0.34,
+      "wire|sphere_shadow": 32.95
+    }
+  },
+  "human_study": {
+    "survey": "Survey v4",
+    "url": "https://incandescent-hotteok-387c0c.netlify.app",
+    "status": "Data collection ongoing",
+    "n_valid": 0,
+    "target_n": 20
+  }
+}

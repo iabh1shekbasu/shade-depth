@@ -1,0 +1,37 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated data, renders, predictions, checkpoints & scratch outputs
+data/
+outputs/
+checkpoints/
+cache/
+tmp/
+_smoke_out/
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.blend
+*.blend1
+
+# Logs & environment files
+*.log
+*.out
+*.err
+.env
+.env.*
+.DS_Store
+
+# Participant exports (never commit human participant names or raw responses)
+survey/exports/
+survey/*consent*.csv
+survey/*responses*.json

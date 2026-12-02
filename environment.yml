@@ -1,0 +1,13 @@
+name: shade-depth
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11.18
+  - pip=26.3
+  - pip:
+      - -r requirements.txt
+
+# Blender 4.3.0 (Cycles CPU/GPU path tracer) is installed in a separate
+# headless bpy environment (Python 3.11 + bpy==4.3.0) because Blender bundles
+# its own OpenColorIO / OpenImageIO shared libraries. See README.md.

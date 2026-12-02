@@ -1,0 +1,382 @@
+{
+  "experiment": "exp1_cast_shadow_lighting",
+  "hypothesis": "H1",
+  "n_rooms": 12,
+  "n_conditions": 10,
+  "models": [
+    {
+      "model": "depthpro",
+      "label": "Depth Pro",
+      "family": "metric",
+      "s1_vs_n2": 0.8556,
+      "s1_vs_n2_ci": [
+        0.771,
+        0.9408
+      ],
+      "s1_vs_n1": 0.8602,
+      "s1_vs_n1_ci": [
+        0.734,
+        0.9755
+      ],
+      "raw_metric_s1": 0.5639,
+      "n2_slope_1d": 0.1409,
+      "n2_slope_1d_ci": [
+        0.0321,
+        0.234
+      ],
+      "n2_slope_2p": 0.0965,
+      "n2_slope_2p_ci": [
+        -0.0101,
+        0.1882
+      ],
+      "n2_share_1d": 0.1414,
+      "s2a": 0.7378,
+      "s2b": 0.7435,
+      "s2c": 0.6557,
+      "L_bright": 0.0088,
+      "s3_hard": 0.8498,
+      "s3_med": 0.8192,
+      "s3_soft": 0.8527
+    },
+    {
+      "model": "zoedepth",
+      "label": "ZoeDepth",
+      "family": "metric",
+      "s1_vs_n2": 0.7922,
+      "s1_vs_n2_ci": [
+        0.6313,
+        0.9579
+      ],
+      "s1_vs_n1": 0.7088,
+      "s1_vs_n1_ci": [
+        0.5797,
+        0.8244
+      ],
+      "raw_metric_s1": 0.239,
+      "n2_slope_1d": 0.0135,
+      "n2_slope_1d_ci": [
+        -0.1037,
+        0.1024
+      ],
+      "n2_slope_2p": 0.0413,
+      "n2_slope_2p_ci": [
+        -0.0886,
+        0.1377
+      ],
+      "n2_share_1d": 0.0168,
+      "s2a": 0.6892,
+      "s2b": 0.6745,
+      "s2c": 0.4725,
+      "L_bright": 0.4651,
+      "s3_hard": 0.6617,
+      "s3_med": 0.7603,
+      "s3_soft": 0.8848
+    },
+    {
+      "model": "moge2",
+      "label": "MoGe-2",
+      "family": "metric",
+      "s1_vs_n2": 0.7572,
+      "s1_vs_n2_ci": [
+        0.7194,
+        0.7944
+      ],
+      "s1_vs_n1": 0.7986,
+      "s1_vs_n1_ci": [
+        0.7479,
+        0.8485
+      ],
+      "raw_metric_s1": 0.9816,
+      "n2_slope_1d": 0.1725,
+      "n2_slope_1d_ci": [
+        0.1342,
+        0.2199
+      ],
+      "n2_slope_2p": 0.1653,
+      "n2_slope_2p_ci": [
+        0.1208,
+        0.2161
+      ],
+      "n2_share_1d": 0.1855,
+      "s2a": 0.6575,
+      "s2b": 0.6128,
+      "s2c": 0.5002,
+      "L_bright": -0.0039,
+      "s3_hard": 0.7561,
+      "s3_med": 0.7635,
+      "s3_soft": 0.7805
+    },
+    {
+      "model": "da2_small",
+      "label": "DA-V2-Small",
+      "family": "relative",
+      "s1_vs_n2": 0.6496,
+      "s1_vs_n2_ci": [
+        0.5038,
+        0.7731
+      ],
+      "s1_vs_n1": 0.7579,
+      "s1_vs_n1_ci": [
+        0.7059,
+        0.8089
+      ],
+      "raw_metric_s1": 0.6496,
+      "n2_slope_1d": 0.4856,
+      "n2_slope_1d_ci": [
+        0.3521,
+        0.6387
+      ],
+      "n2_slope_2p": 0.339,
+      "n2_slope_2p_ci": [
+        0.1937,
+        0.5054
+      ],
+      "n2_share_1d": 0.4277,
+      "s2a": 0.5755,
+      "s2b": 0.5987,
+      "s2c": 0.5028,
+      "L_bright": 0.3757,
+      "s3_hard": 0.548,
+      "s3_med": 0.5934,
+      "s3_soft": 0.5211
+    },
+    {
+      "model": "metric3d_vitl",
+      "label": "Metric3D v2",
+      "family": "metric",
+      "s1_vs_n2": 0.5387,
+      "s1_vs_n2_ci": [
+        0.4459,
+        0.6325
+      ],
+      "s1_vs_n1": 0.5191,
+      "s1_vs_n1_ci": [
+        0.4397,
+        0.5965
+      ],
+      "raw_metric_s1": 0.3849,
+      "n2_slope_1d": 0.0562,
+      "n2_slope_1d_ci": [
+        0.0057,
+        0.1001
+      ],
+      "n2_slope_2p": 0.019,
+      "n2_slope_2p_ci": [
+        -0.0315,
+        0.0624
+      ],
+      "n2_share_1d": 0.0945,
+      "s2a": 0.466,
+      "s2b": 0.4769,
+      "s2c": 0.347,
+      "L_bright": -0.0246,
+      "s3_hard": 0.2475,
+      "s3_med": 0.5981,
+      "s3_soft": 0.551
+    },
+    {
+      "model": "da3_large",
+      "label": "DA3-Large",
+      "family": "relative",
+      "s1_vs_n2": 0.4709,
+      "s1_vs_n2_ci": [
+        0.1757,
+        0.7935
+      ],
+      "s1_vs_n1": 0.8157,
+      "s1_vs_n1_ci": [
+        0.5474,
+        1.0688
+      ],
+      "raw_metric_s1": 0.4709,
+      "n2_slope_1d": 0.611,
+      "n2_slope_1d_ci": [
+        0.2122,
+        1.0028
+      ],
+      "n2_slope_2p": 0.6004,
+      "n2_slope_2p_ci": [
+        0.226,
+        0.9937
+      ],
+      "n2_share_1d": 0.5648,
+      "s2a": 0.2316,
+      "s2b": 0.3313,
+      "s2c": 0.1934,
+      "L_bright": 0.2316,
+      "s3_hard": 0.4249,
+      "s3_med": 0.3556,
+      "s3_soft": 0.3555
+    },
+    {
+      "model": "marigold",
+      "label": "Marigold (ens=10)",
+      "family": "diffusion",
+      "s1_vs_n2": 0.4595,
+      "s1_vs_n2_ci": [
+        0.274,
+        0.6269
+      ],
+      "s1_vs_n1": 0.5286,
+      "s1_vs_n1_ci": [
+        0.3184,
+        0.7065
+      ],
+      "raw_metric_s1": 0.4595,
+      "n2_slope_1d": 0.1828,
+      "n2_slope_1d_ci": [
+        0.11,
+        0.2604
+      ],
+      "n2_slope_2p": 0.0624,
+      "n2_slope_2p_ci": [
+        -0.0014,
+        0.1314
+      ],
+      "n2_share_1d": 0.2846,
+      "s2a": 0.2858,
+      "s2b": 0.3361,
+      "s2c": 0.1022,
+      "L_bright": 0.3041,
+      "s3_hard": 0.5397,
+      "s3_med": 0.5219,
+      "s3_soft": 0.44
+    },
+    {
+      "model": "da2_base",
+      "label": "DA-V2-Base",
+      "family": "relative",
+      "s1_vs_n2": 0.4284,
+      "s1_vs_n2_ci": [
+        0.319,
+        0.5249
+      ],
+      "s1_vs_n1": 0.4139,
+      "s1_vs_n1_ci": [
+        0.2972,
+        0.5381
+      ],
+      "raw_metric_s1": 0.4284,
+      "n2_slope_1d": 0.584,
+      "n2_slope_1d_ci": [
+        0.4848,
+        0.6893
+      ],
+      "n2_slope_2p": 0.456,
+      "n2_slope_2p_ci": [
+        0.3464,
+        0.5739
+      ],
+      "n2_share_1d": 0.5768,
+      "s2a": 0.4085,
+      "s2b": 0.4087,
+      "s2c": 0.3718,
+      "L_bright": 0.2374,
+      "s3_hard": 0.3469,
+      "s3_med": 0.3992,
+      "s3_soft": 0.4032
+    },
+    {
+      "model": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "family": "relative",
+      "s1_vs_n2": 0.4216,
+      "s1_vs_n2_ci": [
+        0.2849,
+        0.5534
+      ],
+      "s1_vs_n1": 0.1468,
+      "s1_vs_n1_ci": [
+        -0.0733,
+        0.3699
+      ],
+      "raw_metric_s1": 0.4216,
+      "n2_slope_1d": 0.7603,
+      "n2_slope_1d_ci": [
+        0.5991,
+        0.9296
+      ],
+      "n2_slope_2p": 0.6767,
+      "n2_slope_2p_ci": [
+        0.504,
+        0.8548
+      ],
+      "n2_share_1d": 0.6433,
+      "s2a": 0.4843,
+      "s2b": 0.4909,
+      "s2c": 0.4512,
+      "L_bright": 0.0742,
+      "s3_hard": 0.3368,
+      "s3_med": 0.3932,
+      "s3_soft": 0.4273
+    },
+    {
+      "model": "dpt_large",
+      "label": "DPT-Large",
+      "family": "relative",
+      "s1_vs_n2": 0.3622,
+      "s1_vs_n2_ci": [
+        0.2192,
+        0.4913
+      ],
+      "s1_vs_n1": 0.4351,
+      "s1_vs_n1_ci": [
+        0.2443,
+        0.6086
+      ],
+      "raw_metric_s1": 0.3622,
+      "n2_slope_1d": 0.2539,
+      "n2_slope_1d_ci": [
+        0.158,
+        0.3457
+      ],
+      "n2_slope_2p": 0.0842,
+      "n2_slope_2p_ci": [
+        0.012,
+        0.1659
+      ],
+      "n2_share_1d": 0.4121,
+      "s2a": 0.3598,
+      "s2b": 0.3875,
+      "s2c": 0.3354,
+      "L_bright": 0.4689,
+      "s3_hard": 0.3387,
+      "s3_med": 0.4797,
+      "s3_soft": 0.4854
+    },
+    {
+      "model": "da2_large",
+      "label": "DA-V2-Large",
+      "family": "relative",
+      "s1_vs_n2": 0.2395,
+      "s1_vs_n2_ci": [
+        0.1658,
+        0.3106
+      ],
+      "s1_vs_n1": 0.4754,
+      "s1_vs_n1_ci": [
+        0.3417,
+        0.5968
+      ],
+      "raw_metric_s1": 0.2395,
+      "n2_slope_1d": 0.7155,
+      "n2_slope_1d_ci": [
+        0.634,
+        0.7998
+      ],
+      "n2_slope_2p": 0.6633,
+      "n2_slope_2p_ci": [
+        0.5829,
+        0.7475
+      ],
+      "n2_share_1d": 0.7491,
+      "s2a": 0.2998,
+      "s2b": 0.3237,
+      "s2c": 0.3227,
+      "L_bright": 0.1461,
+      "s3_hard": 0.2169,
+      "s3_med": 0.2605,
+      "s3_soft": 0.3235
+    }
+  ]
+}

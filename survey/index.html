@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Perception Study v4: Size &amp; Relief (MBZUAI)</title>
+<style>
+  :root {
+    --bg:#7f7f7f; --panel:#f6f7f9; --card:#ffffff; --ink:#1d1d1f; --muted:#4f5660;
+    --accent:#2b59c3; --accent-dark:#1e429f; --ok-bg:#e7f6ec; --ok-bd:#2e8b57; --ok-ink:#165331;
+    --err-bg:#fdecec; --err-bd:#c62828; --err-ink:#8a1717;
+    --warn-bg:#fff6e5; --warn-bd:#d48806; --warn-ink:#7c4d00;
+    --prac-bg:#fef08a; --prac-ink:#713f12;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .panel { max-width:780px; margin:28px auto; padding:26px 30px; background:var(--panel); border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.18); }
+  h1 { font-size:23px; margin:0 0 12px; line-height:1.25; }
+  h2 { font-size:18px; margin:18px 0 8px; }
+  p, li { color:var(--ink); }
+  .muted { color:var(--muted); font-size:14px; }
+  .small { font-size:13px; color:var(--muted); }
+  .box { background:var(--card); border:1px solid #d7dce3; border-radius:9px; padding:14px 16px; margin:14px 0; }
+  .consent-box { background:#eef4fc; border:1px solid #bfd4f2; border-left:4px solid var(--accent); border-radius:8px; padding:14px 16px; margin:14px 0; font-size:14.5px; }
+  .consent-check { display:flex; gap:10px; align-items:flex-start; background:#fff; border:2px solid #cbd5e1; border-radius:8px; padding:12px 14px; margin:14px 0; cursor:pointer; font-weight:600; }
+  .consent-check input { width:20px; height:20px; margin-top:2px; cursor:pointer; flex-shrink:0; }
+  button { font:inherit; padding:10px 18px; border-radius:7px; border:1px solid #8c95a3; background:#fff; color:var(--ink); cursor:pointer; font-weight:500; }
+  button:hover:not(:disabled) { background:#f0f2f5; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button.primary:hover:not(:disabled) { background:var(--accent-dark); }
+  button.secondary { background:#eef1f6; border-color:#adb5c2; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  input[type=text], select { font:inherit; padding:8px 10px; border:1px solid #aeb7c4; border-radius:6px; background:#fff; }
+  input[type=text] { width:280px; max-width:100%; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:10px 0; }
+  .btn-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:16px; }
+  #card { background:#d9d2b8; border:2px solid #333; border-radius:8px; margin:16px 0; transition:width 40ms linear; }
+  .status-ok { background:var(--ok-bg); border:1px solid var(--ok-bd); color:var(--ok-ink); padding:12px 14px; border-radius:8px; margin:12px 0; font-weight:600; }
+  .status-err { background:var(--err-bg); border:1px solid var(--err-bd); color:var(--err-ink); padding:12px 14px; border-radius:8px; margin:12px 0; font-weight:600; }
+  .status-warn { background:var(--warn-bg); border:1px solid var(--warn-bd); color:var(--warn-ink); padding:12px 14px; border-radius:8px; margin:12px 0; font-weight:500; }
+  kbd { background:#fff; border:1px solid #999; border-radius:4px; padding:1px 6px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .badge-prac { display:inline-block; background:var(--prac-bg); color:var(--prac-ink); font-weight:700; padding:3px 10px; border-radius:99px; font-size:13px; letter-spacing:.03em; margin-right:8px; border:1px solid #ca8a04; }
+  .badge-id { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#e8edf5; padding:2px 7px; border-radius:5px; font-size:13px; }
+
+  /* Fullscreen trial stage (Part 1 & Part 2) */
+  #stage1, #stage2 { display:none; position:fixed; inset:0; background:var(--bg); flex-direction:column; align-items:center; justify-content:center; padding:12px; }
+  #stage1.on, #stage2.on { display:flex; }
+  .top-hud { position:fixed; top:10px; left:0; right:0; text-align:center; color:#f4f4f4; font-size:15px; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,.5); z-index:5; pointer-events:none; }
+  .bot-hud { margin-top:10px; text-align:center; color:#f0f0f0; font-size:13.5px; text-shadow:0 1px 2px rgba(0,0,0,.45); max-width:92vw; }
+  #cv1 { display:block; image-rendering:auto; border-radius:4px; box-shadow:0 4px 18px rgba(0,0,0,.28); }
+  #p2_img_wrap { width:min(512px, 86vw, 62vh); height:min(512px, 86vw, 62vh); background:#7f7f7f; display:flex; align-items:center; justify-content:center; border-radius:6px; overflow:hidden; box-shadow:0 4px 18px rgba(0,0,0,.3); }
+  #p2_img { width:100%; height:100%; object-fit:contain; display:block; }
+  .p2-btns { display:flex; gap:18px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
+  .p2-btn { min-width:210px; padding:14px 22px; font-size:16px; font-weight:700; border-radius:10px; border:2px solid #222; background:#fff; color:#111; box-shadow:0 3px 10px rgba(0,0,0,.2); }
+  .p2-btn:hover { background:#e9f0ff; border-color:var(--accent); }
+  .p1-touch { display:none; gap:10px; margin-top:10px; }
+  @media (pointer:coarse), (max-width:760px) {
+    .panel { margin:12px; padding:18px; }
+    .p1-touch { display:flex; }
+    .p2-btn { min-width:148px; padding:12px 14px; font-size:15px; }
+  }
+
+  /* Demographics form */
+  .q-block { background:#fff; border:1px solid #d7dce3; border-radius:8px; padding:13px 16px; margin:12px 0; }
+  .q-title { font-weight:600; margin-bottom:8px; }
+  .radio-row { display:flex; gap:16px; flex-wrap:wrap; }
+  .radio-row label { display:flex; gap:6px; align-items:center; cursor:pointer; }
+
+  /* Debrief scorecard */
+  .scorecard { background:#fff; border:1px solid #d8dce3; border-radius:10px; padding:18px 20px; margin:16px 0; }
+  .sc-bars { display:flex; flex-direction:column; gap:8px; margin:10px 0 14px; }
+  .sc-row { display:grid; grid-template-columns:220px 1fr 60px; gap:10px; align-items:center; font-size:13.5px; }
+  .sc-track { background:#eceff4; border-radius:99px; height:12px; overflow:hidden; }
+  .sc-fill { background:var(--accent); height:100%; border-radius:99px; min-width:3px; }
+  .sc-fill.ctrl { background:#6c7a89; }
+  .sc-fill.shadow { background:#d55e00; }
+  .sc-num { font-weight:700; text-align:right; }
+  .sc-note { font-size:14px; color:#1d2b40; background:#eef4fc; border-left:3px solid var(--accent); padding:11px 14px; border-radius:6px; margin:12px 0 8px; }
+  @media (max-width:600px){ .sc-row { grid-template-columns:145px 1fr 48px; font-size:12.5px; } }
+</style>
+<script src="design_v4.js"></script>
+</head>
+<body>
+
+<!-- ======================================================================= -->
+<!-- THREE SEPARATE NETLIFY FORMS (NAME STRICTLY SEPARATED FROM ANSWERS!)   -->
+<!-- ======================================================================= -->
+<form name="v4-consent-registry" method="POST" data-netlify="true" hidden>
+  <input type="hidden" name="form-name" value="v4-consent-registry">
+  <input name="participant_id">
+  <input name="participant_name">
+  <input name="consented_18_plus">
+  <input name="timestamp_utc">
+</form>
+
+<form name="v4-part1-size" method="POST" data-netlify="true" hidden>
+  <input type="hidden" name="form-name" value="v4-part1-size">
+  <input name="participant_id">
+  <input name="version">
+  <input name="calibration_status">
+  <input name="px_per_mm">
+  <input name="n_trials">
+  <input name="n_catch_failed">
+  <input name="catch_flagged">
+  <input name="device_type">
+  <input name="vision">
+  <input name="age_range">
+  <input name="started">
+  <input name="finished">
+  <textarea name="payload"></textarea>
+</form>
+
+<form name="v4-part2-relief" method="POST" data-netlify="true" hidden>
+  <input type="hidden" name="form-name" value="v4-part2-relief">
+  <input name="participant_id">
+  <input name="version">
+  <input name="n_trials">
+  <input name="n_catch_failed">
+  <input name="catch_flagged">
+  <input name="started">
+  <input name="finished">
+  <textarea name="payload"></textarea>
+</form>
+
+<!-- =========================== SCREEN 1: CONSENT ========================= -->
+<div class="panel" id="p_intro">
+  <h1>Visual Perception Study (Part 1: Size Matching, about 4–5 minutes)</h1>
+  <p>You will see short pictures that each contain two spheres, one higher and one lower in the picture (2 practice pictures + 33 trials).
+     Your task is to resize the <b>lower</b> sphere until the two spheres <b>look the same size to you</b>.</p>
+  <p>Use the <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> arrow keys (or mouse wheel) to resize the lower sphere, then press <kbd>Enter</kbd> or <kbd>Space</kbd> to continue.
+     After Part 1 is saved, you will also have the option to complete a short <b>Part 2 (about 2 minutes, optional)</b>.</p>
+  <p class="muted">Please use a laptop, desktop, or tablet in a quiet place, sit at about arm&rsquo;s length (57 cm) from the screen, and keep that viewing distance steady.</p>
+
+  <div class="consent-box">
+    We ask for your name only to thank you and to remove duplicate entries. Your name is stored separately from your answers, seen only by our team (Arina Kharlamova, Guoran Hu, Abhishek Basu), and never published. Participation is voluntary; you can stop at any time, and you can ask us to delete your data. Questions or deletion requests: <a href="mailto:Abhishek.Basu@mbzuai.ac.ae">Abhishek.Basu@mbzuai.ac.ae</a>
+  </div>
+
+  <div class="row">
+    <label for="pname"><b>Your name:</b></label>
+    <input type="text" id="pname" autocomplete="name" placeholder="Full name or first name">
+    <span class="small">Assigned random study ID: <span class="badge-id" id="pid_preview"></span></span>
+  </div>
+
+  <label class="consent-check">
+    <input type="checkbox" id="chk_consent">
+    <span>I am 18 or older and agree to take part.</span>
+  </label>
+
+  <div class="btn-row">
+    <button class="primary" id="b_intro" disabled>Continue to Screen Calibration</button>
+  </div>
+</div>
+
+<!-- ========================= SCREEN 2: CALIBRATION ======================= -->
+<div class="panel" id="p_cal" style="display:none">
+  <h1>Screen Calibration</h1>
+  <p>Hold any standard bank card or student ID card (<b>85.6 mm wide</b>) against your screen and drag the slider below until the beige rectangle matches the width of your card.</p>
+  <div id="card"></div>
+  <input type="range" id="calr" min="150" max="900" value="323" style="width:100%" aria-label="Adjust card width slider">
+  <p class="muted" id="calinfo"></p>
+  <p class="small">No card handy? You can skip calibration to use the default value of <b>3.77 CSS px/mm</b> (323 CSS px for an 85.6 mm card, standard 96 DPI display). We record whether calibration was done or skipped.</p>
+  <div class="btn-row">
+    <button class="primary" id="b_cal_done">Save Calibration &amp; Continue</button>
+    <button class="secondary" id="b_cal_skip">Skip Calibration (Use Default 3.77 px/mm)</button>
+  </div>
+</div>
+
+<!-- ======================= SCREEN 3: PART 1 INSTR ======================== -->
+<div class="panel" id="p_instr1" style="display:none">
+  <h1>Part 1 Instructions</h1>
+  <p id="instrtext"></p>
+  <ul>
+    <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> (or the mouse wheel): make the lower sphere bigger / smaller.</li>
+    <li>Hold <kbd>Shift</kbd> while pressing arrow keys for fine adjustments.</li>
+    <li><kbd>Enter</kbd> or <kbd>Space</kbd>: confirm and move to the next picture (if the starting size already looks equal, press <kbd>Enter</kbd> or <kbd>Space</kbd> twice to confirm as-is).</li>
+  </ul>
+  <p class="muted">There are no trick questions; go with how the spheres look to you, without measuring with your fingers or cursor.
+     The first 2 pictures are clearly labelled <b>Practice</b> and do not count toward your results.</p>
+  <div class="btn-row">
+    <button class="primary" id="b_instr1">Start Part 1</button>
+  </div>
+</div>
+
+<!-- ======================== SCREEN 4: PART 1 BREAK ======================= -->
+<div class="panel" id="p_break1" style="display:none">
+  <h1>Short Break (Part 1)</h1>
+  <p>You are halfway through Part 1! Rest your eyes for a moment, keep the same viewing distance, then continue.</p>
+  <div class="btn-row"><button class="primary" id="b_break1">Continue Part 1</button></div>
+</div>
+
+<!-- ====================== SCREEN 5: DEMOGRAPHICS ========================= -->
+<div class="panel" id="p_demo" style="display:none">
+  <h1>Quick Final Questions (3 items)</h1>
+  <p class="muted">Before we save your Part 1 responses under your study ID (<span class="badge-id" id="pid_demo"></span>), please answer these 3 quick items:</p>
+
+  <div class="q-block">
+    <div class="q-title">1. Device type *</div>
+    <div class="radio-row">
+      <label><input type="radio" name="q_device" value="laptop"> Laptop</label>
+      <label><input type="radio" name="q_device" value="desktop"> Desktop</label>
+      <label><input type="radio" name="q_device" value="tablet"> Tablet</label>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">2. Do you have normal or corrected-to-normal vision (glasses / contacts)? *</div>
+    <div class="radio-row">
+      <label><input type="radio" name="q_vision" value="yes"> Yes</label>
+      <label><input type="radio" name="q_vision" value="no"> No</label>
+    </div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-title">3. Age range (optional)</div>
+    <select id="q_age">
+      <option value="prefer_not_to_say">Prefer not to say</option>
+      <option value="18-24">18–24</option>
+      <option value="25-34">25–34</option>
+      <option value="35-44">35–44</option>
+      <option value="45-54">45–54</option>
+      <option value="55+">55+</option>
+    </select>
+  </div>
+
+  <div id="demo_err" class="status-err" style="display:none">Please select your device type and vision answer to continue.</div>
+  <div class="btn-row">
+    <button class="primary" id="b_demo">Save Part 1 Responses</button>
+  </div>
+</div>
+
+<!-- =================== SCREEN 6: PART 1 SAVED + PART 2 INTRO ============= -->
+<div class="panel" id="p_p2_intro" style="display:none">
+  <h1>Part 1 Complete</h1>
+  <div id="p1_status" class="status-warn">Saving your Part 1 responses to the server...</div>
+  <div class="btn-row" id="p1_backup_row" style="display:none; margin-top:8px;">
+    <button id="b_retry_p1">Retry Saving Part 1</button>
+    <button id="b_dl_p1">Download Part 1 Backup (.json)</button>
+  </div>
+
+  <div class="box" style="margin-top:20px; border-left:4px solid var(--accent);">
+    <h2 style="margin-top:0">Part 2, about 2 minutes, optional.</h2>
+    <p><b>Part 1 is saved before Part 2 starts, so stopping here loses nothing.</b></p>
+    <p>In Part 2, you will see close-up pictures of textured ground surfaces (sand or snow, plus two check pictures) containing a footprint or circular shape (2 practice pictures + 24 main trials + 2 quick check trials, 28 in total).
+       On each picture, press <kbd>D</kbd> or click <b>Dent (goes in)</b> if it looks pressed in, or press <kbd>B</kbd> or click <b>Bump (sticks out)</b> if it looks raised out.</p>
+    <p class="small">Go with your immediate first impression. Your Part 2 answers are stored under your random study ID only (<span class="badge-id" id="pid_p2"></span>).</p>
+    <div class="btn-row">
+      <button class="primary" id="b_start_p2">Start Part 2 (~2 minutes, optional)</button>
+      <button class="secondary" id="b_skip_p2">Stop Here &amp; View My Results</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SCREEN 7: PART 2 BREAK ======================= -->
+<div class="panel" id="p_break2" style="display:none">
+  <h1>Short Break (Part 2)</h1>
+  <p>Halfway through Part 2! Rest your eyes for a few seconds, then continue.</p>
+  <div class="btn-row"><button class="primary" id="b_break2">Continue Part 2</button></div>
+</div>
+
+<!-- ========================== SCREEN 8: FINAL END ======================== -->
+<div class="panel" id="p_end" style="display:none">
+  <h1>Thank You for Taking Part!</h1>
+  <div id="final_p1_status"></div>
+  <div id="final_p2_status" style="display:none"></div>
+  <div id="final_backup_row" class="btn-row" style="margin-top:8px">
+    <button id="b_retry_p2" style="display:none">Retry Saving Part 2</button>
+    <button id="b_dl_all">Download Backup Copy (.json, ID only)</button>
+  </div>
+  <p class="small" style="margin-top:10px">
+    <b>Where your data is stored:</b> Study responses are stored in Netlify Forms on this study site under your random ID (<span class="badge-id" id="pid_end"></span>) only; your name (if provided) is stored in a separate registry form accessible only to Arina Kharlamova, Guoran Hu, and Abhishek Basu. Deletion requests: <a href="mailto:Abhishek.Basu@mbzuai.ac.ae">Abhishek.Basu@mbzuai.ac.ae</a>.
+  </p>
+  <div id="scorecard" class="scorecard" style="display:none"></div>
+</div>
+
+<!-- ============================ STAGE 1 (SIZE) =========================== -->
+<div id="stage1">
+  <div class="top-hud" id="hud1_top"></div>
+  <canvas id="cv1" width="768" height="768"></canvas>
+  <div class="p1-touch">
+    <button type="button" id="t_down">&minus; Smaller</button>
+    <button type="button" id="t_up">+ Bigger</button>
+    <button type="button" class="primary" id="t_ok">Confirm</button>
+  </div>
+  <div class="bot-hud" id="hud1_bot"></div>
+</div>
+
+<!-- =========================== STAGE 2 (RELIEF) ========================== -->
+<div id="stage2">
+  <div class="top-hud" id="hud2_top"></div>
+  <div id="p2_img_wrap"><img id="p2_img" alt="Surface relief stimulus"></div>
+  <div class="p2-btns">
+    <button type="button" class="p2-btn" id="b_dent">Dent (goes in) &nbsp;<kbd>D</kbd></button>
+    <button type="button" class="p2-btn" id="b_bump">Bump (sticks out) &nbsp;<kbd>B</kbd></button>
+  </div>
+  <div class="bot-hud" id="hud2_bot">Press <kbd>D</kbd> for Dent (goes in) or <kbd>B</kbd> for Bump (sticks out), or click a button.</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const DESIGN = window.DESIGN_V4;
+  const D1 = DESIGN.part1, D2 = DESIGN.part2;
+  const N = D1.canvas;
+  const DEFAULT_PX_MM = 323 / 85.6; // 3.7734 CSS px/mm
+  const qs = new URLSearchParams(location.search);
+  const INSTR = qs.get('instr') === 'objective' ? 'objective' : 'apparent';
+  const TEXT1 = {
+    apparent: 'Change the size of the lower sphere until the two spheres look equal in size, as they appear in the picture. Judge how big they look, not how big you think they would be in real life.',
+    objective: 'Imagine the scene is real. Change the size of the lower sphere until the two spheres would be the same physical size in the real scene.'
+  };
+  const STIM_MM = 160, COARSE = 1.03, FINE = 1.005, SMIN = 0.4, SMAX = 4.5;
+  const $ = id => document.getElementById(id);
+  const PANELS = ['p_intro','p_cal','p_instr1','p_break1','p_demo','p_p2_intro','p_break2','p_end'];
+  const showPanel = id => { for (const p of PANELS) $(p).style.display = (p === id ? 'block' : 'none'); };
+
+  // Deterministic seeded PRNG + crypto-random participant ID (unlinked to name!)
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(a, rnd){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function makeRandomId(){
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const arr = new Uint8Array(8);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (let i = 0; i < 8; i++) arr[i] = Math.floor(Math.random() * 256);
+    let out = 'V4_';
+    for (let i = 0; i < 8; i++) out += chars[arr[i] % chars.length];
+    return out;
+  }
+
+  const seed = Number(qs.get('seed')) || Math.floor(Math.random() * 1e9);
+  const rnd = mulberry32(seed);
+  const PARTICIPANT_ID = qs.get('pid') || makeRandomId();
+  $('pid_preview').textContent = PARTICIPANT_ID;
+  $('pid_demo').textContent = PARTICIPANT_ID;
+  $('pid_p2').textContent = PARTICIPANT_ID;
+  $('pid_end').textContent = PARTICIPANT_ID;
+
+  // State
+  let consentName = '';
+  let consentSaved = false;
+  let pxPerMm = DEFAULT_PX_MM, calStatus = 'skipped', calSliderMoved = false;
+  let trials1 = [], t1i = 0, s = 1, t1Start = 0, nKeys1 = 0, active1 = false;
+  let p1Data = null, p1Saved = false;
+  let trials2 = [], t2i = 0, t2Start = 0, active2 = false;
+  let p2Data = null, p2Saved = false, p2Started = false;
+  const imgs1 = {}, imgs2 = {};
+
+  function loadImg1(src){ return new Promise((res, rej) => { if (imgs1[src]) return res(imgs1[src]); const im = new Image(); im.onload = () => { imgs1[src] = im; res(im); }; im.onerror = rej; im.src = 'img/' + src; }); }
+  function loadImg2(src){ return new Promise((res, rej) => { if (imgs2[src]) return res(imgs2[src]); const im = new Image(); im.onload = () => { imgs2[src] = im; res(im); }; im.onerror = rej; im.src = 'img_p2/' + src; }); }
+
+  async function postNetlifyForm(formName, fields){
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return { ok: false, reason: 'local_file' };
+    try {
+      const params = new URLSearchParams(Object.assign({ 'form-name': formName }, fields));
+      const resp = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params.toString()
+      });
+      return { ok: resp.ok, status: resp.status };
+    } catch (err) {
+      return { ok: false, reason: String(err) };
+    }
+  }
+
+  // ---- Screen 1: Consent gate ----
+  $('chk_consent').onchange = () => { $('b_intro').disabled = !$('chk_consent').checked; };
+  $('b_intro').onclick = async () => {
+    if (!$('chk_consent').checked || $('b_intro').disabled) return;
+    $('b_intro').disabled = true;
+    try {
+      consentName = ($('pname').value || '').trim();
+      // Immediately post NAME + ID ONLY to separate registry form (never attached to answers!)
+      const res = await postNetlifyForm('v4-consent-registry', {
+        participant_id: PARTICIPANT_ID,
+        participant_name: consentName || '(not_provided)',
+        consented_18_plus: 'true',
+        timestamp_utc: new Date().toISOString()
+      });
+      consentSaved = res.ok;
+      // Clear name from DOM input so it's never lingering
+      $('pname').value = '';
+      showPanel('p_cal');
+      updCal();
+    } finally {
+      $('b_intro').disabled = false;
+    }
+  };
+
+  // ---- Screen 2: Calibration ----
+  function updCal(){
+    const w = +$('calr').value;
+    $('card').style.width = w + 'px';
+    $('card').style.height = (w * 53.98 / 85.6).toFixed(1) + 'px';
+    $('calinfo').textContent = 'Current slider setting: ' + (w / 85.6).toFixed(2) + ' CSS px/mm (' + w + ' CSS px wide)';
+  }
+  $('calr').oninput = () => { calSliderMoved = true; updCal(); };
+  $('b_cal_done').onclick = () => {
+    pxPerMm = +$('calr').value / 85.6;
+    calStatus = 'done';
+    $('instrtext').textContent = TEXT1[INSTR];
+    showPanel('p_instr1');
+  };
+  $('b_cal_skip').onclick = () => {
+    pxPerMm = DEFAULT_PX_MM;
+    calStatus = 'skipped';
+    calSliderMoved = false;
+    $('instrtext').textContent = TEXT1[INSTR];
+    showPanel('p_instr1');
+  };
+
+  // ---- Screen 3: Part 1 Start ----
+  $('b_instr1').onclick = startPart1;
+  $('b_break1').onclick = () => { showPanel(null); $('stage1').classList.add('on'); nextTrial1(); };
+
+  function assignBalancedStarts(list){
+    // Strictly half above [1.20, 1.55] x far_scale, half below [0.65, 0.83] x far_scale!
+    const n = list.length;
+    const half = Math.floor(n / 2);
+    const sides = [];
+    for (let i = 0; i < half; i++) sides.push('above');
+    for (let i = 0; i < half; i++) sides.push('below');
+    if (sides.length < n) sides.push(rnd() < 0.5 ? 'above' : 'below');
+    shuffle(sides, rnd);
+    for (let i = 0; i < n; i++) {
+      const side = sides[i];
+      list[i].start_side = side;
+      const mult = side === 'above'
+        ? (1.20 + rnd() * 0.35)   // [1.20, 1.55] above true match
+        : (0.65 + rnd() * 0.18);  // [0.65, 0.83] below true match
+      list[i].s_start = Number((list[i].far_scale * mult).toFixed(4));
+    }
+  }
+
+  async function startPart1(){
+    if ($('b_instr1').disabled) return;
+    $('b_instr1').disabled = true;
+    const main = D1.conditions.map(c => Object.assign({ is_catch: false, practice: false }, c));
+    const catches = D1.catch.map(c => Object.assign({ is_catch: true, practice: false }, c));
+    assignBalancedStarts(main);     // EXACTLY 15 above, 15 below!
+    assignBalancedStarts(catches);  // balanced across the 3 catch trials!
+    const scored = main.concat(catches);
+    shuffle(scored, rnd);
+    scored.forEach((t, idx) => { t.scored_idx = idx + 1; t.scored_total = scored.length; });
+
+    const prac = D1.practice.map((c, idx) => {
+      const side = idx % 2 === 0 ? 'above' : 'below';
+      const mult = side === 'above' ? 1.32 : 0.74;
+      return Object.assign({ is_catch: false, practice: true, prac_idx: idx + 1, prac_total: D1.practice.length,
+                             start_side: side, s_start: Number((c.far_scale * mult).toFixed(4)) }, c);
+    });
+    trials1 = prac.concat(scored);
+    if (qs.get('short') === '1') {
+      // keep 2 practice + 4 main + 3 catch for quick automated testing
+      const subMain = scored.filter(t => !t.is_catch).slice(0, 4);
+      const subCatch = scored.filter(t => t.is_catch);
+      const subScored = subMain.concat(subCatch);
+      subScored.forEach((t, idx) => { t.scored_idx = idx + 1; t.scored_total = subScored.length; });
+      trials1 = prac.concat(subScored);
+    }
+
+    await Promise.all([...new Set(trials1.flatMap(t => [t.bg, t.sprite]))].map(loadImg1));
+    const cssW = Math.min(STIM_MM * pxPerMm, window.innerWidth - 28, window.innerHeight - 110);
+    $('cv1').style.width = cssW + 'px'; $('cv1').style.height = cssW + 'px';
+
+    // NOTE: NO participant_name anywhere in p1Data! ID ONLY!
+    p1Data = {
+      meta: {
+        participant_id: PARTICIPANT_ID,
+        version: D1.version,
+        seed: seed,
+        instr: INSTR,
+        calibration_status: calStatus,
+        calibration_slider_moved: calSliderMoved,
+        px_per_mm: Number(pxPerMm.toFixed(4)),
+        default_px_per_mm: Number(DEFAULT_PX_MM.toFixed(4)),
+        stim_mm_requested: STIM_MM,
+        stim_css_px: Math.round(cssW),
+        stim_mm_actual: Number((cssW / pxPerMm).toFixed(2)),
+        viewing_distance_cm: 57,
+        screen: [screen.width, screen.height],
+        window: [innerWidth, innerHeight],
+        dpr: devicePixelRatio,
+        ua: navigator.userAgent,
+        started: new Date().toISOString(),
+        R_GT: D1.R_GT
+      },
+      demographics: null,
+      catch_summary: null,
+      trials: []
+    };
+    showPanel(null);
+    $('stage1').classList.add('on');
+    t1i = 0;
+    nextTrial1();
+  }
+
+  function draw1(t){
+    const cv = $('cv1'), g = cv.getContext('2d');
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.clearRect(0, 0, N, N);
+    g.drawImage(imgs1[t.bg], 0, 0, N, N);
+    const sp = imgs1[t.sprite], bs = t.sprite_scale || 1;
+    for (const [pt, sc] of [[t.far, t.far_scale], [t.near, s]]) {
+      const w = sp.width * bs * sc, h = sp.height * bs * sc;
+      let x0 = pt[0] - t.anchor[0] * bs * sc, y0 = pt[1] - t.anchor[1] * bs * sc;
+      if (Math.abs(sc - 1) < 1e-9) { x0 = Math.round(x0); y0 = Math.round(y0); }
+      g.drawImage(sp, x0, y0, w, h);
+    }
+  }
+
+  function nextTrial1(){
+    if (t1i >= trials1.length) {
+      $('stage1').classList.remove('on');
+      showPanel('p_demo');
+      return;
+    }
+    const t = trials1[t1i];
+    s = t.s_start;
+    nKeys1 = 0;
+    const cv = $('cv1'), g = cv.getContext('2d');
+    g.fillStyle = '#7f7f7f'; g.fillRect(0, 0, N, N);
+    $('hud1_bot').textContent = '';
+    active1 = false;
+    setTimeout(() => {
+      draw1(t);
+      t1Start = performance.now();
+      active1 = true;
+      if (t.practice) {
+        $('hud1_top').innerHTML = '<span class="badge-prac">PRACTICE</span>Practice ' + t.prac_idx + ' of ' + t.prac_total + ' (not scored)';
+      } else {
+        $('hud1_top').textContent = 'Trial ' + t.scored_idx + ' of ' + t.scored_total;
+      }
+      $('hud1_bot').textContent = '↑ / ↓ (or wheel): resize lower sphere   |   Shift: fine   |   Enter or Space: confirm';
+    }, 450);
+  }
+
+  function adjust1(f){ s = Math.min(SMAX, Math.max(SMIN, s * f)); nKeys1++; draw1(trials1[t1i]); }
+  $('t_up').onclick = () => { if (active1) adjust1(COARSE); };
+  $('t_down').onclick = () => { if (active1) adjust1(1 / COARSE); };
+  $('t_ok').onclick = () => { if (active1) confirmTrial1(); };
+
+  function confirmTrial1(){
+    const t = trials1[t1i];
+    if (nKeys1 === 0 && !t._warned) {
+      t._warned = true;
+      $('hud1_bot').textContent = 'Looks equal already? Press Enter or Space again to confirm as-is, or use ↑ / ↓ to adjust.';
+      return;
+    }
+    active1 = false;
+    const pse = s / t.far_scale;
+    const catchFailed = t.is_catch ? (Math.abs(Math.log(pse)) > D1.catch_fail_log_tol) : false;
+    p1Data.trials.push({
+      idx: t1i,
+      scored_idx: t.practice ? null : t.scored_idx,
+      cond: t.cond, level: t.level, target: t.target, rep: t.rep, bg: t.bg,
+      practice: !!t.practice, is_catch: !!t.is_catch,
+      far_scale: t.far_scale, start_side: t.start_side, s_start: t.s_start,
+      s_final: Number(s.toFixed(5)), pse: Number(pse.toFixed(5)),
+      catch_failed: catchFailed, n_keys: nKeys1,
+      rt_ms: Math.round(performance.now() - t1Start)
+    });
+    t1i++;
+    // Halfway break after half of scored trials
+    const mid = D1.practice.length + Math.floor((trials1.length - D1.practice.length) / 2);
+    if (t1i === mid && trials1.length >= 16) {
+      $('stage1').classList.remove('on');
+      showPanel('p_break1');
+      return;
+    }
+    nextTrial1();
+  }
+
+  // ---- Screen 5: Demographics + Save Part 1 BEFORE Part 2! ----
+  let savingP1 = false;
+  async function savePart1(){
+    if (savingP1) return p1Saved;
+    savingP1 = true;
+    $('b_retry_p1').disabled = true;
+    $('b_start_p2').disabled = true;
+    $('b_skip_p2').disabled = true;
+    try {
+      const box = $('p1_status');
+      box.className = 'status-warn';
+      box.textContent = 'Saving your Part 1 responses...';
+      const res = await postNetlifyForm('v4-part1-size', {
+        participant_id: PARTICIPANT_ID,
+        version: D1.version,
+        calibration_status: p1Data.meta.calibration_status,
+        px_per_mm: String(p1Data.meta.px_per_mm),
+        n_trials: String(p1Data.trials.length),
+        n_catch_failed: String(p1Data.catch_summary.n_failed),
+        catch_flagged: String(p1Data.catch_summary.flagged),
+        device_type: p1Data.demographics.device_type,
+        vision: p1Data.demographics.normal_or_corrected_vision,
+        age_range: p1Data.demographics.age_range,
+        started: p1Data.meta.started,
+        finished: p1Data.meta.finished,
+        payload: JSON.stringify(p1Data)
+      });
+      // Retry consent registry quietly if it failed earlier
+      if (!consentSaved && res.ok) {
+        const cr = await postNetlifyForm('v4-consent-registry', {
+          participant_id: PARTICIPANT_ID,
+          participant_name: consentName || '(not_provided)',
+          consented_18_plus: 'true',
+          timestamp_utc: p1Data.meta.started
+        });
+        consentSaved = cr.ok;
+      }
+      p1Saved = res.ok;
+      if (res.ok) {
+        box.className = 'status-ok';
+        box.textContent = 'Responses saved (Part 1 confirmed by server under study ID ' + PARTICIPANT_ID + ').';
+        $('p1_backup_row').style.display = 'none';
+      } else {
+        box.className = 'status-err';
+        box.textContent = 'Error: could not save your Part 1 responses to the server. A .json backup has been downloaded automatically; please email it to Abhishek.Basu@mbzuai.ac.ae (or click Retry / Download below).';
+        $('p1_backup_row').style.display = 'flex';
+        downloadJson(p1Data, 'survey_v4_part1_' + PARTICIPANT_ID);
+      }
+      return res.ok;
+    } finally {
+      savingP1 = false;
+      $('b_retry_p1').disabled = false;
+      $('b_start_p2').disabled = false;
+      $('b_skip_p2').disabled = false;
+    }
+  }
+
+  $('b_demo').onclick = async () => {
+    if ($('b_demo').disabled) return;
+    const dev = document.querySelector('input[name="q_device"]:checked');
+    const vis = document.querySelector('input[name="q_vision"]:checked');
+    if (!dev || !vis) { $('demo_err').style.display = 'block'; return; }
+    $('demo_err').style.display = 'none';
+    $('b_demo').disabled = true;
+    p1Data.demographics = {
+      device_type: dev.value,
+      normal_or_corrected_vision: vis.value,
+      age_range: $('q_age').value
+    };
+    const catchTrials = p1Data.trials.filter(t => t.is_catch);
+    const nFail = catchTrials.filter(t => t.catch_failed).length;
+    p1Data.catch_summary = { n_catch: catchTrials.length, n_failed: nFail, flagged: nFail >= D1.catch_flag_min_fails };
+    p1Data.meta.finished = new Date().toISOString();
+    showPanel('p_p2_intro');
+    // Disable Part 2 / Stop buttons until Part 1 save resolves so p1Saved never races with showFinalScreen()!
+    $('b_start_p2').disabled = true;
+    $('b_skip_p2').disabled = true;
+    try {
+      await savePart1();
+    } finally {
+      $('b_start_p2').disabled = false;
+      $('b_skip_p2').disabled = false;
+      $('b_demo').disabled = false;
+    }
+  };
+
+  $('b_retry_p1').onclick = savePart1;
+  $('b_dl_p1').onclick = () => downloadJson(p1Data, 'survey_v4_part1_' + PARTICIPANT_ID);
+
+  // ---- Screen 6: Optional Part 2 vs Stop Here ----
+  $('b_skip_p2').onclick = () => showFinalScreen();
+  $('b_start_p2').onclick = () => startPart2();
+  $('b_break2').onclick = () => { showPanel(null); $('stage2').classList.add('on'); nextTrial2(); };
+
+  async function startPart2(){
+    if (p2Started || $('b_start_p2').disabled) return;
+    $('b_start_p2').disabled = true;
+    $('b_skip_p2').disabled = true;
+    p2Started = true;
+    const main = D2.trials.map(t => Object.assign({}, t));
+    const catches = D2.catch.map(t => Object.assign({}, t));
+    const scored = main.concat(catches);
+    shuffle(scored, rnd);
+    scored.forEach((t, idx) => { t.scored_idx = idx + 1; t.scored_total = scored.length; });
+    const prac = D2.practice.map((t, idx) => Object.assign({ prac_idx: idx + 1, prac_total: D2.practice.length }, t));
+    trials2 = prac.concat(scored);
+    if (qs.get('short') === '1') {
+      const subMain = scored.filter(t => !t.is_catch).slice(0, 4);
+      const subCatch = scored.filter(t => t.is_catch);
+      const subScored = subMain.concat(subCatch);
+      subScored.forEach((t, idx) => { t.scored_idx = idx + 1; t.scored_total = subScored.length; });
+      trials2 = prac.slice(0, 2).concat(subScored);
+    }
+
+    // Preload first 8 images immediately, rest in background
+    await Promise.all(trials2.slice(0, 8).map(t => loadImg2(t.file)));
+    trials2.slice(8).forEach(t => { loadImg2(t.file).catch(() => {}); });
+
+    // NOTE: NO participant_name anywhere in p2Data! ID ONLY!
+    p2Data = {
+      meta: {
+        participant_id: PARTICIPANT_ID,
+        version: D2.version,
+        seed: seed,
+        started: new Date().toISOString(),
+        finished: null
+      },
+      catch_summary: null,
+      trials: []
+    };
+    showPanel(null);
+    $('stage2').classList.add('on');
+    t2i = 0;
+    nextTrial2();
+  }
+
+  function nextTrial2(){
+    if (t2i >= trials2.length) {
+      $('stage2').classList.remove('on');
+      finishPart2();
+      return;
+    }
+    const t = trials2[t2i];
+    active2 = false;
+    $('p2_img').style.visibility = 'hidden';
+    if (t.is_practice) {
+      $('hud2_top').innerHTML = '<span class="badge-prac">PRACTICE (not scored)</span>Trial ' + (t2i + 1) + ' of ' + trials2.length;
+    } else {
+      $('hud2_top').textContent = 'Trial ' + (t2i + 1) + ' of ' + trials2.length;
+    }
+    setTimeout(async () => {
+      try { await loadImg2(t.file); } catch (e) {}
+      $('p2_img').src = 'img_p2/' + t.file;
+      $('p2_img').style.visibility = 'visible';
+      t2Start = performance.now();
+      active2 = true;
+    }, 320);
+  }
+
+  function respondPart2(choice){
+    if (!active2) return;
+    active2 = false;
+    const t = trials2[t2i];
+    const rt = Math.round(performance.now() - t2Start);
+    const correct = (choice === t.true_polarity);
+    p2Data.trials.push({
+      idx: t2i,
+      scored_idx: t.is_practice ? null : t.scored_idx,
+      trial_id: t.trial_id, pair_id: t.pair_id, scene_id: t.scene_id,
+      material: t.material, shape: t.shape, camera: t.camera,
+      az_deg: t.az_deg, rot_deg: t.rot_deg, eff_image_light: t.eff_image_light,
+      true_polarity: t.true_polarity, is_practice: !!t.is_practice, is_catch: !!t.is_catch,
+      response: choice, correct: correct, rt_ms: rt
+    });
+    t2i++;
+    const mid = D2.practice.length + Math.floor((trials2.length - D2.practice.length) / 2);
+    if (t2i === mid && trials2.length >= 40) {
+      $('stage2').classList.remove('on');
+      showPanel('p_break2');
+      return;
+    }
+    nextTrial2();
+  }
+
+  $('b_dent').onclick = () => respondPart2('dent');
+  $('b_bump').onclick = () => respondPart2('bump');
+
+  // Unified keyboard handler for Part 1 and Part 2
+  window.addEventListener('keydown', e => {
+    if (active1) {
+      if (e.key === 'ArrowUp') { adjust1(e.shiftKey ? FINE : COARSE); e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { adjust1(1 / (e.shiftKey ? FINE : COARSE)); e.preventDefault(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) confirmTrial1(); }
+    } else if (active2) {
+      if (e.key === 'd' || e.key === 'D') { e.preventDefault(); if (!e.repeat) respondPart2('dent'); }
+      else if (e.key === 'b' || e.key === 'B') { e.preventDefault(); if (!e.repeat) respondPart2('bump'); }
+    }
+  });
+  window.addEventListener('wheel', e => {
+    if (!active1) return;
+    adjust1(e.deltaY < 0 ? COARSE : 1 / COARSE);
+    e.preventDefault();
+  }, { passive: false });
+
+  let savingP2 = false;
+  async function savePart2(){
+    if (savingP2) return p2Saved;
+    savingP2 = true;
+    $('b_retry_p2').disabled = true;
+    try {
+      const box = $('final_p2_status');
+      box.style.display = 'block';
+      box.className = 'status-warn';
+      box.textContent = 'Saving your Part 2 responses...';
+      const res = await postNetlifyForm('v4-part2-relief', {
+        participant_id: PARTICIPANT_ID,
+        version: D2.version,
+        n_trials: String(p2Data.trials.length),
+        n_catch_failed: String(p2Data.catch_summary.n_failed),
+        catch_flagged: String(p2Data.catch_summary.flagged),
+        started: p2Data.meta.started,
+        finished: p2Data.meta.finished,
+        payload: JSON.stringify(p2Data)
+      });
+      p2Saved = res.ok;
+      if (res.ok) {
+        box.className = 'status-ok';
+        box.textContent = 'Part 2 responses saved (confirmed by server under study ID ' + PARTICIPANT_ID + ').';
+        $('b_retry_p2').style.display = 'none';
+      } else {
+        box.className = 'status-err';
+        box.textContent = 'Error: could not save your Part 2 responses to the server. Please click Retry or download the .json backup below and send it to Abhishek.Basu@mbzuai.ac.ae.';
+        $('b_retry_p2').style.display = 'inline-block';
+      }
+      return res.ok;
+    } finally {
+      savingP2 = false;
+      $('b_retry_p2').disabled = false;
+    }
+  }
+
+  let autoDownloadCount = 0;
+  function triggerFinalBackup(){
+    const bundle = { participant_id: PARTICIPANT_ID, part1: p1Data, part2: p2Data };
+    downloadJson(bundle, 'survey_v4_responses_' + PARTICIPANT_ID);
+    autoDownloadCount++;
+  }
+
+  async function finishPart2(){
+    const catchTrials = p2Data.trials.filter(t => t.is_catch);
+    const nFail = catchTrials.filter(t => !t.correct).length;
+    p2Data.catch_summary = { n_catch: catchTrials.length, n_failed: nFail, flagged: nFail >= D2.catch_flag_min_fails };
+    p2Data.meta.finished = new Date().toISOString();
+    showFinalScreen(false);
+    await savePart2();
+    triggerFinalBackup();
+  }
+
+  function showFinalScreen(autoBackupNow = true){
+    showPanel('p_end');
+    const b1 = $('final_p1_status');
+    if (p1Saved) {
+      b1.className = 'status-ok';
+      b1.textContent = 'Responses saved: Part 1 confirmed by server under study ID ' + PARTICIPANT_ID + ' (a .json backup copy also downloads automatically).';
+    } else {
+      b1.className = 'status-err';
+      b1.textContent = 'Part 1 could not be saved to the server. A .json backup has been downloaded; please email it to Abhishek.Basu@mbzuai.ac.ae.';
+    }
+    renderScorecard();
+    if (autoBackupNow) triggerFinalBackup();
+  }
+
+  $('b_retry_p2').onclick = savePart2;
+  $('b_dl_all').onclick = triggerFinalBackup;
+
+  function downloadJson(obj, stem){
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = stem + '_' + Date.now() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function renderScorecard(){
+    if (!p1Data) return;
+    const main = p1Data.trials.filter(t => !t.practice && !t.is_catch && t.pse > 0);
+    if (!main.length) return;
+    const gmean = arr => Math.exp(arr.reduce((a, b) => a + Math.log(b), 0) / arr.length);
+    const pctNum = r => Math.round((r - 1) * 100);
+    const byLvl = lvl => main.filter(t => t.level === lvl).map(t => t.pse);
+    const byCond = c => main.filter(t => t.cond === c).map(t => t.pse);
+
+    const rows = [];
+    const ctrl = byLvl('blank').concat(byLvl('scrambled'));
+    if (ctrl.length) rows.push(['Grey & scrambled controls', pctNum(gmean(ctrl)), 'ctrl']);
+    if (byLvl('ponzo').length) rows.push(['2D converging lines (Ponzo)', pctNum(gmean(byLvl('ponzo'))), '']);
+    if (byLvl('wire').length) rows.push(['3D wireframe corridor', pctNum(gmean(byLvl('wire'))), '']);
+    if (byLvl('clay').length) rows.push(['3D matte clay corridor', pctNum(gmean(byLvl('clay'))), '']);
+    if (byCond('pbr|sphere').length) rows.push(['Photorealistic PBR (floating)', pctNum(gmean(byCond('pbr|sphere'))), '']);
+    if (byCond('pbr|sphere_shadow').length) rows.push(['Photorealistic PBR (+ shadow)', pctNum(gmean(byCond('pbr|sphere_shadow'))), 'shadow']);
+
+    const maxAbs = Math.max(50, ...rows.map(r => Math.abs(r[1])));
+    const barsHtml = rows.map(([lbl, p, cls]) => {
+      const w = Math.max(2, Math.min(100, Math.round(Math.abs(p) / maxAbs * 100)));
+      const sign = (p >= 0 ? '+' : '') + p + '%';
+      return '<div class="sc-row"><div>' + lbl + '</div><div class="sc-track"><div class="sc-fill' + (cls ? ' ' + cls : '') + '" style="width:' + w + '%"></div></div><div class="sc-num">' + sign + '</div></div>';
+    }).join('');
+
+    let p2Html = '';
+    if (p2Data && p2Data.trials.length) {
+      const m2 = p2Data.trials.filter(t => !t.is_practice && !t.is_catch);
+      const acc = arr => arr.length ? Math.round(100 * arr.filter(t => t.correct).length / arr.length) + '%' : 'N/A';
+      const camATop = m2.filter(t => t.camera === 'camA_nadir' && t.eff_image_light === 'top');
+      const camABot = m2.filter(t => t.camera === 'camA_nadir' && t.eff_image_light === 'bottom');
+      const camBAll = m2.filter(t => t.camera === 'camB_oblique');
+      p2Html = '<div class="sc-note"><b>Your Part 2 (Light-from-Above Relief) Summary:</b> Top-down nadir view: <b>' + acc(camATop) +
+        '</b> correct when lit from above vs <b>' + acc(camABot) + '</b> when lit from below (classic crater illusion!). Oblique view with perspective: <b>' + acc(camBAll) + '</b> correct overall.</div>';
+    }
+
+    const sc = $('scorecard');
+    sc.innerHTML =
+      '<h2 style="margin-top:0">What Was This Study About?</h2>' +
+      '<p style="font-size:14.5px"><b>Part 1 (Emmert&rsquo;s Law):</b> On every main picture, the upper and lower spheres were the <b>exact same size in pixels</b>! ' +
+      'Because the upper floor spot sits <b>1.90&times; farther away (+90.2%)</b> in our calibrated 3D corridor, your visual system rescales perceived size with perceived depth.</p>' +
+      '<div class="sc-bars">' + barsHtml + '</div>' +
+      '<p class="small">Formula: perceived ratio R = s_final / far_scale (0% = exact pixel size, +90.2% = full physical 3D corridor ratio 1.902&times;).</p>' +
+      p2Html +
+      '<p class="small">Thank you for helping with our MBZUAI vision project! Please don&rsquo;t share the debrief with others who haven&rsquo;t participated yet.</p>';
+    sc.style.display = 'block';
+  }
+
+  // Hook for automated end-to-end verification (never stores name!)
+  window.__v4 = {
+    get participantId(){ return PARTICIPANT_ID; },
+    get p1Data(){ return p1Data; },
+    get p2Data(){ return p2Data; },
+    get trials1(){ return trials1; },
+    get trials2(){ return trials2; },
+    get p1Saved(){ return p1Saved; },
+    get p2Saved(){ return p2Saved; },
+    get autoDownloadCount(){ return autoDownloadCount; }
+  };
+})();
+</script>
+</body>
+</html>

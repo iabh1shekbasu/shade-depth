@@ -1,0 +1,49 @@
+# Experiment 3: Moving light, stationary ball (pure moving shadows + orbiting sun)
+experiment: exp3
+name: exp3_moving_light
+hypothesis: H1_H3_bridge
+seed: 42
+
+paths:
+  data_root: "${DATA_ROOT:-data/exp3}"
+  output_root: "${OUT_ROOT:-outputs/exp3}"
+  results_json: "results/exp3_moving_light.json"
+
+rendering:
+  engine: CYCLES
+  blender_version: "4.3.0"
+  resolution: [512, 384]
+  samples: 48
+  smoke_resolution: [256, 192]
+  smoke_samples: 8
+  fov_deg: 52.0
+  camera_loc: [0.0, 0.0, 1.40]
+  camera_look_at: [0.0, 4.4, 0.25]
+  n_layouts: 24
+  n_frames: 16
+  smoke_frames: 4
+  modes:
+    main: pure_moving_shadow
+    side: orbiting_sun
+  include_static_drift_check: true
+
+models:
+  - da2_small
+  - da2_base
+  - da2_large
+  - da3_large
+  - da3mono_large
+  - dpt_large
+  - depthpro
+  - moge2
+  - metric3d_vitl
+  - zoedepth
+  - marigold
+  - vda_small
+  - vda_large
+  - depthcrafter
+
+stats:
+  n_bootstrap: 10000
+  ci_level: 0.95
+  diffusion_seeds: [0, 1, 2]

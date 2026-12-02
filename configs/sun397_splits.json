@@ -1,0 +1,27 @@
+{
+  "dataset": "tanganke/sun397",
+  "source_url": "https://huggingface.co/datasets/tanganke/sun397",
+  "license_note": "SUN397 images are NOT redistributed in this repository; see THIRD_PARTY.md and scripts/download_sun397.py.",
+  "zero_shot_test": {
+    "n_photos": 30,
+    "manifest_file": "configs/sun397_test_manifest.json",
+    "description": "30 SUN397 test photographs (15 indoor + 15 outdoor) selected by exact shard/row manifest; strictly disjoint from fine-tuning shards."
+  },
+  "rotation_finetune_pool": {
+    "parquet_shards": [
+      "data/train-00002-of-00018.parquet",
+      "data/train-00005-of-00018.parquet",
+      "data/train-00008-of-00018.parquet",
+      "data/train-00011-of-00018.parquet",
+      "data/train-00014-of-00018.parquet",
+      "data/train-00017-of-00018.parquet"
+    ],
+    "shard_ids": [2, 5, 8, 11, 14, 17],
+    "split_rng": "numpy.random.default_rng(42).permutation(N)",
+    "n_total": 6541,
+    "n_heldout": 400,
+    "heldout_slice": "perm[:400]",
+    "n_train": 6141,
+    "train_slice": "perm[400:]"
+  }
+}

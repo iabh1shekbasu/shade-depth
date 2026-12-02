@@ -1,0 +1,67 @@
+# Experiment 2: Shadow-vs.-size 4x5 factorial cue combination across 4 worlds (H3)
+experiment: exp2
+name: exp2_shadow_vs_size_factorial
+hypothesis: H3
+seed: 42
+
+paths:
+  data_root: "${DATA_ROOT:-data/exp2}"
+  output_root: "${OUT_ROOT:-outputs/exp2}"
+  results_json: "results/exp2_shadow_vs_size_factorial.json"
+
+rendering:
+  engine: CYCLES
+  blender_version: "4.3.0"
+  resolution: [512, 384]
+  samples: 28
+  smoke_resolution: [256, 192]
+  smoke_samples: 8
+  n_frames: 16
+  smoke_frames: 4
+  worlds:
+    - E1_kersten_room
+    - E2_open_lawn
+    - E3_open_wood_plank
+    - E4_granite_cobblestone
+  layouts_by_world:
+    E1_kersten_room: 20
+    E2_open_lawn: 12
+    E3_open_wood_plank: 12
+    E4_granite_cobblestone: 8
+  n_layouts: 52
+  velocity_grid: [0.0, 0.2, 0.5, 1.0]
+  size_lambda_grid: [-1.0, 0.0, 0.5, 1.0, 1.5]
+  core_2x2:
+    shadow_absent_v: 0.0
+    shadow_present_v: 1.0
+    size_constant_lam: 0.0
+    size_opposing_lam: 1.0
+  empty_plate_composite: true
+
+models:
+  - da2_small
+  - da2_base
+  - da2_large
+  - da3_large
+  - da3mono_large
+  - dpt_large
+  - depthpro
+  - moge2
+  - metric3d_vitl
+  - zoedepth
+  - marigold
+  - vda_small
+  - vda_large
+  - depthcrafter
+
+stats:
+  n_bootstrap: 10000
+  ci_level: 0.95
+  holm_alpha: 0.05
+  diffusion_seeds: [0, 1, 2]
+  neutral_thresholds_theta_p:
+    da2_large: 0.747
+    vda_large: 0.733
+    moge2: 0.833
+    zoedepth: 0.715
+    depthpro: 0.643

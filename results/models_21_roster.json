@@ -1,0 +1,301 @@
+{
+  "course": "CV8508",
+  "date": "2026-12-02",
+  "n_checkpoints": 21,
+  "models": [
+    {
+      "idx": 1,
+      "key": "da2_small",
+      "label": "DA-V2-Small",
+      "family": "relative",
+      "checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
+      "params": "24.8M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4"
+      ]
+    },
+    {
+      "idx": 2,
+      "key": "da2_base",
+      "label": "DA-V2-Base",
+      "family": "relative",
+      "checkpoint": "depth-anything/Depth-Anything-V2-Base-hf",
+      "params": "97.5M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4"
+      ]
+    },
+    {
+      "idx": 3,
+      "key": "da2_large",
+      "label": "DA-V2-Large",
+      "family": "relative",
+      "checkpoint": "depth-anything/Depth-Anything-V2-Large-hf",
+      "params": "335.3M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4"
+      ]
+    },
+    {
+      "idx": 4,
+      "key": "da3_large",
+      "label": "DA3-Large",
+      "family": "relative",
+      "checkpoint": "depth-anything/DA3-LARGE",
+      "params": "410.9M (351.6M depth)",
+      "raw_type": "depth",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4",
+        "Exp 5"
+      ]
+    },
+    {
+      "idx": 5,
+      "key": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "family": "relative",
+      "checkpoint": "depth-anything/DA3MONO-LARGE",
+      "params": "334.2M",
+      "raw_type": "depth",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4",
+        "Exp 5"
+      ]
+    },
+    {
+      "idx": 6,
+      "key": "dpt_large",
+      "label": "DPT-Large",
+      "family": "relative",
+      "checkpoint": "Intel/dpt-large",
+      "params": "343M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4 (footprints)"
+      ]
+    },
+    {
+      "idx": 7,
+      "key": "depthpro",
+      "label": "Depth Pro",
+      "family": "metric",
+      "checkpoint": "apple/DepthPro-hf",
+      "params": "952M",
+      "raw_type": "metric_depth",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4 (footprints)",
+        "Exp 5"
+      ]
+    },
+    {
+      "idx": 8,
+      "key": "moge2",
+      "label": "MoGe-2",
+      "family": "metric",
+      "checkpoint": "Ruicheng/moge-2-vitl",
+      "params": "331M",
+      "raw_type": "metric_depth",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4 (footprints)",
+        "Exp 5"
+      ]
+    },
+    {
+      "idx": 9,
+      "key": "metric3d_vitl",
+      "label": "Metric3D v2",
+      "family": "metric",
+      "checkpoint": "JUGGHM/Metric3D/metric_depth_vit_large_800k.pth",
+      "params": "304M",
+      "raw_type": "metric_depth",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4 (footprints)",
+        "Exp 5"
+      ]
+    },
+    {
+      "idx": 10,
+      "key": "zoedepth",
+      "label": "ZoeDepth",
+      "family": "metric",
+      "checkpoint": "Intel/zoedepth-nyu-kitti",
+      "params": "345M",
+      "raw_type": "metric_depth",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4 (footprints)",
+        "Exp 5"
+      ]
+    },
+    {
+      "idx": 11,
+      "key": "marigold",
+      "label": "Marigold (ens=10)",
+      "family": "diffusion",
+      "checkpoint": "prs-eth/marigold-depth-v1-1",
+      "params": "865.9M UNet (~1.3B full, 3 seeds)",
+      "raw_type": "affine_depth",
+      "experiments": [
+        "Exp 1",
+        "Exp 2",
+        "Exp 3",
+        "Exp 4 (footprints)"
+      ]
+    },
+    {
+      "idx": 12,
+      "key": "vda_small",
+      "label": "VDA-Small",
+      "family": "video",
+      "checkpoint": "depth-anything/Video-Depth-Anything-Small",
+      "params": "28.4M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 2",
+        "Exp 3"
+      ]
+    },
+    {
+      "idx": 13,
+      "key": "vda_large",
+      "label": "VDA-Large",
+      "family": "video",
+      "checkpoint": "depth-anything/Video-Depth-Anything-Large",
+      "params": "381.8M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 2",
+        "Exp 3"
+      ]
+    },
+    {
+      "idx": 14,
+      "key": "depthcrafter",
+      "label": "DepthCrafter",
+      "family": "video_diffusion",
+      "checkpoint": "tencent/DepthCrafter + svd-xt",
+      "params": "~1.5B (3 seeds)",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 2",
+        "Exp 3"
+      ]
+    },
+    {
+      "idx": 15,
+      "key": "dsine",
+      "label": "DSINE",
+      "family": "normal",
+      "checkpoint": "hugoycj/DSINE-hub:DSINE",
+      "params": "72M",
+      "raw_type": "normal",
+      "experiments": [
+        "Exp 4"
+      ]
+    },
+    {
+      "idx": 16,
+      "key": "moge2_normal",
+      "label": "MoGe-2 Normals",
+      "family": "normal",
+      "checkpoint": "Ruicheng/moge-2-vitl-normal",
+      "params": "331M",
+      "raw_type": "normal",
+      "experiments": [
+        "Exp 4"
+      ]
+    },
+    {
+      "idx": 17,
+      "key": "marigold_normals",
+      "label": "Marigold Normals",
+      "family": "diffusion_normal",
+      "checkpoint": "prs-eth/marigold-normals-v1-1",
+      "params": "~1.3B (3 seeds)",
+      "raw_type": "normal",
+      "experiments": [
+        "Exp 4 (footprints)"
+      ]
+    },
+    {
+      "idx": 18,
+      "key": "lotus_normals",
+      "label": "Lotus Normals",
+      "family": "diffusion_normal",
+      "checkpoint": "jingheya/lotus-normal-g-v1-1",
+      "params": "~1.3B (3 seeds)",
+      "raw_type": "normal",
+      "experiments": [
+        "Exp 4 (footprints)"
+      ]
+    },
+    {
+      "idx": 19,
+      "key": "da2_small_rotft",
+      "label": "DA-V2-S (RotFT)",
+      "family": "finetuned",
+      "checkpoint": "depth-anything/Depth-Anything-V2-Small-hf + rotation fine-tune",
+      "params": "24.8M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 4"
+      ]
+    },
+    {
+      "idx": 20,
+      "key": "da2_base_rotft",
+      "label": "DA-V2-B (RotFT)",
+      "family": "finetuned",
+      "checkpoint": "depth-anything/Depth-Anything-V2-Base-hf + rotation fine-tune",
+      "params": "97.5M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 4"
+      ]
+    },
+    {
+      "idx": 21,
+      "key": "da2_large_rotft",
+      "label": "DA-V2-L (RotFT)",
+      "family": "finetuned",
+      "checkpoint": "depth-anything/Depth-Anything-V2-Large-hf + rotation fine-tune",
+      "params": "335.3M",
+      "raw_type": "disparity",
+      "experiments": [
+        "Exp 4"
+      ]
+    }
+  ]
+}

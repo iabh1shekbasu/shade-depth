@@ -18,15 +18,22 @@ _FAMILY_COLORS = {"metric": "#1f77b4", "relative": "#d62728", "diffusion": "#946
 def make_figure1(results_dir: Path, out_path: Path) -> Path:
     """Render Figure 1 from ``results/exp1_cast_shadow_lighting.json``."""
     data = json.loads((results_dir / "exp1_cast_shadow_lighting.json").read_text(encoding="utf-8"))
-    models = sorted(data["models"], key=lambda m: m["s1_vs_n2"])
+    models = sorted(
+        data["models"],
+        key=lambda m: float(m["s1_vs_n2"]) if m.get("s1_vs_n2") is not None else -999.0,
+    )
     labels = [m["label"] for m in models]
     y = np.arange(len(models))
     colors = [_FAMILY_COLORS.get(m["family"], "#555555") for m in models]
 
+    def _vals_and_err(key: str, ci_key: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        v = np.array([float(m[key]) if m.get(key) is not None else 0.0 for m in models], dtype=np.float64)
+        lo_raw = np.array([float(m[ci_key][0]) if (m.get(ci_key) and m[ci_key][0] is not None) else v[i] for i, m in enumerate(models)], dtype=np.float64)
+        hi_raw = np.array([float(m[ci_key][1]) if (m.get(ci_key) and m[ci_key][1] is not None) else v[i] for i, m in enumerate(models)], dtype=np.float64)
+        return v, np.maximum(0.0, v - lo_raw), np.maximum(0.0, hi_raw - v)
+
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.4), sharey=True, dpi=160)
-    vals = np.array([m["s1_vs_n2"] for m in models])
-    lo = vals - np.array([m["s1_vs_n2_ci"][0] for m in models])
-    hi = np.array([m["s1_vs_n2_ci"][1] for m in models]) - vals
+    vals, lo, hi = _vals_and_err("s1_vs_n2", "s1_vs_n2_ci")
     ax1.barh(y, vals, color=colors, alpha=0.88, edgecolor="#222222", linewidth=0.6)
     ax1.errorbar(vals, y, xerr=[lo, hi], fmt="none", ecolor="#111111", elinewidth=1.2, capsize=3)
     ax1.axvline(0.0, color="#333333", linestyle="--", linewidth=0.9)
@@ -36,9 +43,7 @@ def make_figure1(results_dir: Path, out_path: Path) -> Path:
     ax1.set_title("(a) Pure Cast-Shadow Depth Pull", fontsize=11, fontweight="bold")
     ax1.grid(axis="x", alpha=0.25)
 
-    n2_vals = np.array([m["n2_slope_1d"] for m in models])
-    n2_lo = n2_vals - np.array([m["n2_slope_1d_ci"][0] for m in models])
-    n2_hi = np.array([m["n2_slope_1d_ci"][1] for m in models]) - n2_vals
+    n2_vals, n2_lo, n2_hi = _vals_and_err("n2_slope_1d", "n2_slope_1d_ci")
     ax2.barh(y, n2_vals, color=colors, alpha=0.88, edgecolor="#222222", linewidth=0.6)
     ax2.errorbar(n2_vals, y, xerr=[n2_lo, n2_hi], fmt="none", ecolor="#111111", elinewidth=1.2, capsize=3)
     ax2.axvline(0.0, color="#333333", linestyle="--", linewidth=0.9)

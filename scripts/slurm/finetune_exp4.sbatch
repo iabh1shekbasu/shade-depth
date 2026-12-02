@@ -14,6 +14,9 @@ ENV_PYTHON="${ENV_PYTHON:-python3}"
 SUN397_ROOT="${SUN397_ROOT:-${REPO_DIR}/data/sun397}"
 OUT_ROOT="${OUT_ROOT:-${REPO_DIR}/outputs/exp4_finetune}"
 STEPS="${STEPS:-10000}"
+BATCH="${BATCH:-16}"
+LR_BACKBONE="${LR_BACKBONE:-1e-5}"
+LR_HEAD="${LR_HEAD:-1e-4}"
 
 MODELS=(da2_small da2_base da2_large)
 SEEDS=(0 1 2)
@@ -22,8 +25,15 @@ MODEL="${MODELS[$((TASK_ID / 3))]}"
 SEED="${SEEDS[$((TASK_ID % 3))]}"
 
 export PYTHONPATH="${REPO_DIR}:${PYTHONPATH:-}"
-mkdir -p "${REPO_DIR}/logs" "${OUT_ROOT}"
+mkdir -p "${REPO_DIR}/logs" "${OUT_ROOT}/${MODEL}_s${SEED}"
 
-echo "Exp 4 equal-step rotation fine-tune: model=${MODEL} steps=${STEPS} seed=${SEED}"
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/download_sun397.py" --out "${SUN397_ROOT}" --dry-run
-echo "Configure training loop via configs/exp4.yaml (batch=16, lr_backbone=1e-5, lr_head=1e-4, train=6141, heldout=400)."
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/finetune_exp4.py" \
+  --model "${MODEL}" \
+  --sun397-dir "${SUN397_ROOT}" \
+  --out-dir "${OUT_ROOT}/${MODEL}_s${SEED}" \
+  --steps "${STEPS}" \
+  --batch "${BATCH}" \
+  --lr-backbone "${LR_BACKBONE}" \
+  --lr-head "${LR_HEAD}" \
+  --seed "${SEED}" \
+  --device cuda

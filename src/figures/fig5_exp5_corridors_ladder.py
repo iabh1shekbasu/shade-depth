@@ -45,7 +45,9 @@ def make_figure5(results_dir: Path, out_path: Path) -> Path:
         ("zoedepth", "ZoeDepth", "#ff7f0e", "D"),
     ]
     for key, label, col, mk in model_styles:
-        vals = [ladder[key][f"{st}|sphere_shadow"] for st in stages]
+        if key not in ladder:
+            continue
+        vals = [ladder[key].get(f"{st}|sphere_shadow", np.nan) for st in stages]
         ax2.plot(sx, vals, color=col, marker=mk, linewidth=1.8, markersize=6, label=f"{label} (+shadow)")
     ax2.axhline(90.2, color="#d62728", linestyle="--", linewidth=1.2, label="Physical GT (+90.2%)")
     ax2.axhline(0.0, color="#555555", linestyle=":", linewidth=0.9)

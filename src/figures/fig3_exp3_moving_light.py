@@ -16,15 +16,22 @@ import numpy as np
 def make_figure3(results_dir: Path, out_path: Path) -> Path:
     """Render Figure 3 from ``results/exp3_moving_light.json``."""
     data = json.loads((results_dir / "exp3_moving_light.json").read_text(encoding="utf-8"))
-    models = sorted(data["models"], key=lambda m: m["pure_ref"])
-    labels = [f"{m['label']} (G={m['G']:.2f})" for m in models]
+    models = sorted(data["models"], key=lambda m: float(m["pure_ref"]) if m.get("pure_ref") is not None else 999.0)
+    labels = [
+        f"{m['label']} (G={m['G']:.2f})" if m.get("G") is not None else m["label"]
+        for m in models
+    ]
     y = np.arange(len(models))
 
+    def _vals_and_err(key: str, ci_key: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        v = np.array([float(m[key]) if m.get(key) is not None else 0.0 for m in models], dtype=np.float64)
+        lo_r = np.array([float(m[ci_key][0]) if (m.get(ci_key) and m[ci_key][0] is not None) else v[i] for i, m in enumerate(models)], dtype=np.float64)
+        hi_r = np.array([float(m[ci_key][1]) if (m.get(ci_key) and m[ci_key][1] is not None) else v[i] for i, m in enumerate(models)], dtype=np.float64)
+        return v, np.maximum(0.0, v - lo_r), np.maximum(0.0, hi_r - v)
+
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 6.0), sharey=True, dpi=160)
-    pr = np.array([m["pure_ref"] for m in models])
-    pr_lo = pr - np.array([m["pure_ref_ci"][0] for m in models])
-    pr_hi = np.array([m["pure_ref_ci"][1] for m in models]) - pr
-    pb = np.array([m["pure_bare"] for m in models])
+    pr, pr_lo, pr_hi = _vals_and_err("pure_ref", "pure_ref_ci")
+    pb = np.array([float(m["pure_bare"]) if m.get("pure_bare") is not None else 0.0 for m in models], dtype=np.float64)
     ax1.barh(y + 0.18, pr, height=0.34, color="#1f77b4", label="+3 Reference Poles (primary)")
     ax1.errorbar(pr, y + 0.18, xerr=[pr_lo, pr_hi], fmt="none", ecolor="#111111", capsize=2.5, elinewidth=1.0)
     ax1.barh(y - 0.18, pb, height=0.34, color="#aec7e8", label="Bare Floor")
@@ -36,9 +43,7 @@ def make_figure3(results_dir: Path, out_path: Path) -> Path:
     ax1.legend(loc="lower right", fontsize=8.5)
     ax1.grid(axis="x", alpha=0.25)
 
-    orb = np.array([m["orbit_ref"] for m in models])
-    orb_lo = orb - np.array([m["orbit_ref_ci"][0] for m in models])
-    orb_hi = np.array([m["orbit_ref_ci"][1] for m in models]) - orb
+    orb, orb_lo, orb_hi = _vals_and_err("orbit_ref", "orbit_ref_ci")
     ax2.barh(y, orb, color="#ff7f0e", alpha=0.85, edgecolor="#222222", linewidth=0.5)
     ax2.errorbar(orb, y, xerr=[orb_lo, orb_hi], fmt="none", ecolor="#111111", capsize=2.5, elinewidth=1.0)
     ax2.axvline(0.0, color="#333333", linestyle="--", linewidth=0.9)

@@ -35,7 +35,7 @@ def render_experiment2(
     n_frames = int(rcfg["smoke_frames"] if smoke else rcfg["n_frames"])
     worlds = [rcfg["worlds"][0]] if smoke else list(rcfg["worlds"])
     v_grid = [0.0, 1.0] if smoke else list(rcfg["velocity_grid"])
-    lam_grid = [0.0] if smoke else list(rcfg["size_lambda_grid"])
+    lam_grid = [0.0, 1.0] if smoke else list(rcfg["size_lambda_grid"])
 
     out_dir.mkdir(parents=True, exist_ok=True)
     aux_dir = out_dir / "_exr_tmp"
@@ -63,7 +63,8 @@ def render_experiment2(
                 ball.visible_shadow = float(v_val) > 0.0
                 for fi in range(n_frames):
                     frac = fi / max(n_frames - 1, 1)
-                    radius = 0.24 * (1.0 - 0.30 * float(lam_val) * frac)
+                    # Positive size_lambda grows the apparent ball radius (approaching cue, opposing receding shadow).
+                    radius = 0.24 * (1.0 + 0.30 * float(lam_val) * frac)
                     ball.location = Vector((0.0, 3.8, 0.90))
                     ball.scale = Vector((radius, radius, radius))
                     # Sweep light direction so the cast shadow glides smoothly away along +Y.

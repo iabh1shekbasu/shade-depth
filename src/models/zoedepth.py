@@ -39,5 +39,9 @@ class ZoeDepthWrapper(BaseModelWrapper):
         w, h = image.size
         inputs = self.processor(images=image.convert("RGB"), return_tensors="pt").to(self.device)
         outputs = self.model(**inputs)
-        post = self.processor.post_process_depth_estimation(outputs, source_sizes=[(h, w)])[0]
+        post = self.processor.post_process_depth_estimation(
+            outputs,
+            source_sizes=[(h, w)],
+            target_sizes=[(h, w)],
+        )[0]
         return post["predicted_depth"].detach().cpu().numpy().astype(np.float32)

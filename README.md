@@ -66,12 +66,15 @@ shade-depth/
 │   ├── stats/                    # Percentile bootstrap (10,000 resamples), Holm-Bonferroni, circular & permutation tests
 │   └── figures/                  # One script per paper figure (fig1..fig5) + make_all.py
 ├── scripts/
-│   ├── smoke_test.sh             # Fresh-clone verification: renders 1 scene/exp + runs 2 models + checks shapes & numbers
-│   ├── reproduce_results.py      # Regenerates results/ CSVs & verifies parity against results/*.json (and raw archives)
+│   ├── smoke_test.sh             # Fresh-clone verification: renders 1 scene/exp, runs infer.py + analyze_expN.py, checks schemas & numbers
+│   ├── infer.py                  # Runs models via src/models/registry.py on rendered Exp 1-5 stimuli (+ sphere check) and saves .npz maps
+│   ├── analyze_exp1.py .. analyze_exp5.py # Reads predictions + ground truth and writes results/expN_*.json in the canonical schema
+│   ├── finetune_exp4.py          # Equal-step 10,000-step rotation-consistency self-distillation on SUN397 (DA-V2-Small/Base/Large)
+│   ├── reproduce_results.py      # Validates committed results/*.json, regenerates results/csv/*.csv, and verifies raw-archive parity
 │   ├── download_models.py        # Downloads exact 21 Hugging Face / TorchHub checkpoints (no weights committed)
 │   ├── download_sun397.py        # Reconstructs exact 30 test + 6,141 train + 400 held-out SUN397 splits by ID
-│   ├── run_exp1.sh .. run_exp5.sh # End-to-end render -> infer -> analyse -> figures pipelines
-│   └── slurm/                    # Parameterized SLURM templates (cluster settings via env vars only)
+│   ├── run_exp1.sh .. run_exp5.sh # End-to-end render -> infer.py -> analyze_expN.py -> figure entry scripts
+│   └── slurm/                    # Parameterized SLURM templates (render.sbatch, infer.sbatch, finetune_exp4.sbatch)
 ├── results/                      # Final machine-readable JSON & CSV tables (no renders, .npz, or checkpoints)
 └── survey/                       # Survey v4 static web app, 28-trial Part 2 design, analysis & E2E test scripts (no data)
 ```
@@ -109,7 +112,7 @@ python scripts/download_sun397.py --out data/sun397
 
 ## Quick Verification (`smoke_test.sh`)
 
-Run the end-to-end smoke test on a fresh clone. It renders 1 Blender 4.3 Cycles scene per experiment (Exp 1 to Exp 5), runs 2 real monocular models (`DA-V2-Small` and `DA-V2-Base`), checks output shapes and finiteness, executes all five measurement modules, and verifies known canonical numbers in `results/`:
+Run the end-to-end smoke test on a fresh clone. It renders 1 Blender 4.3 Cycles scene per experiment (Exp 1 to Exp 5), runs `scripts/infer.py` with 2 real monocular models (`DA-V2-Small` and `DA-V2-Base`), runs `scripts/analyze_exp1.py .. analyze_exp5.py` and checks that output JSON keys match `results/exp1..5_*.json`, validates canonical numbers via `scripts/reproduce_results.py`, and generates all 5 paper figures:
 
 ```bash
 BLENDER_PYTHON=/path/to/blender_env/bin/python \
@@ -121,6 +124,13 @@ bash scripts/smoke_test.sh
 
 ## Reproducing Results, Tables, and Figures
 
+### What Each Script Does
+- `scripts/reproduce_results.py`: validates the committed `results/exp1..5_*.json` files, regenerates `results/csv/*.csv`, checks canonical numbers, and (when passed `--raw-exp1`, `--raw-exp2`, `--raw-exp5` or `RAW_EXP*_JSON`) re-runs bootstrap and statistical tests on raw per-unit JSON archives. It does not run model inference.
+- `python -m src.figures.make_all`: plots paper figures `fig1` to `fig5` from a `results/` JSON directory.
+- `scripts/infer.py`: loads checkpoints through `src/models/registry.py`, runs inference on rendered stimuli for `--exp exp1|exp2|exp3|exp4|exp5`, saves compressed `.npz` depth/normal maps, and runs the 90% Lambertian sphere sanity check when `--sphere-check` is passed.
+- `scripts/analyze_exp1.py .. scripts/analyze_exp5.py`: read saved `.npz` predictions plus ground truth masks/depths (from either clean renders or full archive layouts) and compute the experiment metrics, bootstrap CIs, across-world permutation tests, signed `A/G` false motion, cosine tuning fits, flip rates, and corridor distance ratios in the exact `results/expN_*.json` schema.
+- `scripts/finetune_exp4.py`: runs the equal-step 10,000-step rotation-consistency self-distillation loop on SUN397 (frozen upright teacher, rotated student, `ssi_loss`, batch size 16, lr `1e-5` backbone / `1e-4` head, 3 seeds) and evaluates global 180 deg consistency on the held-out split.
+
 ### Regenerate Tables & Paper Figures from `results/`
 ```bash
 # Validate all JSON tables, regenerate results/csv/*.csv, and verify canonical numbers
@@ -129,18 +139,17 @@ python scripts/reproduce_results.py
 # Regenerate all 5 paper figures into figures_out/
 python -m src.figures.make_all --results-dir results --out-dir figures_out
 ```
-If raw per-scene/per-clip archives are present locally, pass `--raw-exp1`, `--raw-exp2`, and `--raw-exp5` (or set `RAW_EXP1_JSON`, `RAW_EXP2_JSON`, `RAW_EXP5_JSON`) to re-run the 10,000-resample bootstrap and statistical tests directly on per-unit records and verify every metric matches `results/*.json` within bootstrap noise.
 
 ### Full Experiment Pipelines
-Each experiment has a single end-to-end shell entry point (render -> infer -> analyse -> figures), configurable via `configs/expN.yaml` and environment variables (`DATA_ROOT`, `OUT_ROOT`, `BLENDER_PYTHON`, `ENV_PYTHON`):
+Each experiment has a single shell entry point (`render -> infer.py -> analyze_expN.py -> figure`), configurable via `configs/expN.yaml` and environment variables (`DATA_ROOT`, `OUT_ROOT`, `MODELS`, `BLENDER_PYTHON`, `ENV_PYTHON`):
 ```bash
-bash scripts/run_exp1.sh   # Cast-shadow lighting (12 rooms x 10 conditions, 11 models)
-bash scripts/run_exp2.sh   # Shadow-vs.-size 4x5 factorial grid (4 worlds, 52 layouts, 14 models)
-bash scripts/run_exp3.sh   # Moving light, stationary ball (24 layouts, pure + orbiting, 14 models)
-bash scripts/run_exp4.sh   # SUN397 rotation + 10k fine-tuning + 40 footprints/craters (18 checkpoints)
-bash scripts/run_exp5.sh   # 4 calibrated corridors + 6-stage realism ladder (6 models)
+bash scripts/run_exp1.sh   # Render rooms -> infer -> analyze_exp1.py -> Figure 1
+bash scripts/run_exp2.sh   # Render 4x5 worlds -> infer -> analyze_exp2.py -> Figure 2
+bash scripts/run_exp3.sh   # Render moving-light clips -> infer -> analyze_exp3.py -> Figure 3
+bash scripts/run_exp4.sh   # Reconstruct SUN397 + render reliefs -> infer (+ sphere check) -> analyze_exp4.py -> Figure 4
+bash scripts/run_exp5.sh   # Render 4 corridors -> infer -> analyze_exp5.py -> Figure 5
 ```
-Cluster-agnostic SLURM templates are provided in `scripts/slurm/` (`render.sbatch`, `infer.sbatch`, `finetune_exp4.sbatch`).
+For Experiment 4 rotation fine-tuning on GPU, run `scripts/finetune_exp4.py` directly or submit `scripts/slurm/finetune_exp4.sbatch`. Parameterized SLURM templates are provided in `scripts/slurm/` (`render.sbatch`, `infer.sbatch`, `finetune_exp4.sbatch`).
 
 ---
 

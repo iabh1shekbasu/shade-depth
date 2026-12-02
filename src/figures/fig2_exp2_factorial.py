@@ -16,17 +16,19 @@ import numpy as np
 def make_figure2(results_dir: Path, out_path: Path) -> Path:
     """Render Figure 2 from ``results/exp2_shadow_vs_size_factorial.json``."""
     data = json.loads((results_dir / "exp2_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
-    models = sorted(data["models"], key=lambda m: m["bA"])
-    labels = [f"{m['label']}{' *' if m['holm_sig_bA'] else ''}" for m in models]
+    models = sorted(data["models"], key=lambda m: float(m["bA"]) if m.get("bA") is not None else -999.0)
+    labels = [f"{m['label']}{' *' if m.get('holm_sig_bA') else ''}" for m in models]
     y = np.arange(len(models))
 
+    def _vals_and_err(key: str, ci_key: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        v = np.array([float(m[key]) if m.get(key) is not None else 0.0 for m in models], dtype=np.float64)
+        lo_r = np.array([float(m[ci_key][0]) if (m.get(ci_key) and m[ci_key][0] is not None) else v[i] for i, m in enumerate(models)], dtype=np.float64)
+        hi_r = np.array([float(m[ci_key][1]) if (m.get(ci_key) and m[ci_key][1] is not None) else v[i] for i, m in enumerate(models)], dtype=np.float64)
+        return v, np.maximum(0.0, v - lo_r), np.maximum(0.0, hi_r - v)
+
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 6.0), sharey=True, dpi=160)
-    ba = np.array([m["bA"] for m in models])
-    ba_lo = ba - np.array([m["bA_ci"][0] for m in models])
-    ba_hi = np.array([m["bA_ci"][1] for m in models]) - ba
-    bb = np.array([m["bB"] for m in models])
-    bb_lo = bb - np.array([m["bB_ci"][0] for m in models])
-    bb_hi = np.array([m["bB_ci"][1] for m in models]) - bb
+    ba, ba_lo, ba_hi = _vals_and_err("bA", "bA_ci")
+    bb, bb_lo, bb_hi = _vals_and_err("bB", "bB_ci")
 
     ax1.barh(y + 0.18, ba, height=0.34, color="#1f77b4", label="Shadow effect bA")
     ax1.errorbar(ba, y + 0.18, xerr=[ba_lo, ba_hi], fmt="none", ecolor="#111111", capsize=2.5, elinewidth=1.0)
@@ -44,8 +46,9 @@ def make_figure2(results_dir: Path, out_path: Path) -> Path:
     world_names = ["E1 Room", "E2 Lawn", "E3 Wood", "E4 Granite"]
     world_colors = ["#2ca02c", "#1f77b4", "#d62728", "#9467bd"]
     for wk, wn, wc in zip(world_keys, world_names, world_colors):
-        vals = [m["by_world_bA"][wk] for m in models]
-        ax2.scatter(vals, y, color=wc, label=wn, s=42, alpha=0.9, edgecolor="#111111", linewidth=0.4)
+        vals = [m.get("by_world_bA", {}).get(wk, np.nan) for m in models]
+        if any(v is not None and np.isfinite(v) for v in vals):
+            ax2.scatter(vals, y, color=wc, label=wn, s=42, alpha=0.9, edgecolor="#111111", linewidth=0.4)
     ax2.axvline(0.0, color="#333333", linestyle="--", linewidth=0.9)
     ax2.set_xlabel("Shadow Effect bA by 3D World", fontsize=10)
     ax2.set_title("(b) Cross-World Shadow Weight Heterogeneity (* Holm p < 0.05)", fontsize=11, fontweight="bold")

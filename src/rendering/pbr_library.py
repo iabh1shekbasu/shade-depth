@@ -575,6 +575,7 @@ def build_architectural_room(scene, preset: dict, walls_cast_shadow: bool = Fals
     m_trim = mat_plaster_wall('TrimMat', color=(0.82, 0.80, 0.76, 1), rough=0.48, bump_str=0.02)
 
     def add_box(name, loc, scale, mat, pass_idx=0, cast_sh=True):
+        """Create a textured box mesh for room architecture."""
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc)
         o = bpy.context.active_object
         o.name = name

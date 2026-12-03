@@ -109,9 +109,14 @@ def load_sun397_pool(sun397_dir: Path, size: int = NET_RES, workers: int = 8) ->
 
         return _load_dir(train_dir), _load_dir(val_dir)
 
-    parquet_files = sorted(sun397_dir.glob("train-*-of-00018.parquet"))
+    canonical_shards = [f"train-{i:05d}-of-00018.parquet" for i in (2, 5, 8, 11, 14, 17)]
+    parquet_files = [sun397_dir / fn for fn in canonical_shards if (sun397_dir / fn).exists()]
     if not parquet_files:
-        parquet_files = sorted((sun397_dir / "data").glob("train-*-of-00018.parquet"))
+        parquet_files = [sun397_dir / "data" / fn for fn in canonical_shards if (sun397_dir / "data" / fn).exists()]
+    if not parquet_files:
+        parquet_files = sorted(sun397_dir.glob("train-*-of-00018.parquet")) or sorted(
+            (sun397_dir / "data").glob("train-*-of-00018.parquet")
+        )
     if not parquet_files:
         raise FileNotFoundError(
             f"No materialized train_6141/heldout_400 folders or SUN397 parquet shards found in {sun397_dir}. "
@@ -252,7 +257,7 @@ def consistency_eval(
             dk = rot_batch(_predict_batch(model, rot_batch(x, kk), amp=False), -kk)
             accs[f"r_turn{90 * k}"].extend(_pearson(dk, d0).cpu().tolist())
             accs[f"err_turn{90 * k}"].extend(ssi_loss(dk, d0).cpu().tolist())
-    return {k: round(float(np.mean(v)), 5) for k, v in accs.items()}
+    return {k: round(float(np.median(v)), 5) for k, v in accs.items()}
 
 
 def main() -> None:

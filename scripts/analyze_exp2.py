@@ -95,26 +95,33 @@ def _average_seed_tables(tables: list[dict[str, list[dict[str, Any]]]]) -> dict[
 def _load_clean_clip_table(model_key: str, stim_dir: Path, preds_dir: Path) -> dict[str, list[dict[str, Any]]]:
     """Measure clip delta-depth from fresh repo renders (`src/rendering/exp2_worlds.py` + `scripts/infer.py`)."""
     spec = MODEL_SPECS[model_key]
-    mdir = preds_dir / model_key
-    if not mdir.is_dir():
+    tags = [f"{model_key}_s{s}" for s in (0, 1, 2) if (preds_dir / f"{model_key}_s{s}").is_dir()]
+    if not tags and (preds_dir / model_key).is_dir():
+        tags = [model_key]
+    if not tags:
         return {}
     by_world: dict[str, dict[tuple[float, float], float]] = {}
     for cdir in sorted(p for p in stim_dir.iterdir() if p.is_dir() and (p / "meta.json").exists()):
-        pred_p = mdir / f"{cdir.name}.npz"
-        if not pred_p.exists():
-            continue
         meta = json.loads((cdir / "meta.json").read_text(encoding="utf-8"))
-        preds = np.load(pred_p)["preds"]
         world_short = str(meta["world"]).split("_", 1)[0]
-        zs = []
-        for fi in range(preds.shape[0]):
-            gt = np.load(cdir / f"frame_{fi:03d}_gt_depth.npy")
-            masks = np.load(cdir / f"frame_{fi:03d}_masks.npz")
-            z_al = align_depth_map(preds[fi], spec.raw_output_type, gt, masks["bg"], force_align=(spec.raw_output_type != "metric_depth"))
-            zs.append(masked_median(z_al, erode_mask(masks["ball"], pixels=2)))
-        dz_val = float(zs[-1] - zs[0]) if (len(zs) >= 2 and np.isfinite(zs[0]) and np.isfinite(zs[-1])) else float("nan")
+        seed_dzs = []
+        for tag in tags:
+            pred_p = preds_dir / tag / f"{cdir.name}.npz"
+            if not pred_p.exists():
+                continue
+            preds = np.load(pred_p)["preds"]
+            zs = []
+            for fi in range(preds.shape[0]):
+                gt = np.load(cdir / f"frame_{fi:03d}_gt_depth.npy")
+                masks = np.load(cdir / f"frame_{fi:03d}_masks.npz")
+                z_al = align_depth_map(preds[fi], spec.raw_output_type, gt, masks["bg"], force_align=(spec.raw_output_type != "metric_depth"))
+                zs.append(masked_median(z_al, erode_mask(masks["ball"], pixels=2)))
+            if len(zs) >= 2 and np.isfinite(zs[0]) and np.isfinite(zs[-1]):
+                seed_dzs.append(float(zs[-1] - zs[0]))
+        if not seed_dzs:
+            continue
         key = (round(float(meta["shadow_v"]), 2), round(float(meta["size_lam"]), 2))
-        by_world.setdefault(world_short, {})[key] = dz_val
+        by_world.setdefault(world_short, {})[key] = float(np.mean(seed_dzs))
     return {w: [{"env": w, "layout": 0, "G": 1.0, "dz": dz_map}] for w, dz_map in by_world.items()}
 
 

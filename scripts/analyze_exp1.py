@@ -195,23 +195,34 @@ def _analyze_flat_renders(stim_dir: Path, preds_dir: Path, model_keys: list[str]
 
     for mkey in model_keys:
         spec = MODEL_SPECS[mkey]
-        mdir = preds_dir / mkey
-        if not mdir.is_dir():
+        tags = [f"{mkey}_s{s}" for s in (0, 1, 2) if (preds_dir / f"{mkey}_s{s}").is_dir()]
+        if not tags and (preds_dir / mkey).is_dir():
+            tags = [mkey]
+        if not tags:
             continue
-        preds_map: dict[str, np.ndarray] = {}
-        for npz_p in sorted(mdir.glob("*.npz")):
-            z = np.load(npz_p)
-            for k in z.files:
-                preds_map[k] = z[k]
+        preds_by_tag: list[dict[str, np.ndarray]] = []
+        for tag in tags:
+            pmap: dict[str, np.ndarray] = {}
+            for npz_p in sorted((preds_dir / tag).glob("*.npz")):
+                z = np.load(npz_p)
+                for k in z.files:
+                    pmap[k] = z[k]
+            preds_by_tag.append(pmap)
 
         by_room_cond: dict[tuple[int, str], list[tuple[float, float]]] = {}
         for stem, meta in records:
-            if stem not in preds_map:
-                continue
             gt = np.load(stim_dir / f"{stem}_gt_depth.npy")
             masks = np.load(stim_dir / f"{stem}_masks.npz")
-            zb = ball_depth_readout(preds_map[stem], gt, masks["ball"], masks["bg"], spec.raw_output_type, force_align=True)
-            by_room_cond.setdefault((int(meta["room_idx"]), str(meta["condition"])), []).append((float(meta["shadow_offset_m"]), zb))
+            zbs = [
+                ball_depth_readout(pm[stem], gt, masks["ball"], masks["bg"], spec.raw_output_type, force_align=True)
+                for pm in preds_by_tag
+                if stem in pm
+            ]
+            if not zbs:
+                continue
+            by_room_cond.setdefault((int(meta["room_idx"]), str(meta["condition"])), []).append(
+                (float(meta["shadow_offset_m"]), float(np.nanmean(zbs)))
+            )
 
         diffs_s1_n2 = []
         for rid in room_ids:

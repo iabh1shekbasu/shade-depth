@@ -42,12 +42,10 @@ def _weights_for_model(key: str, weights_dir: Path | None) -> str | None:
     if weights_dir is None:
         return None
     for ext in (".pt", ".pth", ".safetensors"):
-        cand = weights_dir / f"{key}{ext}"
-        if cand.exists():
-            return str(cand)
-        cand_fp16 = weights_dir / f"{key}_fp16{ext}"
-        if cand_fp16.exists():
-            return str(cand_fp16)
+        for stem in (key, f"{key}_fp16", f"{key}_s0_fp16", f"{key}_s0"):
+            cand = weights_dir / f"{stem}{ext}"
+            if cand.exists():
+                return str(cand)
     return None
 
 

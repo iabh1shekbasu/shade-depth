@@ -4,12 +4,12 @@ Every model evaluated across Experiments 1 to 5 in CV8508, with its exact checkp
 
 | # | Key | Display Label | Family | Exact Checkpoint ID | Params | Raw Output Type | Conversion to Analyzed Quantity | Experiments |
 |---:|---|---|---|---|---|---|---|---|
-| 1 | `da2_small` | DA-V2-Small | Relative | `depth-anything/Depth-Anything-V2-Small-hf` | 24.8M | `disparity` (higher = closer) | Invert and affine-align to GT `Z` (`a / (d + eps) + b`) on background pixels | Exp 1, Exp 2, Exp 3, Exp 4 |
-| 2 | `da2_base` | DA-V2-Base | Relative | `depth-anything/Depth-Anything-V2-Base-hf` | 97.5M | `disparity` (higher = closer) | Invert and affine-align to GT `Z` on background pixels | Exp 1, Exp 2, Exp 3, Exp 4 |
-| 3 | `da2_large` | DA-V2-Large | Relative | `depth-anything/Depth-Anything-V2-Large-hf` | 335.3M | `disparity` (higher = closer) | Invert and affine-align to GT `Z` on background pixels | Exp 1, Exp 2, Exp 3, Exp 4 |
+| 1 | `da2_small` | DA-V2-Small | Relative | `depth-anything/Depth-Anything-V2-Small-hf` | 24.8M | `disparity` (higher = closer) | 2-pass affine fit to `1 / Z` in disparity space on background pixels, then invert to `Z` | Exp 1, Exp 2, Exp 3, Exp 4 |
+| 2 | `da2_base` | DA-V2-Base | Relative | `depth-anything/Depth-Anything-V2-Base-hf` | 97.5M | `disparity` (higher = closer) | 2-pass affine fit to `1 / Z` in disparity space on background pixels, then invert to `Z` | Exp 1, Exp 2, Exp 3, Exp 4 |
+| 3 | `da2_large` | DA-V2-Large | Relative | `depth-anything/Depth-Anything-V2-Large-hf` | 335.3M | `disparity` (higher = closer) | 2-pass affine fit to `1 / Z` in disparity space on background pixels, then invert to `Z` | Exp 1, Exp 2, Exp 3, Exp 4 |
 | 4 | `da3_large` | DA3-Large | Relative | `depth-anything/DA3-LARGE` | 410.9M (351.6M depth) | `depth` (higher = farther, relative) | Affine-align to GT `Z` (`a * z + b`) on background pixels (including Exp 5 corridors) | Exp 1, Exp 2, Exp 3, Exp 4, Exp 5 |
 | 5 | `da3mono_large` | DA3-Mono-Large | Relative | `depth-anything/DA3MONO-LARGE` | 334.2M | `depth` (higher = farther, relative) | Affine-align to GT `Z` (`a * z + b`) on background pixels (including Exp 5 corridors) | Exp 1, Exp 2, Exp 3, Exp 4, Exp 5 |
-| 6 | `dpt_large` | DPT-Large | Relative | `Intel/dpt-large` | 343M | `disparity` (higher = closer) | Invert and affine-align to GT `Z` on background pixels | Exp 1, Exp 2, Exp 3, Exp 4 (footprints) |
+| 6 | `dpt_large` | DPT-Large | Relative | `Intel/dpt-large` | 343M | `disparity` (higher = closer) | 2-pass affine fit to `1 / Z` in disparity space on background pixels, then invert to `Z` | Exp 1, Exp 2, Exp 3, Exp 4 (footprints) |
 | 7 | `depthpro` | Depth Pro | Metric | `apple/DepthPro-hf` | 952M | `metric_depth` (metres) | Direct metres (no GT alignment in primary metrics) | Exp 1, Exp 2, Exp 3, Exp 4 (footprints), Exp 5 |
 | 8 | `moge2` | MoGe-2 | Metric | `Ruicheng/moge-2-vitl` | 331M | `metric_depth` (metres) | Direct metres (no GT alignment in primary metrics) | Exp 1, Exp 2, Exp 3, Exp 4 (footprints), Exp 5 |
 | 9 | `metric3d_vitl` | Metric3D v2 | Metric | `JUGGHM/Metric3D/metric_depth_vit_large_800k.pth` | 304M | `metric_depth` (metres) | Canonical-focal rescaling using exact Blender `fx_px` to metres | Exp 1, Exp 2, Exp 3, Exp 4 (footprints), Exp 5 |

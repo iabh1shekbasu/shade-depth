@@ -293,50 +293,57 @@ def _analyze_clean_renders(stim_dir: Path, preds_dir: Path, sphere_dir: Path | N
 
     for mkey in model_keys:
         spec = MODEL_SPECS[mkey]
-        mdir = preds_dir / mkey
-        if not mdir.is_dir():
+        tags = [f"{mkey}_s{s}" for s in (0, 1, 2) if (preds_dir / f"{mkey}_s{s}").is_dir()]
+        if not tags and (preds_dir / mkey).is_dir():
+            tags = [mkey]
+        if not tags:
             continue
         sph_frac, sph_pass = None, None
         sdir_check = sphere_dir or (preds_dir / "sphere_validity")
-        if sdir_check.is_dir() and (sdir_check / f"{mkey}.json").exists():
-            sobj = json.loads((sdir_check / f"{mkey}.json").read_text(encoding="utf-8"))
-            sph_frac = sobj.get("frac_convex")
-            sph_pass = sobj.get("pass_ge_090")
+        if sdir_check.is_dir():
+            svals = []
+            for tag in tags:
+                if (sdir_check / f"{tag}.json").exists():
+                    sobj = json.loads((sdir_check / f"{tag}.json").read_text(encoding="utf-8"))
+                    svals.append(float(sobj.get("frac_convex", 0.0)))
+            if svals:
+                sph_frac = round(float(np.mean(svals)), 4)
+                sph_pass = bool(sph_frac >= 0.90)
 
         fl_a_list, fl_b_list, fl_c_list = [], [], []
         top_accs = []
         for sid in scene_ids:
-            zp_p = mdir / f"{sid}.npz"
-            if not zp_p.exists():
-                continue
-            zp = np.load(zp_p)
-            for stem, meta in records:
-                if f"{meta['material']}_{meta['shape']}_{meta['polarity']}" != sid:
+            for tag in tags:
+                zp_p = preds_dir / tag / f"{sid}.npz"
+                if not zp_p.exists():
                     continue
-                gt = np.load(stim_dir / f"{stem}_gt_depth.npy")
-                masks = np.load(stim_dir / f"{stem}_masks.npz")
-                is_bump = meta["polarity"] == "bump"
-                k0, k1 = f"{stem}__rot000", f"{stem}__rot180"
-                if k0 in zp.files and k1 in zp.files:
-                    v0 = _score_one_frame(zp[k0], mkey, gt, masks["inner"], masks["ring"], 0)
-                    v1 = _score_one_frame(zp[k1], mkey, gt, masks["inner"], masks["ring"], 180)
-                    if np.isfinite(v0) and np.isfinite(v1):
-                        fl = float((v0 > 0.0) != (v1 > 0.0))
-                        if meta["camera"] == "camA_nadir":
-                            fl_a_list.append(fl)
-                            top_accs.append(float((v0 > 0.0) == is_bump))
-                        else:
-                            fl_b_list.append(fl)
-                ck0, ck1 = f"{stem}_crop__rot000", f"{stem}_crop__rot180"
-                if ck0 in zp.files and ck1 in zp.files:
-                    # Crop masks to match the exported horizon-free crop box.
-                    h_gt, w_gt = gt.shape
-                    sx, sy = w_gt / 512.0, h_gt / 512.0
-                    x0, y0, x1, y1 = int(round(128 * sx)), int(round(224 * sy)), int(round(384 * sx)), int(round(480 * sy))
-                    v0c = _score_one_frame(zp[ck0], mkey, gt[y0:y1, x0:x1], masks["inner"][y0:y1, x0:x1], masks["ring"][y0:y1, x0:x1], 0)
-                    v1c = _score_one_frame(zp[ck1], mkey, gt[y0:y1, x0:x1], masks["inner"][y0:y1, x0:x1], masks["ring"][y0:y1, x0:x1], 180)
-                    if np.isfinite(v0c) and np.isfinite(v1c):
-                        fl_c_list.append(float((v0c > 0.0) != (v1c > 0.0)))
+                zp = np.load(zp_p)
+                for stem, meta in records:
+                    if f"{meta['material']}_{meta['shape']}_{meta['polarity']}" != sid:
+                        continue
+                    gt = np.load(stim_dir / f"{stem}_gt_depth.npy")
+                    masks = np.load(stim_dir / f"{stem}_masks.npz")
+                    is_bump = meta["polarity"] == "bump"
+                    k0, k1 = f"{stem}__rot000", f"{stem}__rot180"
+                    if k0 in zp.files and k1 in zp.files:
+                        v0 = _score_one_frame(zp[k0], mkey, gt, masks["inner"], masks["ring"], 0)
+                        v1 = _score_one_frame(zp[k1], mkey, gt, masks["inner"], masks["ring"], 180)
+                        if np.isfinite(v0) and np.isfinite(v1):
+                            fl = float((v0 > 0.0) != (v1 > 0.0))
+                            if meta["camera"] == "camA_nadir":
+                                fl_a_list.append(fl)
+                                top_accs.append(float((v0 > 0.0) == is_bump))
+                            else:
+                                fl_b_list.append(fl)
+                    ck0, ck1 = f"{stem}_crop__rot000", f"{stem}_crop__rot180"
+                    if ck0 in zp.files and ck1 in zp.files:
+                        h_gt, w_gt = gt.shape
+                        sx, sy = w_gt / 512.0, h_gt / 512.0
+                        x0, y0, x1, y1 = int(round(128 * sx)), int(round(224 * sy)), int(round(384 * sx)), int(round(480 * sy))
+                        v0c = _score_one_frame(zp[ck0], mkey, gt[y0:y1, x0:x1], masks["inner"][y0:y1, x0:x1], masks["ring"][y0:y1, x0:x1], 0)
+                        v1c = _score_one_frame(zp[ck1], mkey, gt[y0:y1, x0:x1], masks["inner"][y0:y1, x0:x1], masks["ring"][y0:y1, x0:x1], 180)
+                        if np.isfinite(v0c) and np.isfinite(v1c):
+                            fl_c_list.append(float((v0c > 0.0) != (v1c > 0.0)))
 
         fla, flaci = compute_flip180_rate(fl_a_list, seed=300) if fl_a_list else (None, [None, None])
         flb, flbci = compute_flip180_rate(fl_b_list, seed=301) if fl_b_list else (None, [None, None])

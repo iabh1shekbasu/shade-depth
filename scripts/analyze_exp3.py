@@ -100,19 +100,21 @@ def _summarize_archive_mode(
     )
 
 
-def _analyze_clean_renders(stim_dir: Path, preds_dir: Path, model_keys: list[str]) -> dict[str, Any]:
-    """Analyze clean repo Exp 3 clips rendered by ``src/rendering/exp3_moving_light.py``."""
+def _measure_clean_mode(stim_dir: Path, preds_dir: Path, mkey: str) -> dict[str, Any] | None:
+    """Measure one clean-render Exp 3 mode directory (averaging seeds when ``{mkey}_s*`` exist)."""
+    spec = MODEL_SPECS[mkey]
+    tags = [f"{mkey}_s{s}" for s in (0, 1, 2) if (preds_dir / f"{mkey}_s{s}").is_dir()]
+    if not tags and (preds_dir / mkey).is_dir():
+        tags = [mkey]
+    if not tags:
+        return None
     clip_dirs = sorted(p for p in stim_dir.iterdir() if p.is_dir() and (p / "meta.json").exists())
-    models_out: list[dict[str, Any]] = []
-    for mkey in model_keys:
-        spec = MODEL_SPECS[mkey]
-        mdir = preds_dir / mkey
-        if not mdir.is_dir():
-            continue
-        kind = "disp" if spec.raw_output_type == "disparity" else "depth"
-        ar_list, g_list = [], []
-        for cdir in clip_dirs:
-            pred_p = mdir / f"{cdir.name}.npz"
+    kind = "disp" if spec.raw_output_type == "disparity" else "depth"
+    ar_list, g_list = [], []
+    for cdir in clip_dirs:
+        seed_ar = []
+        for tag in tags:
+            pred_p = preds_dir / tag / f"{cdir.name}.npz"
             if not pred_p.exists():
                 continue
             preds = np.load(pred_p)["preds"]
@@ -124,12 +126,35 @@ def _analyze_clean_renders(stim_dir: Path, preds_dir: Path, model_keys: list[str
                 rows.append(measure_exp3_frame(preds[fi], kind, gt, masks["bg"], masks["bg"], ball_m, []))
             d0, d_end = rows[0]["D_g"], rows[-1]["D_g"]
             if np.isfinite(d0) and np.isfinite(d_end) and d0 > 0 and d_end > 0:
-                lk = math.log(0.94)
-                ar_list.append(float((math.log(d_end) - math.log(d0)) / lk))
-                g_list.append(1.0)
-        if not ar_list:
+                seed_ar.append(float((math.log(d_end) - math.log(d0)) / math.log(0.94)))
+        if seed_ar:
+            ar_list.append(float(np.mean(seed_ar)))
+            g_list.append(1.0)
+    if not ar_list:
+        return None
+    return signed_false_motion_over_gain(np.array(ar_list), np.array(g_list), n_boot=10000, seed=0)
+
+
+def _analyze_clean_renders(
+    stim_dir: Path,
+    preds_dir: Path,
+    model_keys: list[str],
+    orbit_stim_dir: Path | None = None,
+    orbit_preds_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Analyze clean repo Exp 3 clips rendered by ``src/rendering/exp3_moving_light.py``."""
+    clip_dirs = sorted(p for p in stim_dir.iterdir() if p.is_dir() and (p / "meta.json").exists())
+    models_out: list[dict[str, Any]] = []
+    for mkey in model_keys:
+        spec = MODEL_SPECS[mkey]
+        stat = _measure_clean_mode(stim_dir, preds_dir, mkey)
+        if stat is None:
             continue
-        stat = signed_false_motion_over_gain(np.array(ar_list), np.array(g_list), n_boot=10000, seed=0)
+        orb = (
+            _measure_clean_mode(orbit_stim_dir, orbit_preds_dir, mkey)
+            if (orbit_stim_dir and orbit_preds_dir and orbit_stim_dir.is_dir() and orbit_preds_dir.is_dir())
+            else None
+        )
         models_out.append({
             "key": mkey,
             "label": spec.label,
@@ -139,8 +164,8 @@ def _analyze_clean_renders(stim_dir: Path, preds_dir: Path, model_keys: list[str
             "pure_ref_ci": stat["A_ref_over_G_ci_pct"],
             "pure_bare": None,
             "pure_bare_ci": [None, None],
-            "orbit_ref": None,
-            "orbit_ref_ci": [None, None],
+            "orbit_ref": orb["A_ref_over_G_pct"] if orb else None,
+            "orbit_ref_ci": orb["A_ref_over_G_ci_pct"] if orb else [None, None],
         })
     return {
         "experiment": "exp3_moving_light",
@@ -171,7 +196,9 @@ def main() -> None:
 
     is_archive = any(list(d.glob("meas_*.json")) for d in meas_dirs if d.is_dir())
     if not is_archive:
-        res = _analyze_clean_renders(stim_dir, meas_dirs[0], keys)
+        orbit_stim = Path(args.orbit_stim_dir) if args.orbit_stim_dir else None
+        orbit_pred = Path(args.orbit_preds_dir.split(",")[0].strip()) if args.orbit_preds_dir else None
+        res = _analyze_clean_renders(stim_dir, meas_dirs[0], keys, orbit_stim_dir=orbit_stim, orbit_preds_dir=orbit_pred)
     else:
         orbit_dirs = [Path(p.strip()) for p in (args.orbit_preds_dir or "").split(",") if p.strip()]
         orbit_stim = Path(args.orbit_stim_dir) if args.orbit_stim_dir else None

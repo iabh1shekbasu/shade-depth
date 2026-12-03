@@ -14,7 +14,7 @@ This document summarizes the shared rendering conventions, depth alignment rules
 ## 2. Raw Output Handling & Alignment (`src/measure/alignment.py`)
 Each model wrapper in `src/models/` returns native float32 predictions with explicit `raw_output_type`:
 - **`metric_depth`** (`Depth Pro`, `MoGe-2`, `Metric3D v2`, `ZoeDepth`): evaluated directly in metres without GT scale/shift fitting for primary metrics. For `Metric3D v2`, raw canonical-camera depth is rescaled by `fx_px / canonical_focal` using the exact Blender focal length `fx_px`.
-- **`disparity`** (`DA-V2-S/B/L`, `DPT-Large`, `VDA-Small`, `VDA-Large`, `DepthCrafter`, `DA-V2 RotFT`): inverted to depth proxy `1 / max(d, eps)` (excluding flat ReLU zeros) and fitted via least-squares affine transform `a * x + b` onto ground-truth `Z` strictly over **non-target background pixels** (excluding the ball and cast shadow).
+- **`disparity`** (`DA-V2-S/B/L`, `DPT-Large`, `VDA-Small`, `VDA-Large`, `DepthCrafter`, `DA-V2 RotFT`): aligned in native disparity space via a 2-pass 5%-trimmed affine fit (`raw = a * (1 / gt_z) + b`) strictly over **non-target background pixels** (excluding the ball and cast shadow), then inverted to metres (`Z = 1 / ((raw - b) / a)` with positive-depth pole guard).
 - **`depth` / `affine_depth`** (`DA3-Large`, `DA3-Mono-Large`, `Marigold`): affine-aligned (`a * z + b`) onto ground-truth `Z` over non-target background pixels. In Experiment 5 corridors, `DA3-Large` and `DA3-Mono-Large` are evaluated via background affine alignment to GT corridor depth (`bg_aligned_relative`) before computing `Z_far / Z_near`.
 - **`normal`** (`DSINE`, `MoGe-2 Normals`, `Marigold Normals`, `Lotus Normals`): unit 3-vectors `(n_x, n_y, n_z)` in camera coordinates.
 
@@ -42,5 +42,5 @@ Each model wrapper in `src/models/` returns native float32 predictions with expl
 ## 4. Statistical Inference (`src/stats/bootstrap.py`)
 - **Confidence intervals:** non-parametric percentile bootstrap with **10,000 resamples** over independent room/layout/scene units (`seed = 42`), reporting 95% CIs (`[2.5%, 97.5%]`).
 - **Multiple comparisons:** Holm-Bonferroni step-down family-wise error control across all tested models per hypothesis family (`alpha = 0.05`).
-- **Circular & permutation checks:** circular-mean angle estimators (`circular_mean_deg`) for Experiment 4 shading orientation and paired sign-flip permutation tests (`paired_permutation_p`).
+- **Circular & permutation checks:** circular-mean angle estimators (`circular_mean_deg`) for Experiment 4 shading orientation, across-world omnibus permutation ANOVA (`perm_test_worlds_omnibus`, 10,000 permutations) for Experiment 2 floor heterogeneity, two-group permutation tests (`perm_test_two_group`), and paired sign-flip permutation tests (`paired_permutation_p`).
 - **Stochastic diffusion models:** `Marigold`, `Marigold Normals`, `Lotus Normals`, and `DepthCrafter` are averaged over 3 independent random seeds per stimulus (`seeds = [0, 1, 2]` or `[42, 43, 44]`).

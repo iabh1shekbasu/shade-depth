@@ -1,7 +1,7 @@
-# Experiment 4: Moving light, stationary ball (pure moving shadows + orbiting sun)
+# Experiment 4: Moving light, stationary ball (orbiting sun, H2)
 experiment: exp4
 name: exp4_moving_light
-hypothesis: H1_H3_bridge
+hypothesis: H2
 seed: 42
 
 paths:

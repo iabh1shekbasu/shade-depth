@@ -326,6 +326,7 @@ def render_room(
     camera_look_at: tuple[float, float, float] = (0.0, 4.8, 0.12),
     seed: int = 42,
     smoke: bool = False,
+    pose_list: list[tuple[int, int]] | None = None,
 ) -> list[Path]:
     """Render one Experiment 1 room directory matching the evaluated ``exp1b_lighting`` layout."""
     t0 = time.time()
@@ -394,7 +395,8 @@ def render_room(
             gt_ball_z[i, j] = float(np.dot(p_j - cb["C"], cb["F"]))
 
     # Smoke mode renders all 4 floating poses on middle ray e2 so fit_ws_slope gets >= 4 finite points.
-    pose_list = [(2, 1), (2, 2), (2, 3), (2, 4)] if smoke else [(i, j) for i in range(NE) for j in range(ND)]
+    if pose_list is None:
+        pose_list = [(2, 1), (2, 2), (2, 3), (2, 4)] if smoke else [(i, j) for i in range(NE) for j in range(ND)]
 
     bg_group = {
         "S1": "S1",

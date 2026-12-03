@@ -14,9 +14,11 @@ rendering:
   blender_version: "4.3.0"
   resolution: [512, 384]
   samples: 28
+  bg_plate_samples: 64
   smoke_resolution: [256, 192]
   smoke_samples: 8
   n_frames: 16
+  n_clips_per_layout: 42
   smoke_frames: 4
   worlds:
     - E1_kersten_room

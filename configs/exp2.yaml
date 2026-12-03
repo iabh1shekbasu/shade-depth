@@ -1,7 +1,7 @@
-# Experiment 2: Calibrated corridor size scaling and 6-stage realism ladder
+# Experiment 2: Calibrated corridor size scaling (H1)
 experiment: exp2
 name: exp2_corridors_and_ladder
-hypothesis: emmert_size_constancy
+hypothesis: H1
 seed: 42
 
 paths:

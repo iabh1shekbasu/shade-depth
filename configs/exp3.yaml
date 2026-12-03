@@ -49,11 +49,13 @@ rendering:
   shapes: [footprint, crater]
   polarities: [dent, bump]
   elevations_deg: [35]
-  azimuths_deg: [0, 90, 180, 270]
+  azimuths_deg: [0, 180]
   rotations_deg: [0, 180]
   full_sweep_elevations_deg: [20, 35, 50]
   full_sweep_n_azimuths: 24
-  full_sweep_rotations_deg: [0, 90, 180, 270]
+  full_sweep_azimuths_deg: [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345]
+  camA_eval_rotations_deg: [0, 180]
+  camB_eval_rotations_deg: [0]
   cameras:
     camA_nadir:
       loc: [0.0, 0.0, 0.68]
@@ -64,6 +66,7 @@ rendering:
       look_at: [0.0, 0.45, 0.14]
       fov_deg: 56.0
   camB_horizon_free_crop_xyxy: [128, 224, 384, 480]
+  camB_cropped_resolution: [256, 256]
   sphere_validity_pass_bar: 0.90
 
 footprint_models:

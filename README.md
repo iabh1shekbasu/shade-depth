@@ -24,6 +24,8 @@ We turn five classic human experiments into controlled tests. Each test changes 
 | **4. Light from above** (30 SUN397 photos, 40 rendered reliefs, 18 checkpoints) | Is the light prior tied to gravity or to the top of the image? | Rotation fine tuning cuts upside down error by 55 to 62%, yet 0 of 9 runs move the prior past 90 degrees. For footprints, an oblique view cuts flips from 48.6% to 28.6%; 75% of that gain comes from the surface itself, 25% from the horizon. |
 | **5. Corridors** (4 corridors, 6 stage ladder, 6 models) | Do contact shadows fix distance in a corridor? | With contact shadows, 5 of 6 models land within 6.4% of the true ratio 1.901 (Depth Pro 1.504 to 1.941). On a blank or scrambled background the shadow alone does not help. |
 
+For a note on ZoeDepth resizing in Experiment 5, see the Experiment 5 section of [docs/METHODS.md](docs/METHODS.md).
+
 A matched online human study (`Survey v4`) uses the same images. Data collection is under way (target `N >= 20`).
 
 All canonical numbers, 95% bootstrap confidence intervals, and full model tables live in [docs/FINAL_RESULTS.md](docs/FINAL_RESULTS.md).

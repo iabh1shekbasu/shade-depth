@@ -36,6 +36,7 @@ Each model wrapper in `src/models/` returns native float32 predictions with expl
   - **3D footprints & craters:** projective-plane depth residual curvature (for depth models) or ring-subtracted outward radial surface tilt `n_r` (for normal models) inside the footprint/crater mask vs surrounding ground ring, scored via binary dent-vs-bump accuracy and **`Flip180`** (180-deg illumination flip rate), plus cosine preferred-light angle `phi0`, `R^2`, and 180-deg rotation shift `sh180` across 40 scenes x 4 materials (`sand, plaster, mud, snow`) in `Cam A` (nadir), `Cam B` (oblique), and `256 x 256` horizon-free cropped `Cam B`, plus the 3D convex-sphere sanity check (`>= 90%` pass bar).
 - **Experiment 5 (`exp5_metrics.py`):**
   - Front-surface median depth ratio `R = Z_far / Z_near` for retinal-size-matched spheres placed at near vs far corridor positions (`R_GT = 1.901` in the 4 corridors; `R_GT = 1.902` / `+90.2%` in the 6-stage ladder), with and without contact shadows (`log_mult = log(R_shadow) / log(R_noshadow)`).
+  - ZoeDepth: the committed Exp 5 numbers (R = 1.129 floating, 1.507 with contact shadows) come from the original evaluation, which resized the raw output with bicubic interpolation. The unified wrapper in src/models (ZoeDepthImageProcessor.post_process_depth_estimation, as used in Exps 1 to 4) gives 1.190 and 1.560 on the same four corridors. The contact shadow gain is the same (about +0.37) and the conclusion does not change: ZoeDepth stays well below the true ratio of 1.901.
 
 ---
 

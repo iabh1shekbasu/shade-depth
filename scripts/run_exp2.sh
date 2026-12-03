@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end Experiment 2 pipeline: render -> infer -> analyse -> figure.
+# End-to-end Experiment 2 pipeline: corridor renders -> infer -> analyse -> figure.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -14,9 +14,9 @@ DEVICE="${DEVICE:-auto}"
 if [[ -n "${BLENDER_X11_LIBS:-}" ]]; then
   export LD_LIBRARY_PATH="${BLENDER_X11_LIBS}:${LD_LIBRARY_PATH:-}"
 fi
-THREADS="${THREADS:-32}"
+THREADS="${THREADS:-24}"
 
-"${BLENDER_PYTHON}" -m src.rendering.exp2_worlds --config "${REPO_DIR}/configs/exp2.yaml" --out "${DATA_ROOT}" --threads "${THREADS}"
+"${BLENDER_PYTHON}" -m src.rendering.exp2_corridors --config "${REPO_DIR}/configs/exp2.yaml" --out "${DATA_ROOT}" --threads "${THREADS}"
 "${ENV_PYTHON}" "${REPO_DIR}/scripts/infer.py" --exp exp2 --config "${REPO_DIR}/configs/exp2.yaml" --stim-dir "${DATA_ROOT}" --out-dir "${PREDS_ROOT}" --models "${MODELS}" --device "${DEVICE}"
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp2.py" --stim-dir "${DATA_ROOT}" --preds-dir "${PREDS_ROOT}" --out "${OUT_ROOT}/exp2_shadow_vs_size_factorial.json" --models "${MODELS}"
-"${ENV_PYTHON}" -m src.figures.fig2_exp2_factorial --results-dir "${OUT_ROOT}" --out "${OUT_ROOT}/fig2_exp2_factorial.png"
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp2.py" --stim-dir "${DATA_ROOT}" --preds-dir "${PREDS_ROOT}" --out "${OUT_ROOT}/exp2_corridors_and_ladder.json" --models "${MODELS}"
+"${ENV_PYTHON}" -m src.figures.fig2_exp2_corridors_ladder --results-dir "${OUT_ROOT}" --out "${OUT_ROOT}/fig2_exp2_corridors_ladder.png"

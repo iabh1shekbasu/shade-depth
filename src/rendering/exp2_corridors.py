@@ -1,4 +1,4 @@
-"""Experiment 5 Cycles renderer: calibrated 3D corridors with retinal-size-matched spheres."""
+"""Experiment 2 Cycles renderer: calibrated 3D corridors with retinal-size-matched spheres."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from src.config import load_config, set_seed
 from src.rendering import pbr_library as CPL
 
 
-def render_experiment5(
+def render_experiment2(
     out_dir: Path,
     cfg: dict,
     smoke: bool = False,
@@ -71,7 +71,7 @@ def render_experiment5(
             np.save(out_dir / f"{stem}_gt_depth.npy", depth.astype(np.float32))
             np.savez_compressed(out_dir / f"{stem}_masks.npz", near=near_mask, far=far_mask)
             meta = {
-                "experiment": "exp5",
+                "experiment": "exp2",
                 "corridor_idx": c_idx,
                 "contact_shadow": cast_shadow,
                 "r_gt": float(rcfg["ground_truth_depth_ratio_corridors"]),
@@ -83,16 +83,16 @@ def render_experiment5(
 
 
 def main() -> None:
-    """CLI entry point for Experiment 5 calibrated corridor rendering."""
-    parser = argparse.ArgumentParser(description="Render Experiment 5 (calibrated corridors) in Cycles.")
-    parser.add_argument("--config", default="configs/exp5.yaml")
+    """CLI entry point for Experiment 2 calibrated corridor rendering."""
+    parser = argparse.ArgumentParser(description="Render Experiment 2 (calibrated corridors) in Cycles.")
+    parser.add_argument("--config", default="configs/exp2.yaml")
     parser.add_argument("--out", required=True)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     cfg = load_config(args.config)
-    files = render_experiment5(Path(args.out), cfg, smoke=args.smoke, threads=args.threads)
-    print(f"Exp 5 rendered {len(files)} image(s) -> {args.out}")
+    files = render_experiment2(Path(args.out), cfg, smoke=args.smoke, threads=args.threads)
+    print(f"Exp 2 rendered {len(files)} image(s) -> {args.out}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "experiment": "exp2_shadow_vs_size_factorial",
+  "experiment": "exp5_shadow_vs_size_factorial",
   "hypothesis": "H3",
   "n_layouts": 52,
   "n_worlds": 4,

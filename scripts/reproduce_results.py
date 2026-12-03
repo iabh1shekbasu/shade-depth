@@ -78,11 +78,87 @@ def export_csv_tables(results_dir: Path, csv_dir: Path) -> list[Path]:
     _write_csv(p, list(rows_e1[0].keys()), rows_e1)
     written.append(p)
 
-    # 3. Exp 2
-    e2 = json.loads((results_dir / "exp2_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
+    # 3. Exp 2 (Corridors & 6-stage ladder)
+    e2 = json.loads((results_dir / "exp2_corridors_and_ladder.json").read_text(encoding="utf-8"))
     rows_e2 = []
-    for m in e2["models"]:
+    for m in e2["corridors"]:
         rows_e2.append({
+            "model": m["model"],
+            "label": m["label"],
+            "mode": m["mode"],
+            "float_R": round(m["float_R"], 4),
+            "shadow_R": round(m["shadow_R"], 4),
+            "R_GT_corridors": e2["R_GT_corridors"],
+        })
+    p = csv_dir / "exp2_corridors.csv"
+    _write_csv(p, list(rows_e2[0].keys()), rows_e2)
+    written.append(p)
+
+    # 4. Exp 3 (SUN397 rotation + 3D footprints)
+    e3 = json.loads((results_dir / "exp3_rotation_and_footprints.json").read_text(encoding="utf-8"))
+    rows_e3_sun = []
+    for m in e3["sun397_models"]:
+        rows_e3_sun.append({
+            "model": m.get("model", ""),
+            "label": m.get("label", ""),
+            "protocol": m.get("protocol", ""),
+            "params": m.get("params", ""),
+            "err180_base": m.get("err180_base", ""),
+            "err180_ft": m.get("err180_ft", ""),
+            "upright_r": m.get("upright_r", ""),
+            "pooled_shift180": m.get("pooled_shift180", m.get("shift180", "")),
+            "med_abs_shift": m.get("med_abs_shift", ""),
+            "scene_share": m.get("scene_share", ""),
+            "pass_90_bar": m.get("pass_90_bar", ""),
+        })
+    p = csv_dir / "exp3_sun397_rotation.csv"
+    _write_csv(p, list(rows_e3_sun[0].keys()), rows_e3_sun)
+    written.append(p)
+
+    rows_e3_fp = []
+    for m in e3["footprint_models"]:
+        rows_e3_fp.append({
+            "model": m["model"],
+            "label": m["label"],
+            "family": m["family"],
+            "sphere_frac": m["sphere_frac"],
+            "pass_sphere_090": m["pass_sphere_090"],
+            "camA_top_acc": m["camA_top_acc"],
+            "camA_bot_acc": m["camA_bot_acc"],
+            "camA_flip180": m["camA_flip180"],
+            "camB_crop_flip180": m["camB_crop_flip180"],
+            "camB_full_flip180": m["camB_full_flip180"],
+            "phi0_deg": m["phi0_deg"],
+            "r2_cosine": m["r2_cosine"],
+        })
+    p = csv_dir / "exp3_footprints_craters.csv"
+    _write_csv(p, list(rows_e3_fp[0].keys()), rows_e3_fp)
+    written.append(p)
+
+    # 5. Exp 4 (Moving light, stationary ball)
+    e4 = json.loads((results_dir / "exp4_moving_light.json").read_text(encoding="utf-8"))
+    rows_e4 = []
+    for m in e4["models"]:
+        rows_e4.append({
+            "key": m["key"],
+            "label": m["label"],
+            "family": m["family"],
+            "G": round(m["G"], 4),
+            "pure_ref": round(m["pure_ref"], 3),
+            "pure_ref_ci_lo": round(m["pure_ref_ci"][0], 3),
+            "pure_ref_ci_hi": round(m["pure_ref_ci"][1], 3),
+            "pure_bare": round(m["pure_bare"], 3),
+            "orbit_ref": round(m["orbit_ref"], 3),
+        })
+    p = csv_dir / "exp4_moving_light.csv"
+    _write_csv(p, list(rows_e4[0].keys()), rows_e4)
+    written.append(p)
+
+    # 6. Exp 5 (Shadow vs size 2x2 factorial across 4 worlds)
+    e5 = json.loads((results_dir / "exp5_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
+    rows_e5 = []
+    for m in e5["models"]:
+        rows_e5.append({
             "model": m["model"],
             "label": m["label"],
             "family": m["family"],
@@ -102,83 +178,7 @@ def export_csv_tables(results_dir: Path, csv_dir: Path) -> list[Path]:
             "E3_bA": m["by_world_bA"]["E3"],
             "E4_bA": m["by_world_bA"]["E4"],
         })
-    p = csv_dir / "exp2_shadow_vs_size_factorial.csv"
-    _write_csv(p, list(rows_e2[0].keys()), rows_e2)
-    written.append(p)
-
-    # 4. Exp 3
-    e3 = json.loads((results_dir / "exp3_moving_light.json").read_text(encoding="utf-8"))
-    rows_e3 = []
-    for m in e3["models"]:
-        rows_e3.append({
-            "key": m["key"],
-            "label": m["label"],
-            "family": m["family"],
-            "G": round(m["G"], 4),
-            "pure_ref": round(m["pure_ref"], 3),
-            "pure_ref_ci_lo": round(m["pure_ref_ci"][0], 3),
-            "pure_ref_ci_hi": round(m["pure_ref_ci"][1], 3),
-            "pure_bare": round(m["pure_bare"], 3),
-            "orbit_ref": round(m["orbit_ref"], 3),
-        })
-    p = csv_dir / "exp3_moving_light.csv"
-    _write_csv(p, list(rows_e3[0].keys()), rows_e3)
-    written.append(p)
-
-    # 5. Exp 4 (SUN397 + footprints)
-    e4 = json.loads((results_dir / "exp4_rotation_and_footprints.json").read_text(encoding="utf-8"))
-    rows_e4_sun = []
-    for m in e4["sun397_models"]:
-        rows_e4_sun.append({
-            "model": m.get("model", ""),
-            "label": m.get("label", ""),
-            "protocol": m.get("protocol", ""),
-            "params": m.get("params", ""),
-            "err180_base": m.get("err180_base", ""),
-            "err180_ft": m.get("err180_ft", ""),
-            "upright_r": m.get("upright_r", ""),
-            "pooled_shift180": m.get("pooled_shift180", m.get("shift180", "")),
-            "med_abs_shift": m.get("med_abs_shift", ""),
-            "scene_share": m.get("scene_share", ""),
-            "pass_90_bar": m.get("pass_90_bar", ""),
-        })
-    p = csv_dir / "exp4_sun397_rotation.csv"
-    _write_csv(p, list(rows_e4_sun[0].keys()), rows_e4_sun)
-    written.append(p)
-
-    rows_e4_fp = []
-    for m in e4["footprint_models"]:
-        rows_e4_fp.append({
-            "model": m["model"],
-            "label": m["label"],
-            "family": m["family"],
-            "sphere_frac": m["sphere_frac"],
-            "pass_sphere_090": m["pass_sphere_090"],
-            "camA_top_acc": m["camA_top_acc"],
-            "camA_bot_acc": m["camA_bot_acc"],
-            "camA_flip180": m["camA_flip180"],
-            "camB_crop_flip180": m["camB_crop_flip180"],
-            "camB_full_flip180": m["camB_full_flip180"],
-            "phi0_deg": m["phi0_deg"],
-            "r2_cosine": m["r2_cosine"],
-        })
-    p = csv_dir / "exp4_footprints_craters.csv"
-    _write_csv(p, list(rows_e4_fp[0].keys()), rows_e4_fp)
-    written.append(p)
-
-    # 6. Exp 5
-    e5 = json.loads((results_dir / "exp5_corridors_and_ladder.json").read_text(encoding="utf-8"))
-    rows_e5 = []
-    for m in e5["corridors"]:
-        rows_e5.append({
-            "model": m["model"],
-            "label": m["label"],
-            "mode": m["mode"],
-            "float_R": round(m["float_R"], 4),
-            "shadow_R": round(m["shadow_R"], 4),
-            "R_GT_corridors": e5["R_GT_corridors"],
-        })
-    p = csv_dir / "exp5_corridors.csv"
+    p = csv_dir / "exp5_shadow_vs_size_factorial.csv"
     _write_csv(p, list(rows_e5[0].keys()), rows_e5)
     written.append(p)
 
@@ -195,20 +195,20 @@ def verify_canonical_invariants(results_dir: Path) -> None:
     dp1 = next(m for m in e1["models"] if m["model"] == "depthpro")
     assert abs(dp1["s1_vs_n2"] - 0.8556) < 1e-3
 
-    e2 = json.loads((results_dir / "exp2_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
-    assert e2["n_layouts"] == 52 and len(e2["models"]) == 14
-    assert sum(1 for m in e2["models"] if m["holm_sig_bA"]) == 12
+    e2 = json.loads((results_dir / "exp2_corridors_and_ladder.json").read_text(encoding="utf-8"))
+    assert abs(e2["R_GT_corridors"] - 1.901) < 1e-3 and len(e2["corridors"]) == 6
 
-    e3 = json.loads((results_dir / "exp3_moving_light.json").read_text(encoding="utf-8"))
-    assert e3["n_layouts"] == 24 and len(e3["models"]) == 14
-    assert e3["static_drift_max"] <= 0.0022
+    e3 = json.loads((results_dir / "exp3_rotation_and_footprints.json").read_text(encoding="utf-8"))
+    assert e3["n_sun397_test"] == 30 and e3["n_relief_scenes"] == 40
+    assert len(e3["footprint_models"]) == 18
 
-    e4 = json.loads((results_dir / "exp4_rotation_and_footprints.json").read_text(encoding="utf-8"))
-    assert e4["n_sun397_test"] == 30 and e4["n_relief_scenes"] == 40
-    assert len(e4["footprint_models"]) == 18
+    e4 = json.loads((results_dir / "exp4_moving_light.json").read_text(encoding="utf-8"))
+    assert e4["n_layouts"] == 24 and len(e4["models"]) == 14
+    assert e4["static_drift_max"] <= 0.0022
 
-    e5 = json.loads((results_dir / "exp5_corridors_and_ladder.json").read_text(encoding="utf-8"))
-    assert abs(e5["R_GT_corridors"] - 1.901) < 1e-3 and len(e5["corridors"]) == 6
+    e5 = json.loads((results_dir / "exp5_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
+    assert e5["n_layouts"] == 52 and len(e5["models"]) == 14
+    assert sum(1 for m in e5["models"] if m["holm_sig_bA"]) == 12
 
     p2 = json.loads((results_dir / "survey_v4_model_benchmarks_p2_24.json").read_text(encoding="utf-8"))
     assert p2["n_trials"] == 24 and len(p2["models"]) == 18
@@ -217,8 +217,8 @@ def verify_canonical_invariants(results_dir: Path) -> None:
 def verify_against_raw_archive(
     results_dir: Path,
     raw_exp1: Path | None = None,
-    raw_exp2: Path | None = None,
     raw_exp5: Path | None = None,
+    raw_exp2: Path | None = None,
 ) -> dict[str, Any]:
     """Re-run bootstrap CIs and summary checks on raw per-unit result JSONs when supplied."""
     report: dict[str, Any] = {"checks": []}
@@ -244,10 +244,10 @@ def verify_against_raw_archive(
                 checked += 1
         report["checks"].append({"exp": "exp1", "models_checked": checked, "max_est_diff": round(max_est_diff, 5), "max_ci_diff": round(max_ci_diff, 5)})
 
-    # Check 2: Exp 2 Holm-Bonferroni & bA parity against results/exp2_shadow_vs_size_factorial.json
-    if raw_exp2 is not None and raw_exp2.exists():
-        raw_e2 = json.loads(raw_exp2.read_text(encoding="utf-8"))
-        pub_e2 = {m["model"]: m for m in json.loads((results_dir / "exp2_shadow_vs_size_factorial.json").read_text())["models"]}
+    # Check 2: Exp 5 Holm-Bonferroni & bA parity against results/exp5_shadow_vs_size_factorial.json
+    if raw_exp5 is not None and raw_exp5.exists():
+        raw_e2 = json.loads(raw_exp5.read_text(encoding="utf-8"))
+        pub_e2 = {m["model"]: m for m in json.loads((results_dir / "exp5_shadow_vs_size_factorial.json").read_text())["models"]}
         raw_p_list = []
         keys_order = []
         max_ba_diff = 0.0
@@ -271,17 +271,17 @@ def verify_against_raw_archive(
                 max_holm_diff = max(max_holm_diff, abs(float(p_adj) - float(pub_e2[mk]["holm_p_bA"])))
             assert sig_count == 12, f"Expected 12 Holm-significant models, got {sig_count}"
         report["checks"].append({
-            "exp": "exp2",
+            "exp": "exp5",
             "models_checked": len(keys_order),
             "max_bA_diff": round(max_ba_diff, 5),
             "max_holm_p_diff": round(max_holm_diff, 5),
             "holm_sig_recomputed": sig_count,
         })
 
-    # Check 3: Exp 5 corridor raw ratio parity
-    if raw_exp5 is not None and raw_exp5.exists():
-        raw_e5 = json.loads(raw_exp5.read_text(encoding="utf-8"))
-        pub_e5 = {m["model"]: m for m in json.loads((results_dir / "exp5_corridors_and_ladder.json").read_text())["corridors"]}
+    # Check 3: Exp 2 corridor raw ratio parity
+    if raw_exp2 is not None and raw_exp2.exists():
+        raw_e5 = json.loads(raw_exp2.read_text(encoding="utf-8"))
+        pub_e5 = {m["model"]: m for m in json.loads((results_dir / "exp2_corridors_and_ladder.json").read_text())["corridors"]}
         max_r_diff = 0.0
         checked = 0
         for mk, rec in raw_e5.items():
@@ -292,7 +292,7 @@ def verify_against_raw_archive(
                     abs(float(rec["mean_R_shadow"]) - pub_e5[mk]["shadow_R"]),
                 )
                 checked += 1
-        report["checks"].append({"exp": "exp5", "models_checked": checked, "max_R_diff": round(max_r_diff, 5)})
+        report["checks"].append({"exp": "exp2", "models_checked": checked, "max_R_diff": round(max_r_diff, 5)})
 
     return report
 
@@ -303,8 +303,8 @@ def main() -> None:
     parser.add_argument("--results-dir", default=str(REPO_ROOT / "results"))
     parser.add_argument("--csv-dir", default=str(REPO_ROOT / "results" / "csv"))
     parser.add_argument("--raw-exp1", default=os.environ.get("RAW_EXP1_JSON", ""))
-    parser.add_argument("--raw-exp2", default=os.environ.get("RAW_EXP2_JSON", ""))
     parser.add_argument("--raw-exp5", default=os.environ.get("RAW_EXP5_JSON", ""))
+    parser.add_argument("--raw-exp2", default=os.environ.get("RAW_EXP2_JSON", ""))
     args = parser.parse_args()
 
     results_dir = Path(args.results_dir)
@@ -313,12 +313,12 @@ def main() -> None:
     csvs = export_csv_tables(results_dir, csv_dir)
     print(f"Verified 7 canonical JSON tables and regenerated {len(csvs)} CSV tables in {csv_dir}.")
 
-    if any((args.raw_exp1, args.raw_exp2, args.raw_exp5)):
+    if any((args.raw_exp1, args.raw_exp5, args.raw_exp2)):
         rep = verify_against_raw_archive(
             results_dir,
             raw_exp1=Path(args.raw_exp1) if args.raw_exp1 else None,
-            raw_exp2=Path(args.raw_exp2) if args.raw_exp2 else None,
             raw_exp5=Path(args.raw_exp5) if args.raw_exp5 else None,
+            raw_exp2=Path(args.raw_exp2) if args.raw_exp2 else None,
         )
         print("Raw-archive verification:", json.dumps(rep, indent=2))
 

@@ -29,7 +29,7 @@ def download_checkpoints(model_keys: list[str], cache_dir: Path | None = None, d
             raise KeyError(f"Unknown model key: {key}")
         spec = MODEL_SPECS[key]
         if key.endswith("_rotft"):
-            print(f"[SKIP] {key}: rotation-fine-tuned checkpoint is produced by Exp 4 training.")
+            print(f"[SKIP] {key}: rotation-fine-tuned checkpoint is produced by Exp 3 training.")
             continue
         if key in ("metric3d_vitl", "dsine"):
             print(f"[TORCH.HUB] {key}: fetched automatically on first load ({spec.checkpoint_id}).")

@@ -1,4 +1,4 @@
-"""Experiment 3 Cycles renderer: moving light, stationary ball + 3 reference poles."""
+"""Experiment 4 Cycles renderer: moving light, stationary ball + 3 reference poles."""
 
 from __future__ import annotations
 
@@ -14,14 +14,14 @@ from src.config import load_config, set_seed
 from src.rendering import pbr_library as CPL
 
 
-def render_experiment3(
+def render_experiment4(
     out_dir: Path,
     cfg: dict,
     mode: str = "pure_moving_shadow",
     smoke: bool = False,
     threads: int = 8,
 ) -> list[Path]:
-    """Render Experiment 3 static-ball clips under pure moving shadows or orbiting sun."""
+    """Render Experiment 4 static-ball clips under pure moving shadows or orbiting sun."""
     set_seed(int(cfg["seed"]))
     rcfg = cfg["rendering"]
     width, height = rcfg["smoke_resolution"] if smoke else rcfg["resolution"]
@@ -51,7 +51,7 @@ def render_experiment3(
         ball = bpy.context.active_object
         ball.name = "StationaryBall"
         ball.pass_index = 1
-        ball.data.materials.append(CPL.mat_sphere_pbr("Exp3BallMat", color=(0.82, 0.42, 0.16, 1.0), rough=0.30))
+        ball.data.materials.append(CPL.mat_sphere_pbr("Exp4BallMat", color=(0.82, 0.42, 0.16, 1.0), rough=0.30))
 
         # Three fixed cylindrical reference poles anchor the static 3D room metric.
         pole_mat = CPL.mat_sphere_pbr("PoleMat", color=(0.30, 0.34, 0.38, 1.0), rough=0.55)
@@ -81,7 +81,7 @@ def render_experiment3(
             rendered.append(png_path)
 
         meta = {
-            "experiment": "exp3",
+            "experiment": "exp4",
             "layout_idx": li,
             "mode": mode,
             "n_frames": n_frames,
@@ -92,17 +92,17 @@ def render_experiment3(
 
 
 def main() -> None:
-    """CLI entry point for Experiment 3 Cycles rendering."""
-    parser = argparse.ArgumentParser(description="Render Experiment 3 (moving light, stationary ball) in Cycles.")
-    parser.add_argument("--config", default="configs/exp3.yaml")
+    """CLI entry point for Experiment 4 Cycles rendering."""
+    parser = argparse.ArgumentParser(description="Render Experiment 4 (moving light, stationary ball) in Cycles.")
+    parser.add_argument("--config", default="configs/exp4.yaml")
     parser.add_argument("--out", required=True)
     parser.add_argument("--mode", default="pure_moving_shadow", choices=["pure_moving_shadow", "orbiting_sun"])
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     cfg = load_config(args.config)
-    files = render_experiment3(Path(args.out), cfg, mode=args.mode, smoke=args.smoke, threads=args.threads)
-    print(f"Exp 3 rendered {len(files)} frame(s) -> {args.out}")
+    files = render_experiment4(Path(args.out), cfg, mode=args.mode, smoke=args.smoke, threads=args.threads)
+    print(f"Exp 4 rendered {len(files)} frame(s) -> {args.out}")
 
 
 if __name__ == "__main__":

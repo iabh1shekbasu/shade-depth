@@ -15,19 +15,19 @@ from src.measure.exp1_metrics import (
     fit_ws_slope,
     shadow_slope_decomposition,
 )
-from src.measure.exp2_metrics import (
+from src.measure.exp5_metrics import (
     WORLD_ORDER,
-    analyze_exp2_world_heterogeneity,
+    analyze_exp5_world_heterogeneity,
     core_2x2_contrasts,
     holm_across_models,
     logistic_shadow_size_fit,
 )
-from src.measure.exp3_metrics import (
-    exp3_per_version_metrics,
-    measure_exp3_frame,
+from src.measure.exp4_metrics import (
+    exp4_per_version_metrics,
+    measure_exp4_frame,
     signed_false_motion_over_gain,
 )
-from src.measure.exp4_metrics import (
+from src.measure.exp3_metrics import (
     NORMAL_XY_SIGNS,
     compute_flip180_rate,
     compute_projective_detrended_map,
@@ -45,7 +45,7 @@ from src.measure.exp4_metrics import (
     to_aligned_relief_depth,
     wrap180,
 )
-from src.measure.exp5_metrics import (
+from src.measure.exp2_metrics import (
     corridor_depth_ratio,
     ladder_geometric_pct,
     measure_corridor_pair,
@@ -65,12 +65,12 @@ __all__ = [
     "fit_ws_slope",
     "shadow_slope_decomposition",
     "WORLD_ORDER",
-    "analyze_exp2_world_heterogeneity",
+    "analyze_exp5_world_heterogeneity",
     "core_2x2_contrasts",
     "holm_across_models",
     "logistic_shadow_size_fit",
-    "exp3_per_version_metrics",
-    "measure_exp3_frame",
+    "exp4_per_version_metrics",
+    "measure_exp4_frame",
     "signed_false_motion_over_gain",
     "NORMAL_XY_SIGNS",
     "compute_flip180_rate",

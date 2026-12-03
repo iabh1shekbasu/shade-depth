@@ -1,4 +1,4 @@
-"""Experiment 4 Cycles renderer: 40 procedural footprints & craters across 4 materials (H2)."""
+"""Experiment 3 Cycles renderer: 40 procedural footprints & craters across 4 materials (H2)."""
 
 from __future__ import annotations
 
@@ -108,7 +108,7 @@ def render_experiment4_footprints(
     smoke: bool = False,
     threads: int = 8,
 ) -> list[Path]:
-    """Render Experiment 4 procedural footprint/crater scenes in Cam A, Cam B, and horizon-free crop."""
+    """Render Experiment 3 procedural footprint/crater scenes in Cam A, Cam B, and horizon-free crop."""
     set_seed(int(cfg["seed"]))
     rcfg = cfg["rendering"]
     width, height = rcfg["smoke_resolution"] if smoke else rcfg["resolution"]
@@ -164,7 +164,7 @@ def render_experiment4_footprints(
                             rendered.append(crop_path)
 
                         meta = {
-                            "experiment": "exp4_footprints",
+                            "experiment": "exp3_footprints",
                             "material": mat,
                             "shape": shape,
                             "polarity": polarity,
@@ -177,16 +177,16 @@ def render_experiment4_footprints(
 
 
 def main() -> None:
-    """CLI entry point for Experiment 4 footprint/crater Cycles rendering."""
-    parser = argparse.ArgumentParser(description="Render Experiment 4 (3D footprints & craters) in Cycles.")
-    parser.add_argument("--config", default="configs/exp4.yaml")
+    """CLI entry point for Experiment 3 footprint/crater Cycles rendering."""
+    parser = argparse.ArgumentParser(description="Render Experiment 3 (3D footprints & craters) in Cycles.")
+    parser.add_argument("--config", default="configs/exp3.yaml")
     parser.add_argument("--out", required=True)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     cfg = load_config(args.config)
     files = render_experiment4_footprints(Path(args.out), cfg, smoke=args.smoke, threads=args.threads)
-    print(f"Exp 4 footprints rendered {len(files)} image(s) -> {args.out}")
+    print(f"Exp 3 footprints rendered {len(files)} image(s) -> {args.out}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Generate Paper Figure 2: Experiment 2 shadow-vs.-size 2x2 factorial effects and world heterogeneity."""
+"""Generate Paper Figure 2: Experiment 5 shadow-vs.-size 2x2 factorial effects and world heterogeneity."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def make_figure2(results_dir: Path, out_path: Path) -> Path:
-    """Render Figure 2 from ``results/exp2_shadow_vs_size_factorial.json``."""
-    data = json.loads((results_dir / "exp2_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
+def make_figure5(results_dir: Path, out_path: Path) -> Path:
+    """Render Figure 2 from ``results/exp5_shadow_vs_size_factorial.json``."""
+    data = json.loads((results_dir / "exp5_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
     models = sorted(data["models"], key=lambda m: float(m["bA"]) if m.get("bA") is not None else -999.0)
     labels = [f"{m['label']}{' *' if m.get('holm_sig_bA') else ''}" for m in models]
     y = np.arange(len(models))
@@ -55,7 +55,7 @@ def make_figure2(results_dir: Path, out_path: Path) -> Path:
     ax2.legend(loc="lower right", fontsize=8.5)
     ax2.grid(axis="x", alpha=0.25)
 
-    fig.suptitle("Experiment 2 (H3): Clean 2x2 Factorial Shadow-vs.-Size Cue Combination (52 Layouts, 14 Models)", fontsize=12, fontweight="bold")
+    fig.suptitle("Experiment 5 (H3): Clean 2x2 Factorial Shadow-vs.-Size Cue Combination (52 Layouts, 14 Models)", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160)
@@ -64,12 +64,12 @@ def make_figure2(results_dir: Path, out_path: Path) -> Path:
 
 
 def main() -> None:
-    """CLI entry point for Figure 2."""
-    parser = argparse.ArgumentParser(description="Generate Figure 2 (Experiment 2).")
+    """CLI entry point for Figure 5."""
+    parser = argparse.ArgumentParser(description="Generate Figure 5 (Experiment 5).")
     parser.add_argument("--results-dir", default="results")
-    parser.add_argument("--out", default="figures_out/fig2_exp2_factorial.png")
+    parser.add_argument("--out", default="figures_out/fig5_exp5_factorial.png")
     args = parser.parse_args()
-    out = make_figure2(Path(args.results_dir), Path(args.out))
+    out = make_figure5(Path(args.results_dir), Path(args.out))
     print(f"Saved {out}")
 
 

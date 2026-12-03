@@ -1,4 +1,4 @@
-"""Experiment 2 Cycles renderer: 4 worlds x 4x5 factorial grid with empty-plate compositing (H3)."""
+"""Experiment 5 Cycles renderer: 4 worlds x 4x5 factorial grid with empty-plate compositing (H3)."""
 
 from __future__ import annotations
 
@@ -21,13 +21,13 @@ _WORLD_PRESET_IDX = {
 }
 
 
-def render_experiment2(
+def render_experiment5(
     out_dir: Path,
     cfg: dict,
     smoke: bool = False,
     threads: int = 8,
 ) -> list[Path]:
-    """Render Experiment 2 factorial clips using empty-plate compositing for shadow-absent clips."""
+    """Render Experiment 5 factorial clips using empty-plate compositing for shadow-absent clips."""
     set_seed(int(cfg["seed"]))
     rcfg = cfg["rendering"]
     width, height = rcfg["smoke_resolution"] if smoke else rcfg["resolution"]
@@ -54,7 +54,7 @@ def render_experiment2(
         ball = bpy.context.active_object
         ball.name = "MovingBall"
         ball.pass_index = 1
-        ball.data.materials.append(CPL.mat_sphere_pbr("Exp2BallMat", color=(0.20, 0.44, 0.78, 1.0), rough=0.28))
+        ball.data.materials.append(CPL.mat_sphere_pbr("Exp5BallMat", color=(0.20, 0.44, 0.78, 1.0), rough=0.28))
 
         for v_val in v_grid:
             for lam_val in lam_grid:
@@ -78,7 +78,7 @@ def render_experiment2(
                     np.savez_compressed(clip_dir / f"frame_{fi:03d}_masks.npz", ball=ball_mask, bg=bg_mask)
                     rendered.append(png_path)
                 meta = {
-                    "experiment": "exp2",
+                    "experiment": "exp5",
                     "world": world_name,
                     "shadow_v": float(v_val),
                     "size_lam": float(lam_val),
@@ -90,16 +90,16 @@ def render_experiment2(
 
 
 def main() -> None:
-    """CLI entry point for Experiment 2 Cycles rendering."""
-    parser = argparse.ArgumentParser(description="Render Experiment 2 (shadow vs. size factorial) in Cycles.")
-    parser.add_argument("--config", default="configs/exp2.yaml")
+    """CLI entry point for Experiment 5 Cycles rendering."""
+    parser = argparse.ArgumentParser(description="Render Experiment 5 (shadow vs. size factorial) in Cycles.")
+    parser.add_argument("--config", default="configs/exp5.yaml")
     parser.add_argument("--out", required=True)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     cfg = load_config(args.config)
-    files = render_experiment2(Path(args.out), cfg, smoke=args.smoke, threads=args.threads)
-    print(f"Exp 2 rendered {len(files)} frame(s) -> {args.out}")
+    files = render_experiment5(Path(args.out), cfg, smoke=args.smoke, threads=args.threads)
+    print(f"Exp 5 rendered {len(files)} frame(s) -> {args.out}")
 
 
 if __name__ == "__main__":

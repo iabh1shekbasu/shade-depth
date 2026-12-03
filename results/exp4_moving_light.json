@@ -1,5 +1,5 @@
 {
-  "experiment": "exp3_moving_light",
+  "experiment": "exp4_moving_light",
   "n_layouts": 24,
   "static_drift_max": 0.0022,
   "models": [

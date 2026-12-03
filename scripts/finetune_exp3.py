@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Equal-step rotation-consistency self-distillation for Experiment 4 (DA-V2 Small/Base/Large).
+"""Equal-step rotation-consistency self-distillation for Experiment 3 (DA-V2 Small/Base/Large).
 
-Ported directly from ``exp4_multiscale_rotation_finetune/run_multiscale_finetune.py`` and
+Ported directly from ``exp3_multiscale_rotation_finetune/run_multiscale_finetune.py`` and
 ``notebooks/projectA/lib/a4_rotation_fix_lib.py``:
   - Frozen teacher predicts depth on upright 518x518 SUN397 images.
   - Trainable student predicts depth on randomly rotated images ``k in {0, 1, 2, 3}``.
@@ -261,8 +261,8 @@ def consistency_eval(
 
 
 def main() -> None:
-    """CLI entry point for Experiment 4 equal-step rotation-consistency fine-tuning."""
-    parser = argparse.ArgumentParser(description="Train DA-V2 rotation-consistency self-distillation (Exp 4).")
+    """CLI entry point for Experiment 3 equal-step rotation-consistency fine-tuning."""
+    parser = argparse.ArgumentParser(description="Train DA-V2 rotation-consistency self-distillation (Exp 3).")
     parser.add_argument("--model", required=True, choices=list(MODEL_HF_IDS.keys()))
     parser.add_argument("--sun397-dir", required=True, help="Directory with SUN397 train_6141/heldout_400 or parquet shards.")
     parser.add_argument("--out-dir", required=True, help="Output directory for checkpoint and summary.json.")
@@ -330,7 +330,7 @@ def main() -> None:
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(
-        f"[Exp 4 FT {args.model} s={args.seed}] err180 {base_eval['err_turn180']:.4f} -> "
+        f"[Exp 3 FT {args.model} s={args.seed}] err180 {base_eval['err_turn180']:.4f} -> "
         f"{ft_eval['err_turn180']:.4f} | upright_r={ft_eval['r_upright_vs_original']:.4f} | saved {ckpt_path.name}",
         flush=True,
     )

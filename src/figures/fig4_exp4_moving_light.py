@@ -1,4 +1,4 @@
-"""Generate Paper Figure 3: Experiment 3 false motion under pure moving cast shadows and orbiting sun."""
+"""Generate Paper Figure 3: Experiment 4 false motion under pure moving cast shadows and orbiting sun."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def make_figure3(results_dir: Path, out_path: Path) -> Path:
-    """Render Figure 3 from ``results/exp3_moving_light.json``."""
-    data = json.loads((results_dir / "exp3_moving_light.json").read_text(encoding="utf-8"))
+def make_figure4(results_dir: Path, out_path: Path) -> Path:
+    """Render Figure 3 from ``results/exp4_moving_light.json``."""
+    data = json.loads((results_dir / "exp4_moving_light.json").read_text(encoding="utf-8"))
     models = sorted(data["models"], key=lambda m: float(m["pure_ref"]) if m.get("pure_ref") is not None else 999.0)
     labels = [
         f"{m['label']} (G={m['G']:.2f})" if m.get("G") is not None else m["label"]
@@ -51,7 +51,7 @@ def make_figure3(results_dir: Path, out_path: Path) -> Path:
     ax2.set_title("(b) Orbiting Sun Side Check (Moving Ball Shading)", fontsize=11, fontweight="bold")
     ax2.grid(axis="x", alpha=0.25)
 
-    fig.suptitle("Experiment 3: Moving Light, Stationary Ball Across All 14 Depth Models (24 Layouts)", fontsize=12, fontweight="bold")
+    fig.suptitle("Experiment 4: Moving Light, Stationary Ball Across All 14 Depth Models (24 Layouts)", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160)
@@ -60,12 +60,12 @@ def make_figure3(results_dir: Path, out_path: Path) -> Path:
 
 
 def main() -> None:
-    """CLI entry point for Figure 3."""
-    parser = argparse.ArgumentParser(description="Generate Figure 3 (Experiment 3).")
+    """CLI entry point for Figure 4."""
+    parser = argparse.ArgumentParser(description="Generate Figure 4 (Experiment 4).")
     parser.add_argument("--results-dir", default="results")
-    parser.add_argument("--out", default="figures_out/fig3_exp3_moving_light.png")
+    parser.add_argument("--out", default="figures_out/fig4_exp4_moving_light.png")
     args = parser.parse_args()
-    out = make_figure3(Path(args.results_dir), Path(args.out))
+    out = make_figure4(Path(args.results_dir), Path(args.out))
     print(f"Saved {out}")
 
 

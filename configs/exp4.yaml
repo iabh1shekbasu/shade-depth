@@ -1,72 +1,33 @@
-# Experiment 4: Light-from-above prior, equal-step rotation fine-tuning, and 3D footprints/craters (H2)
+# Experiment 4: Moving light, stationary ball (pure moving shadows + orbiting sun)
 experiment: exp4
-name: exp4_rotation_and_footprints
-hypothesis: H2
+name: exp4_moving_light
+hypothesis: H1_H3_bridge
 seed: 42
 
 paths:
   data_root: "${DATA_ROOT:-data/exp4}"
-  sun397_root: "${SUN397_ROOT:-data/sun397}"
   output_root: "${OUT_ROOT:-outputs/exp4}"
-  results_json: "results/exp4_rotation_and_footprints.json"
-  sun397_test_manifest: "configs/sun397_test_manifest.json"
-  sun397_splits_manifest: "configs/sun397_splits.json"
-
-sun397_rotation:
-  n_test_photos: 30
-  rotations_deg: [0, 90, 180, 270]
-  blur_control_sigma_px: 16.0
-  zero_shot_models:
-    - da2_small
-    - da2_base
-    - da2_large
-    - da3_large
-    - da3mono_large
-    - dsine
-    - moge2_normal
-
-equal_step_finetune:
-  models: [da2_small, da2_base, da2_large]
-  steps: 10000
-  seeds: [0, 1, 2]
-  batch_size: 16
-  lr_backbone: 1.0e-5
-  lr_head: 1.0e-4
-  n_train_photos: 6141
-  n_heldout_photos: 400
-  split_seed: 42
-  sun397_shards: [2, 5, 8, 11, 14, 17]
+  results_json: "results/exp4_moving_light.json"
 
 rendering:
   engine: CYCLES
   blender_version: "4.3.0"
-  resolution: [512, 512]
-  samples: 40
-  smoke_resolution: [256, 256]
+  resolution: [512, 384]
+  samples: 48
+  smoke_resolution: [256, 192]
   smoke_samples: 8
-  n_scenes: 40
-  materials: [sand, snow, mud, plaster]
-  shapes: [footprint, crater]
-  polarities: [dent, bump]
-  elevations_deg: [35]
-  azimuths_deg: [0, 90, 180, 270]
-  rotations_deg: [0, 180]
-  full_sweep_elevations_deg: [20, 35, 50]
-  full_sweep_n_azimuths: 24
-  full_sweep_rotations_deg: [0, 90, 180, 270]
-  cameras:
-    camA_nadir:
-      loc: [0.0, 0.0, 0.68]
-      look_at: [0.0, 0.0, 0.0]
-      fov_deg: 44.0
-    camB_oblique:
-      loc: [0.0, -0.72, 0.34]
-      look_at: [0.0, 0.45, 0.14]
-      fov_deg: 56.0
-  camB_horizon_free_crop_xyxy: [128, 224, 384, 480]
-  sphere_validity_pass_bar: 0.90
+  fov_deg: 52.0
+  camera_loc: [0.0, 0.0, 1.40]
+  camera_look_at: [0.0, 4.4, 0.25]
+  n_layouts: 24
+  n_frames: 16
+  smoke_frames: 4
+  modes:
+    main: pure_moving_shadow
+    side: orbiting_sun
+  include_static_drift_check: true
 
-footprint_models:
+models:
   - da2_small
   - da2_base
   - da2_large
@@ -78,13 +39,9 @@ footprint_models:
   - metric3d_vitl
   - zoedepth
   - marigold
-  - dsine
-  - moge2_normal
-  - marigold_normals
-  - lotus_normals
-  - da2_small_rotft
-  - da2_base_rotft
-  - da2_large_rotft
+  - vda_small
+  - vda_large
+  - depthcrafter
 
 stats:
   n_bootstrap: 10000

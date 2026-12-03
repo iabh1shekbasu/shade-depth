@@ -1,4 +1,4 @@
-"""Generate Paper Figure 5: Experiment 5 corridor distance scaling and 6-stage realism ladder."""
+"""Generate Paper Figure 5: Experiment 2 corridor distance scaling and 6-stage realism ladder."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def make_figure5(results_dir: Path, out_path: Path) -> Path:
-    """Render Figure 5 from ``results/exp5_corridors_and_ladder.json``."""
-    data = json.loads((results_dir / "exp5_corridors_and_ladder.json").read_text(encoding="utf-8"))
+def make_figure2(results_dir: Path, out_path: Path) -> Path:
+    """Render Figure 5 from ``results/exp2_corridors_and_ladder.json``."""
+    data = json.loads((results_dir / "exp2_corridors_and_ladder.json").read_text(encoding="utf-8"))
     corr = data["corridors"]
     r_gt = float(data["R_GT_corridors"])
     ladder = data["ladder_pct"]
@@ -58,7 +58,7 @@ def make_figure5(results_dir: Path, out_path: Path) -> Path:
     ax2.legend(loc="upper left", fontsize=8.0)
     ax2.grid(axis="y", alpha=0.25)
 
-    fig.suptitle("Experiment 5: Calibrated Corridor Distance Scaling and 6-Stage Control Ladder", fontsize=12, fontweight="bold")
+    fig.suptitle("Experiment 2: Calibrated Corridor Distance Scaling and 6-Stage Control Ladder", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160)
@@ -67,12 +67,12 @@ def make_figure5(results_dir: Path, out_path: Path) -> Path:
 
 
 def main() -> None:
-    """CLI entry point for Figure 5."""
-    parser = argparse.ArgumentParser(description="Generate Figure 5 (Experiment 5).")
+    """CLI entry point for Figure 2."""
+    parser = argparse.ArgumentParser(description="Generate Figure 2 (Experiment 2).")
     parser.add_argument("--results-dir", default="results")
-    parser.add_argument("--out", default="figures_out/fig5_exp5_corridors_ladder.png")
+    parser.add_argument("--out", default="figures_out/fig2_exp2_corridors_ladder.png")
     args = parser.parse_args()
-    out = make_figure5(Path(args.results_dir), Path(args.out))
+    out = make_figure2(Path(args.results_dir), Path(args.out))
     print(f"Saved {out}")
 
 

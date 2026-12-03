@@ -3,7 +3,7 @@
 
 Loads checkpoints exclusively through ``src.models.registry`` and writes float32
 compressed ``.npz`` predictions plus per-model metadata JSON compatible with
-``scripts/analyze_exp1.py`` through ``scripts/analyze_exp5.py``.
+``scripts/analyze_exp1.py`` through ``scripts/analyze_exp2.py``.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from src.config import load_config
-from src.measure.exp4_metrics import evaluate_sphere_sanity_check, generate_lambertian_spheres
+from src.measure.exp3_metrics import evaluate_sphere_sanity_check, generate_lambertian_spheres
 from src.models.registry import MODEL_SPECS, list_models, load_model
 
 _STOCHASTIC_KEYS = {"marigold", "depthcrafter", "marigold_normals", "lotus_normals"}
@@ -94,8 +94,8 @@ def _infer_exp1(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
     return n_frames
 
 
-def _infer_exp2(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
-    """Run single-frame or video-clip inference on all Experiment 2 factorial clips."""
+def _infer_exp5(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
+    """Run single-frame or video-clip inference on all Experiment 5 factorial clips."""
     out_dir.mkdir(parents=True, exist_ok=True)
     clip_dirs = sorted(p for p in stim_dir.iterdir() if p.is_dir() and (p / "meta.json").exists())
     n_frames = 0
@@ -117,13 +117,13 @@ def _infer_exp2(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
     return n_frames
 
 
-def _infer_exp3(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
-    """Run single-frame or video-clip inference on Experiment 3 moving-light clips."""
-    return _infer_exp2(wrapper, stim_dir, out_dir, seed=seed)
-
-
 def _infer_exp4(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
-    """Run single-frame depth or normal inference on Experiment 4 reliefs (rot=0, rot=180, and crops)."""
+    """Run single-frame or video-clip inference on Experiment 4 moving-light clips."""
+    return _infer_exp5(wrapper, stim_dir, out_dir, seed=seed)
+
+
+def _infer_exp3(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
+    """Run single-frame depth or normal inference on Experiment 3 reliefs (rot=0, rot=180, and crops)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     metas = sorted(stim_dir.glob("*_meta.json"))
     n_frames = 0
@@ -151,8 +151,8 @@ def _infer_exp4(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
     return n_frames
 
 
-def _infer_exp5(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
-    """Run single-frame inference on Experiment 5 calibrated corridor renders (flat or corridor subdirs)."""
+def _infer_exp2(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
+    """Run single-frame inference on Experiment 2 calibrated corridor renders (flat or corridor subdirs)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     arrays: dict[str, np.ndarray] = {}
     subdirs = sorted(p for p in stim_dir.iterdir() if p.is_dir() and (p / "gt_and_masks.npz").exists())
@@ -262,7 +262,7 @@ def main() -> None:
     parser.add_argument("--seeds", default="0,1,2", help="Comma-separated seeds for stochastic diffusion models.")
     parser.add_argument("--local-only", action="store_true", help="Load cached Hugging Face checkpoints offline.")
     parser.add_argument("--weights-dir", default=None, help="Optional directory containing local .pt/.pth weights.")
-    parser.add_argument("--sphere-check", action="store_true", help="Also run Exp 4 90% Lambertian sphere sanity check.")
+    parser.add_argument("--sphere-check", action="store_true", help="Also run Exp 3 90% Lambertian sphere sanity check.")
     parser.add_argument("--sphere-angles", type=int, default=24, help="Number of lighting azimuths for sphere check.")
     args = parser.parse_args()
 

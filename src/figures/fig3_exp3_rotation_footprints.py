@@ -1,4 +1,4 @@
-"""Generate Paper Figure 4: Experiment 4 SUN397 rotation fine-tuning and 3D footprint flip rescue."""
+"""Generate Paper Figure 4: Experiment 3 SUN397 rotation fine-tuning and 3D footprint flip rescue."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def make_figure4(results_dir: Path, out_path: Path) -> Path:
-    """Render Figure 4 from ``results/exp4_rotation_and_footprints.json``."""
-    data = json.loads((results_dir / "exp4_rotation_and_footprints.json").read_text(encoding="utf-8"))
+def make_figure3(results_dir: Path, out_path: Path) -> Path:
+    """Render Figure 4 from ``results/exp3_rotation_and_footprints.json``."""
+    data = json.loads((results_dir / "exp3_rotation_and_footprints.json").read_text(encoding="utf-8"))
     sun = [m for m in data.get("sun397_models", []) if m.get("model") in ("da2_small", "da2_base", "da2_large")]
     fp_raw = [m for m in data.get("footprint_models", []) if m.get("pass_sphere_090") is not False]
     fp = sorted(fp_raw, key=lambda m: float(m["camA_flip180"]) if m.get("camA_flip180") is not None else 0.0)
@@ -55,7 +55,7 @@ def make_figure4(results_dir: Path, out_path: Path) -> Path:
     ax2.legend(loc="lower right", fontsize=8.0)
     ax2.grid(axis="x", alpha=0.25)
 
-    fig.suptitle("Experiment 4 (H2): Screen-Locked Light-from-Above Prior and Oblique Geometry Rescue", fontsize=12, fontweight="bold")
+    fig.suptitle("Experiment 3 (H2): Screen-Locked Light-from-Above Prior and Oblique Geometry Rescue", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160)
@@ -64,12 +64,12 @@ def make_figure4(results_dir: Path, out_path: Path) -> Path:
 
 
 def main() -> None:
-    """CLI entry point for Figure 4."""
-    parser = argparse.ArgumentParser(description="Generate Figure 4 (Experiment 4).")
+    """CLI entry point for Figure 3."""
+    parser = argparse.ArgumentParser(description="Generate Figure 3 (Experiment 3).")
     parser.add_argument("--results-dir", default="results")
-    parser.add_argument("--out", default="figures_out/fig4_exp4_rotation_footprints.png")
+    parser.add_argument("--out", default="figures_out/fig3_exp3_rotation_footprints.png")
     args = parser.parse_args()
-    out = make_figure4(Path(args.results_dir), Path(args.out))
+    out = make_figure3(Path(args.results_dir), Path(args.out))
     print(f"Saved {out}")
 
 

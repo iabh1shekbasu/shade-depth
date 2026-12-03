@@ -2,7 +2,7 @@
 
 Used by:
   - Exp 1 (Cast Shadow, Fixed Ball  -  Fixed Physical Light Source)
-  - Exp 3 (Moving Light, Stationary Ball + 3 Reference Poles)
+  - Exp 4 (Moving Light, Stationary Ball + 3 Reference Poles)
 
 Every material is built from multi-layered Blender Principled BSDF shader nodes
 (procedural albedo variation, bump/normal micro-detail, mortar/plank/tile seams,
@@ -563,7 +563,7 @@ def _make_mat_from_spec(name: str, spec):
 def build_architectural_room(scene, preset: dict, walls_cast_shadow: bool = False):
     """Build floor + walls + baseboards + architectural pillars (all pass_index=0).
     walls_cast_shadow=False keeps the entire test floor cleanly illuminated by the directional Sun
-    lamp (critical for Exp 3 so moving walls/ceilings never cast confounding room shadows onto the
+    lamp (critical for Exp 4 so moving walls/ceilings never cast confounding room shadows onto the
     floor or hide the ball/pole shadows!)."""
     rw = preset['room_w']
     rd = preset['room_d']

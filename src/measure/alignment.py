@@ -21,7 +21,7 @@ def _ols_1d(u: np.ndarray, v: np.ndarray) -> tuple[float, float]:
 def fit_affine_2pass(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
     """Fit 2-pass robust linear regression ``y = a * x + b`` trimming the worst 5% residuals.
 
-    Ported from the archive Exp 1 / Exp 3 / Exp 4 / Exp 5 alignment routines.
+    Ported from the archive Exp 1 / Exp 4 / Exp 3 / Exp 2 alignment routines.
     """
     xv = np.asarray(x, dtype=np.float64)
     yv = np.asarray(y, dtype=np.float64)

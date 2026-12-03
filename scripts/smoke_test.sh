@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fresh-clone end-to-end smoke test for SHADE (shade-depth).
+# Fresh-clone end-to-end smoke test for SHADE (shade-depth) in presentation order (Exps 1 to 5).
 # 1. Renders 1 Blender 4.3 Cycles scene for each experiment (Exp 1..Exp 5).
 # 2. Runs 2 real monocular depth models (DA-V2-Small and DA-V2-Base) via scripts/infer.py.
 # 3. Runs scripts/analyze_exp1.py .. analyze_exp5.py and checks exact schema parity against results/*.json.
@@ -31,15 +31,15 @@ echo "[1/5] Checking Blender 4.3 bpy..."
 
 echo "[2/5] Rendering 1 Cycles scene per experiment (Exp 1..5)..."
 "${BLENDER_PYTHON}" -m src.rendering.exp1_rooms --config "${REPO_DIR}/configs/exp1.yaml" --out "${WORK_DIR}/stim/exp1" --threads "${THREADS}" --smoke
-"${BLENDER_PYTHON}" -m src.rendering.exp2_worlds --config "${REPO_DIR}/configs/exp2.yaml" --out "${WORK_DIR}/stim/exp2" --threads "${THREADS}" --smoke
-"${BLENDER_PYTHON}" -m src.rendering.exp3_moving_light --config "${REPO_DIR}/configs/exp3.yaml" --out "${WORK_DIR}/stim/exp3" --threads "${THREADS}" --smoke
-"${BLENDER_PYTHON}" -m src.rendering.exp4_footprints --config "${REPO_DIR}/configs/exp4.yaml" --out "${WORK_DIR}/stim/exp4" --threads "${THREADS}" --smoke
-"${BLENDER_PYTHON}" -m src.rendering.exp5_corridors --config "${REPO_DIR}/configs/exp5.yaml" --out "${WORK_DIR}/stim/exp5" --threads "${THREADS}" --smoke
+"${BLENDER_PYTHON}" -m src.rendering.exp2_corridors --config "${REPO_DIR}/configs/exp2.yaml" --out "${WORK_DIR}/stim/exp2" --threads "${THREADS}" --smoke
+"${BLENDER_PYTHON}" -m src.rendering.exp3_footprints --config "${REPO_DIR}/configs/exp3.yaml" --out "${WORK_DIR}/stim/exp3" --threads "${THREADS}" --smoke
+"${BLENDER_PYTHON}" -m src.rendering.exp4_moving_light --config "${REPO_DIR}/configs/exp4.yaml" --out "${WORK_DIR}/stim/exp4" --threads "${THREADS}" --smoke
+"${BLENDER_PYTHON}" -m src.rendering.exp5_worlds --config "${REPO_DIR}/configs/exp5.yaml" --out "${WORK_DIR}/stim/exp5" --threads "${THREADS}" --smoke
 
 echo "[3/5] Running real inference via scripts/infer.py (da2_small, da2_base)..."
 for EXP in exp1 exp2 exp3 exp4 exp5; do
   EXTRA=()
-  if [[ "${EXP}" == "exp4" ]]; then
+  if [[ "${EXP}" == "exp3" ]]; then
     EXTRA+=(--sphere-check --sphere-angles 4)
   fi
   "${ENV_PYTHON}" "${REPO_DIR}/scripts/infer.py" \
@@ -54,10 +54,10 @@ done
 
 echo "[4/5] Running scripts/analyze_exp1..5.py and verifying schema + canonical invariants..."
 "${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp1.py" --stim-dir "${WORK_DIR}/stim/exp1" --preds-dir "${WORK_DIR}/preds/exp1" --out "${WORK_DIR}/analyzed/exp1_cast_shadow_lighting.json" --models da2_small,da2_base
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp2.py" --stim-dir "${WORK_DIR}/stim/exp2" --preds-dir "${WORK_DIR}/preds/exp2" --out "${WORK_DIR}/analyzed/exp2_shadow_vs_size_factorial.json" --models da2_small,da2_base --n-perm 200
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp3.py" --stim-dir "${WORK_DIR}/stim/exp3" --preds-dir "${WORK_DIR}/preds/exp3" --out "${WORK_DIR}/analyzed/exp3_moving_light.json" --models da2_small,da2_base
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp4.py" --stim-dir "${WORK_DIR}/stim/exp4" --preds-dir "${WORK_DIR}/preds/exp4" --sphere-dir "${WORK_DIR}/preds/exp4/sphere_validity" --out "${WORK_DIR}/analyzed/exp4_rotation_and_footprints.json" --models da2_small,da2_base
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp5.py" --stim-dir "${WORK_DIR}/stim/exp5" --preds-dir "${WORK_DIR}/preds/exp5" --out "${WORK_DIR}/analyzed/exp5_corridors_and_ladder.json" --models da2_small,da2_base
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp2.py" --stim-dir "${WORK_DIR}/stim/exp2" --preds-dir "${WORK_DIR}/preds/exp2" --out "${WORK_DIR}/analyzed/exp2_corridors_and_ladder.json" --models da2_small,da2_base
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp3.py" --stim-dir "${WORK_DIR}/stim/exp3" --preds-dir "${WORK_DIR}/preds/exp3" --sphere-dir "${WORK_DIR}/preds/exp3/sphere_validity" --out "${WORK_DIR}/analyzed/exp3_rotation_and_footprints.json" --models da2_small,da2_base
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp4.py" --stim-dir "${WORK_DIR}/stim/exp4" --preds-dir "${WORK_DIR}/preds/exp4" --out "${WORK_DIR}/analyzed/exp4_moving_light.json" --models da2_small,da2_base
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp5.py" --stim-dir "${WORK_DIR}/stim/exp5" --preds-dir "${WORK_DIR}/preds/exp5" --out "${WORK_DIR}/analyzed/exp5_shadow_vs_size_factorial.json" --models da2_small,da2_base --n-perm 200
 
 "${ENV_PYTHON}" - "${REPO_DIR}" "${WORK_DIR}" <<'PYEOF'
 import json
@@ -69,10 +69,10 @@ work_dir = Path(sys.argv[2])
 
 pairs = [
     ("exp1_cast_shadow_lighting.json", "models"),
-    ("exp2_shadow_vs_size_factorial.json", "models"),
-    ("exp3_moving_light.json", "models"),
-    ("exp4_rotation_and_footprints.json", "footprint_models"),
-    ("exp5_corridors_and_ladder.json", "corridors"),
+    ("exp2_corridors_and_ladder.json", "corridors"),
+    ("exp3_rotation_and_footprints.json", "footprint_models"),
+    ("exp4_moving_light.json", "models"),
+    ("exp5_shadow_vs_size_factorial.json", "models"),
 ]
 
 for fname, list_key in pairs:
@@ -81,26 +81,25 @@ for fname, list_key in pairs:
     assert set(produced.keys()) == set(committed.keys()), f"Top-level keys mismatch in {fname}: {set(produced) ^ set(committed)}"
     assert len(produced[list_key]) == 2, f"Expected 2 analyzed models in {fname}, got {len(produced[list_key])}"
     for rec in produced[list_key]:
-        # Every produced entry must contain the core committed keys (allowing optional survey fields).
         missing = set(committed[list_key][0].keys()) - set(rec.keys()) - {"survey_p2_camA_flip", "survey_p2_camB_flip"}
         assert not missing, f"Missing keys in {fname}: {missing}"
     print(f"  [PASS] {fname}: schema matches results/{fname} ({len(produced[list_key])} models analyzed)")
 
-# Verify Exp 4 sphere check & Exp 5 non-degenerate ratios
-e4 = json.loads((work_dir / "analyzed" / "exp4_rotation_and_footprints.json").read_text(encoding="utf-8"))
-assert all(m["sphere_frac"] is not None for m in e4["footprint_models"])
-e5 = json.loads((work_dir / "analyzed" / "exp5_corridors_and_ladder.json").read_text(encoding="utf-8"))
-assert all(m["shadow_R"] is not None and m["shadow_R"] != 1.0 for m in e5["corridors"])
+# Verify Exp 2 non-degenerate ratios & Exp 3 sphere check
+e2 = json.loads((work_dir / "analyzed" / "exp2_corridors_and_ladder.json").read_text(encoding="utf-8"))
+assert all(m["shadow_R"] is not None and m["shadow_R"] != 1.0 for m in e2["corridors"])
+e3 = json.loads((work_dir / "analyzed" / "exp3_rotation_and_footprints.json").read_text(encoding="utf-8"))
+assert all(m["sphere_frac"] is not None for m in e3["footprint_models"])
 
 # Verify canonical published numbers in results/
 e1_pub = json.loads((repo_dir / "results" / "exp1_cast_shadow_lighting.json").read_text(encoding="utf-8"))
 dp_e1 = next(m for m in e1_pub["models"] if m["model"] == "depthpro")
 assert abs(dp_e1["s1_vs_n2"] - 0.8556) < 1e-4
-e2_pub = json.loads((repo_dir / "results" / "exp2_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
-assert e2_pub["holm_bA_sig"] == 12
-e5_pub = json.loads((repo_dir / "results" / "exp5_corridors_and_ladder.json").read_text(encoding="utf-8"))
-assert abs(e5_pub["R_GT_corridors"] - 1.901) < 1e-4
-print("  [PASS] Canonical published numbers verified (Depth Pro Exp1 S1-N2=+0.8556, Exp2 Holm=12/14, Exp5 R_GT=1.901).")
+e2_pub = json.loads((repo_dir / "results" / "exp2_corridors_and_ladder.json").read_text(encoding="utf-8"))
+assert abs(e2_pub["R_GT_corridors"] - 1.901) < 1e-4
+e5_pub = json.loads((repo_dir / "results" / "exp5_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
+assert e5_pub["holm_bA_sig"] == 12
+print("  [PASS] Canonical published numbers verified (Exp1 Depth Pro S1-N2=+0.8556, Exp2 R_GT=1.901, Exp5 Holm=12/14).")
 PYEOF
 
 echo "[5/5] Checking table regeneration & figure generation..."

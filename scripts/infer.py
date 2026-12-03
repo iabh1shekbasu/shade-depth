@@ -55,8 +55,27 @@ def _predict_single(wrapper: Any, img: Image.Image, seed: int, fx_px: float | No
 
 
 def _infer_exp1(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
-    """Run single-frame inference on all Experiment 1 room renders."""
+    """Run single-frame inference on Experiment 1 room renders (room subdirs or legacy flat dir)."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    room_dirs = sorted(
+        p for p in stim_dir.iterdir()
+        if p.is_dir() and (p / "meta.json").exists() and (p / "masks.npz").exists()
+    )
+    if room_dirs:
+        n_frames = 0
+        for rdir in room_dirs:
+            meta = json.loads((rdir / "meta.json").read_text(encoding="utf-8"))
+            fx_px = meta.get("fx_px")
+            arrays: dict[str, np.ndarray] = {}
+            for png in sorted(rdir.glob("*.png")):
+                if png.name.startswith("BG_"):
+                    continue
+                arrays[png.stem] = _predict_single(wrapper, Image.open(png).convert("RGB"), seed=seed, fx_px=fx_px)
+                n_frames += 1
+            if arrays:
+                np.savez_compressed(out_dir / f"{rdir.name}.npz", **arrays)
+        return n_frames
+
     metas = sorted(stim_dir.glob("*_meta.json"))
     by_room: dict[str, dict[str, np.ndarray]] = {}
     n_frames = 0

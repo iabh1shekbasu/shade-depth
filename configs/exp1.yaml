@@ -31,8 +31,14 @@ rendering:
     - N1
     - N2
     - L
-  ball_heights: [0.30, 0.65, 1.00, 1.35, 1.70]
-  shadow_offsets: [-0.80, -0.40, 0.00, 0.40, 0.80]
+  y_rays_px: [242.0, 260.0, 278.0, 296.0, 314.0]
+  alphas: [1.00, 0.90, 0.81, 0.72, 0.64]
+  ball_radius_px: 25.0
+  key_sun_angle_deg: 3.4
+  s3_angles_deg:
+    S3_hard: 0.5
+    S3_med: 10.0
+    S3_soft: 28.0
 
 models:
   - da2_small

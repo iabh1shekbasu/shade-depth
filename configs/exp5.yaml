@@ -13,9 +13,9 @@ paths:
 rendering:
   engine: CYCLES
   blender_version: "4.3.0"
-  resolution: [768, 512]
+  resolution: [768, 768]
   samples: 64
-  smoke_resolution: [384, 256]
+  smoke_resolution: [384, 384]
   smoke_samples: 8
   fov_deg: 52.0
   camera_loc: [0.0, 0.0, 1.45]

@@ -165,7 +165,7 @@ All experiments were run on **AMD Instinct MI210 (64 GB, ROCm 7.0)** GPU nodes f
 | Exp 2 (4 worlds x 52 layouts x 4x5 grid, 14 models) | ~6.0 h (28 spp, 512x384, 16-frame clips) | ~9.5 h total (DepthCrafter & Marigold dominate) |
 | Exp 3 (24 layouts, pure + orbiting, 14 models) | ~1.5 h (48 spp, 16-frame clips) | ~2.0 h total |
 | Exp 4 (SUN397 zero-shot + 9x 10k FT + 40 relief scenes) | ~3.0 h (40 spp, Cam A + Cam B + crops) | ~11.0 h total (9 equal-step 10k FT runs + 18 relief sweeps) |
-| Exp 5 (4 corridors + 6-stage ladder, 6 models) | ~0.2 h (64 spp, 768x512) | ~0.1 h total |
+| Exp 5 (4 corridors + 6-stage ladder, 6 models) | ~0.2 h (64 spp, 768x768) | ~0.1 h total |
 | Smoke test (`scripts/smoke_test.sh`, CPU only) | ~0.3 min (5 scenes, 8 spp, 256x192 to 384x256) | ~0.3 min (2 models on CPU) |
 
 ---

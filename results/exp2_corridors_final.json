@@ -432,8 +432,8 @@
     }
   ],
   "human_study": {
-    "status": "survey_v5_ready_not_deployed",
-    "analysis_plan": "survey/ANALYSIS_PLAN_V5.md",
+    "status": "live_data_collection",
+    "analysis_plan": "survey/ANALYSIS_PLAN.md",
     "target_n": 20,
     "outcomes": [
       "brunswik_ratio",

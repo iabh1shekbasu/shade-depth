@@ -255,8 +255,8 @@ def build_exp2(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], floa
         "parity_max_abs_diff": round(max_diff, 6),
         "corridors": corridors_out,
         "human_study": {
-            "status": "survey_v5_ready_not_deployed",
-            "analysis_plan": "survey/ANALYSIS_PLAN_V5.md",
+            "status": "live_data_collection",
+            "analysis_plan": "survey/ANALYSIS_PLAN.md",
             "target_n": 20,
             "outcomes": ["brunswik_ratio", "thouless_ratio"],
         },

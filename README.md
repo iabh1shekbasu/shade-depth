@@ -91,7 +91,7 @@ A 3D reasoner should pull the ball toward its cast shadow in `S1`, weaken the pu
 Let `h` be the ground-truth floor depth directly beneath the ball's bottom edge and `s` be the floor depth at the cast-shadow center. Regressing the pose-matched difference between shadowed (`S1`) and shadow-off (`N2`) predictions against shadow offset `(s - h)` isolates pure cast-shadow pull, while regressing `N2` alone measures the ball-shading slope:
 
 $$
-w_s(\mathrm{S1}-\mathrm{N2}) = \frac{\mathrm{Cov}\!\bigl(\hat{z}(\mathrm{S1}) - \hat{z}(\mathrm{N2}),\, s - h\bigr)}{\mathrm{Var}(s - h)}, \qquad \beta_{\mathrm{S1}} = \beta_{\mathrm{N2}} + w_s(\mathrm{S1}-\mathrm{N2})
+w_s(\mathrm{S1}-\mathrm{N2}) = \frac{\mathrm{Cov}\bigl(\hat{z}(\mathrm{S1}) - \hat{z}(\mathrm{N2}), s - h\bigr)}{\mathrm{Var}(s - h)}, \qquad \beta_{\mathrm{S1}} = \beta_{\mathrm{N2}} + w_s(\mathrm{S1}-\mathrm{N2})
 $$
 
 ### Results
@@ -192,7 +192,7 @@ If a model infers lighting from 3D scene structure, turning an overhead footprin
 After removing the best-fitting plane from depth maps (or integrating radial normal tilt), each relief yields a bump-or-dent sign across 24 bright-side directions `theta` (`0` deg top to `180` deg bottom), a cosine preferred light direction `phi_0`, and polarity flip rates for overhead `180`-degree turns (`Cam A`) and upright angled front-vs-behind lighting (`az = 0` vs. `az = 180` in `Cam B`):
 
 $$
-p_{\mathrm{bump}}(\theta) \approx c + a \cos(\theta - \varphi_0), \qquad \mathrm{Tilt\ share} = \frac{\mathrm{Flip}_{\mathrm{CamA}} - \mathrm{Flip}_{\mathrm{CropB}}}{\mathrm{Flip}_{\mathrm{CamA}} - \mathrm{Flip}_{\mathrm{FullB}}}
+p_{\mathrm{bump}}(\theta) \approx c + a \cos(\theta - \varphi_0), \qquad \text{Tilt share} = \frac{\mathrm{Flip}_{\mathrm{CamA}} - \mathrm{Flip}_{\mathrm{CropB}}}{\mathrm{Flip}_{\mathrm{CamA}} - \mathrm{Flip}_{\mathrm{FullB}}}
 $$
 
 ### Results
@@ -263,7 +263,7 @@ A coherent 3D observer sees the three static poles' shadows moving in lockstep w
 We normalize signed apparent ball depth motion under the orbiting sun (`A_ref` with 3 poles, `A_noref` on bare floor) by each model's real-motion calibration gain `G` measured on matched moving-ball clips:
 
 $$
-\mathrm{Signed\ drift} = 100 \times \frac{A_{\mathrm{ref}}}{G} \quad (\%)
+\text{Signed drift} = 100 \times \frac{A_{\mathrm{ref}}}{G}
 $$
 
 Here `0%` means physically stationary, positive values mean illusory drift following the shadow motion, and negative values mean reversal opposite to shadow motion. Drift on repeated static frames is at most `0.0022`.

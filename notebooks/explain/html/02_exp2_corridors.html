@@ -7829,12 +7829,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Experiment-2:-Calibrated-Corridors-and-Contact-Shadow-Distance-Scaling">Experiment 2: Calibrated Corridors and Contact-Shadow Distance Scaling<a class="anchor-link" href="#Experiment-2:-Calibrated-Corridors-and-Contact-Shadow-Distance-Scaling">¶</a></h1><p><strong>Navigation:</strong> <a href="00_index.html">Back to Index</a> | <a href="01_exp1_cast_shadows.html">Prev: Exp 1 (Cast Shadows)</a> | <a href="03_exp3_light_from_above.html">Next: Exp 3 (Light from Above)</a></p>
+<h1 id="Experiment-2:-Calibrated-Corridors-and-Contact-Shadow-Distance-Scaling">Experiment 2: Calibrated Corridors and Contact-Shadow Distance Scaling<a class="anchor-link" href="#Experiment-2:-Calibrated-Corridors-and-Contact-Shadow-Distance-Scaling">¶</a></h1><p><strong>Navigation:</strong> <a href="00_index.ipynb">Back to Index</a> | <a href="01_exp1_cast_shadows.ipynb">Prev: Exp 1 (Cast Shadows)</a> | <a href="03_exp3_light_from_above.ipynb">Next: Exp 3 (Light from Above)</a></p>
 <p><strong>Subset used for live CPU inference:</strong> Corridor <code>05. Industrial concrete loft</code> under both conditions (<code>shadow off</code> and <code>shadow on</code>; 2 images at <code>768 x 768</code>, ~4 seconds on CPU with <code>da2_small</code>). All 6 benchmarked corridor models across all 4 path-traced corridors are recomputed from saved per-corridor depth measurements.</p>
 <hr/>
 <h2 id="1.-The-Question-and-the-Human-Illusion">1. The Question and the Human Illusion<a class="anchor-link" href="#1.-The-Question-and-the-Human-Illusion">¶</a></h2><p><strong>One-sentence question:</strong> In calibrated 3D corridors where a near sphere and a far sphere project to the exact same diameter on screen, do contact shadows restore the true 1.90x 3D distance ratio between the two spheres?</p>
 <p><strong>The human illusion:</strong> When two objects cast identical retinal sizes at different distances along a perspective corridor, the farther object looks larger in 3D space (<strong>Emmert's law / size constancy</strong>: perceived physical size scales with perceived distance when screen size is matched). In pictures, size constancy is typically partial because the viewer simultaneously perceives the flat display surface, and contact shadows on the floor anchor each object's true floor position.</p>
-<p><strong>Matched human study:</strong> <strong>Survey v5 Part 1</strong> (<code>survey/ANALYSIS_PLAN_V5.md</code>, target <code>N &gt;= 20</code>) tests human participants on these exact 4 rendered corridors (<code>shadow off</code> vs <code>shadow on</code>) using method of adjustment on the near sphere, scored with the same Brunswik and Thouless constancy ratios defined below.</p>
+<p><strong>Matched human study:</strong> <strong>human study Part 1</strong> (<code>survey/ANALYSIS_PLAN.md</code>, target <code>N &gt;= 20</code>) tests human participants on these exact 4 rendered corridors (<code>shadow off</code> vs <code>shadow on</code>) using method of adjustment on the near sphere, scored with the same Brunswik and Thouless constancy ratios defined below.</p>
 <hr/>
 <h2 id="2.-The-Hypothesis:-3D-Reasoner-vs-2D-Shortcut">2. The Hypothesis: 3D Reasoner vs 2D Shortcut<a class="anchor-link" href="#2.-The-Hypothesis:-3D-Reasoner-vs-2D-Shortcut">¶</a></h2><p>Experiment 2 tests <strong>Hypothesis H1</strong>:</p>
 <blockquote>
@@ -8155,9 +8155,9 @@ Matched projected pixel radii: near = 34.42 px, far = 34.05 px
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jupyter-widgets jp-OutputArea-output" id="65711185-7e04-40e6-bd0c-6c3637e29cf5" tabindex="0">
+<div class="jupyter-widgets jp-OutputArea-output" id="27bbd1da-4700-4d61-816a-b5b4c70c2e53" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('65711185-7e04-40e6-bd0c-6c3637e29cf5');
+var element = document.getElementById('27bbd1da-4700-4d61-816a-b5b4c70c2e53');
 </script>
 <script type="application/vnd.jupyter.widget-view+json">
 {"model_id": "e0212bd2164e433d8c5cd2da6d6d8556", "version_major": 2, "version_minor": 0}
@@ -8358,7 +8358,7 @@ var element = document.getElementById('65711185-7e04-40e6-bd0c-6c3637e29cf5');
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
 <h2 id="7.-THE-MEASURE:-Brunswik-and-Thouless-Constancy-Ratios">7. THE MEASURE: Brunswik and Thouless Constancy Ratios<a class="anchor-link" href="#7.-THE-MEASURE:-Brunswik-and-Thouless-Constancy-Ratios">¶</a></h2><h3 id="Exact-Constancy-Formulas">Exact Constancy Formulas<a class="anchor-link" href="#Exact-Constancy-Formulas">¶</a></h3><p>$$R = \frac{z_{\text{far}}}{z_{\text{near}}}, \qquad \text{Brunswik ratio (\% of truth)} = 100 \times \frac{R - 1}{R_{\text{GT}} - 1}, \qquad \text{Thouless ratio } T = \frac{\ln R}{\ln R_{\text{GT}}}$$</p>
-<p><strong>Read it as:</strong> $R$ is the ratio of predicted far-sphere distance to near-sphere distance (or in Survey v5 Part 1, the human-adjusted near-to-far diameter ratio $\text{PSE} = s_{\text{final}} / s_{\text{far}}$). The <strong>Brunswik ratio (<code>% of truth</code>)</strong> places $R$ on a linear 0% to 100% scale between a flat screen match ($R = 1$) and true 3D geometry ($R_{\text{GT}} = 1.901$). The <strong>Thouless ratio ($T$)</strong> measures the exact same constancy on a logarithmic scale (also 0.00 at $R = 1$ and 1.00 at $R_{\text{GT}} = 1.901$).</p>
+<p><strong>Read it as:</strong> $R$ is the ratio of predicted far-sphere distance to near-sphere distance (or in human study Part 1, the human-adjusted near-to-far diameter ratio $\text{PSE} = s_{\text{final}} / s_{\text{far}}$). The <strong>Brunswik ratio (<code>% of truth</code>)</strong> places $R$ on a linear 0% to 100% scale between a flat screen match ($R = 1$) and true 3D geometry ($R_{\text{GT}} = 1.901$). The <strong>Thouless ratio ($T$)</strong> measures the exact same constancy on a logarithmic scale (also 0.00 at $R = 1$ and 1.00 at $R_{\text{GT}} = 1.901$).</p>
 <table>
 <thead>
 <tr>
@@ -8580,7 +8580,7 @@ ASSERT PASSED: All 6 models across 4 corridors match results/exp2_corridors_fina
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Interpretation and matched human study (<code>Survey v5 Part 1</code>):</strong> Switching contact shadows on drives large constancy gains in all 6 models: across the 4 corridors, 5 of 6 models jump from partial constancy under <code>shadow off</code> (<code>27.6%</code> to <code>57.0%</code> Brunswik, Thouless <code>0.345</code> to <code>0.645</code>) to near-full 3D distance scaling under <code>shadow on</code> (<code>89.7%</code> to <code>113.4%</code> Brunswik, Thouless <code>0.922</code> to <code>1.096</code>), while <code>ZoeDepth</code> rises from <code>14.3%</code> (<code>T = 0.188</code>) to <code>56.3%</code> (<code>T = 0.638</code>). Survey v5 Part 1 (<code>survey/ANALYSIS_PLAN_V5.md</code>, target <code>N &gt;= 20</code>) measures human participants on these exact 4 corridors (<code>shadow off</code> vs <code>shadow on</code>) with the same Brunswik and Thouless ratios.</p>
+<p><strong>Interpretation and matched human study (<code>human study Part 1</code>):</strong> Switching contact shadows on drives large constancy gains in all 6 models: across the 4 corridors, 5 of 6 models jump from partial constancy under <code>shadow off</code> (<code>27.6%</code> to <code>57.0%</code> Brunswik, Thouless <code>0.345</code> to <code>0.645</code>) to near-full 3D distance scaling under <code>shadow on</code> (<code>89.7%</code> to <code>113.4%</code> Brunswik, Thouless <code>0.922</code> to <code>1.096</code>), while <code>ZoeDepth</code> rises from <code>14.3%</code> (<code>T = 0.188</code>) to <code>56.3%</code> (<code>T = 0.638</code>). human study Part 1 (<code>survey/ANALYSIS_PLAN.md</code>, target <code>N &gt;= 20</code>) measures human participants on these exact 4 corridors (<code>shadow off</code> vs <code>shadow on</code>) with the same Brunswik and Thouless ratios.</p>
 <p><strong>Limitations:</strong> Even under <code>shadow off</code>, two corridors (<code>01_oak_parquet_gallery</code> and <code>04_polished_terrazzo_hall</code>) retain subtle glossy floor reflections directly beneath the spheres, which provide a partial floor-contact cue on those two surfaces (visible in the higher <code>shadow off</code> scores in Oak Parquet Gallery compared with matte Industrial Concrete Loft).</p>
 <hr/>
 <h2 id="10.-VIVA-CHECK:-5-Design-Questions-and-Short-Answers">10. VIVA CHECK: 5 Design Questions and Short Answers<a class="anchor-link" href="#10.-VIVA-CHECK:-5-Design-Questions-and-Short-Answers">¶</a></h2><ol>
@@ -8588,7 +8588,7 @@ ASSERT PASSED: All 6 models across 4 corridors match results/exp2_corridors_fina
 <code>shadow off</code> is the exact same control as Experiment 1 <code>N2</code>: identical corridor geometry, camera, lighting, and sphere positions, with only the spheres' cast shadows switched off (<code>visible_shadow = False</code>). <code>shadow on</code> enables the spheres' physical contact shadows.</p>
 </li>
 <li><p><strong>Why report both the Brunswik ratio (<code>% of truth</code>) and the Thouless ratio (<code>ln R / ln 1.901</code>)?</strong>
-Brunswik gives an intuitive linear <code>% of truth</code> scale from 0% to 100%, while Thouless (<code>Thouless 1931; Elner &amp; Wright 2014</code>) operates in log space where multiplicative ratios are symmetric and matches standard psychophysics reporting for both models and Survey v5 Part 1 human participants.</p>
+Brunswik gives an intuitive linear <code>% of truth</code> scale from 0% to 100%, while Thouless (<code>Thouless 1931; Elner &amp; Wright 2014</code>) operates in log space where multiplicative ratios are symmetric and matches standard psychophysics reporting for both models and human study Part 1 human participants.</p>
 </li>
 <li><p><strong>Why do models score higher under <code>shadow off</code> in Oak Parquet Gallery than in Industrial Concrete Loft?</strong>
 Oak Parquet Gallery and Polished Terrazzo Hall have glossy floors that preserve subtle sphere reflections even when cast shadows are switched off, giving models a secondary contact cue that is absent on matte concrete.</p>
@@ -8596,7 +8596,7 @@ Oak Parquet Gallery and Polished Terrazzo Hall have glossy floors that preserve 
 <li><p><strong>Why do we evaluate 6 corridor models (4 metric + 2 background-aligned relative) here?</strong>
 Raw distance ratios $R = z_{\text{far}} / z_{\text{near}}$ require either true metric metres (<code>Depth Pro</code>, <code>MoGe-2</code>, <code>Metric3D v2</code>, <code>ZoeDepth</code>) or background-aligned metric scale (<code>DA3-Large</code>, <code>DA3-Mono-Large</code>) so that $R$ is directly comparable to $R_{\text{GT}} = 1.901$.</p>
 </li>
-<li><p><strong>What will Survey v5 Part 1 tell us once <code>N &gt;= 20</code> human participants finish?</strong>
+<li><p><strong>What will human study Part 1 tell us once <code>N &gt;= 20</code> human participants finish?</strong>
 It will directly place human Brunswik and Thouless constancy (and the human <code>shadow on - shadow off</code> boost) alongside the 6 depth models on the exact same 4 corridors.</p>
 </li>
 </ol>

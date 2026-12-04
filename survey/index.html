@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visual Perception Study v5: Size and Shape (MBZUAI)</title>
+<title>Visual Perception Study: Size and Shape (MBZUAI)</title>
 <style>
   :root {
     --bg:#7f7f7f; --deb-bg:#eef2f7; --panel:#f8fafc; --card:#ffffff;
@@ -531,14 +531,14 @@
     const arr = new Uint8Array(8);
     if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
     else for (let i = 0; i < 8; i++) arr[i] = Math.floor(Math.random() * 256);
-    let out = 'V5_';
+    let out = 'P_';
     for (let i = 0; i < 8; i++) out += chars[arr[i] % chars.length];
     return out;
   }
 
   const seed = Number(qs.get('seed')) || Math.floor(Math.random() * 1e9);
   const rnd = mulberry32(seed);
-  let PARTICIPANT_ID = DEBRIEF_DEMO ? 'DEMO_V5_01' : (qs.get('pid') || makeRandomId());
+  let PARTICIPANT_ID = DEBRIEF_DEMO ? 'DEMO_01' : (qs.get('pid') || makeRandomId());
   function syncIdBadges(){
     ['pid_badge','pid_demo','pid_p2','pid_end','pid_footer'].forEach(id => {
       if ($(id)) $(id).textContent = PARTICIPANT_ID;
@@ -550,7 +550,7 @@
     $('mode_banner').textContent = 'Test mode (?test=1): full survey runs normally, and no responses are submitted to Netlify Forms.';
     $('mode_banner').classList.add('on');
   } else if (DEBRIEF_DEMO) {
-    $('mode_banner').textContent = 'Debrief demo mode (?debrief_demo=1): displaying a bundled synthetic session (ID DEMO_V5_01, not real participant data).';
+    $('mode_banner').textContent = 'Debrief demo mode (?debrief_demo=1): displaying a bundled synthetic session (ID DEMO_01, not real participant data).';
     $('mode_banner').classList.add('on');
   }
 
@@ -856,7 +856,7 @@
         box.className = 'status-err';
         box.textContent = 'Could not save Part 1 responses to the server. A .json backup has been downloaded automatically; please email it to Abhishek.Basu@mbzuai.ac.ae (or click Retry / Download below).';
         $('p1_backup_row').style.display = 'flex';
-        downloadJson(p1Data, 'survey_v5_part1_' + PARTICIPANT_ID);
+        downloadJson(p1Data, 'study_part1_' + PARTICIPANT_ID);
       }
       return res.ok;
     } finally {
@@ -893,7 +893,7 @@
   };
 
   $('b_retry_p1').onclick = savePart1;
-  $('b_dl_p1').onclick = () => downloadJson(p1Data, 'survey_v5_part1_' + PARTICIPANT_ID);
+  $('b_dl_p1').onclick = () => downloadJson(p1Data, 'study_part1_' + PARTICIPANT_ID);
 
   // Screen 6: Mandatory Part 2 (NO skip path)
   $('b_start_p2').onclick = () => startPart2();
@@ -1077,7 +1077,7 @@
   let autoDownloadCount = 0;
   function triggerFinalBackup(){
     const bundle = { participant_id: PARTICIPANT_ID, part1: p1Data, part2: p2Data };
-    downloadJson(bundle, 'survey_v5_responses_' + PARTICIPANT_ID);
+    downloadJson(bundle, 'study_responses_' + PARTICIPANT_ID);
     autoDownloadCount++;
   }
 

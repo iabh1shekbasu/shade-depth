@@ -32,7 +32,7 @@ Counts: 12 rooms x 9 natural lighting conditions x 5 heights x 5 shadow position
 
 ## Experiment 2 (H1): Corridors (4 Rendered Corridors, Shadow Off vs Shadow On, 6 Models)
 
-Counts: 4 rendered PBR corridors at 768x768 (64 samples), ground-truth depth ratio `R_GT = 1.901`. `shadow off` uses the same control as Experiment 1 `N2`: identical scene and light, only the balls' shadows switched off. Paired with Survey v5 Part 1 (`survey/ANALYSIS_PLAN_V5.md`).
+Counts: 4 rendered PBR corridors at 768x768 (64 samples), ground-truth depth ratio `R_GT = 1.901`. `shadow off` uses the same control as Experiment 1 `N2`: identical scene and light, only the balls' shadows switched off. Paired with the human study Part 1 (`survey/ANALYSIS_PLAN.md`).
 
 | Model | Mode | Shadow Off `R` | Shadow Off Brunswik (% of Truth) | Shadow Off Thouless | Shadow On `R` | Shadow On Brunswik (% of Truth) | Shadow On Thouless |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -47,7 +47,7 @@ Counts: 4 rendered PBR corridors at 768x768 (64 samples), ground-truth depth rat
 
 ## Experiment 3 (H2): Light From Above (40 Footprints/Craters + Ordinary SUN397 Rotation Fine-Tuning)
 
-Counts: 40 rendered footprints and craters (512x512, 40 samples), 24-direction overhead sweeps (`Cam A`), upright angled views (`Cam B` full 512x512 and upright horizon-free crop 256x256, lit from front `az=0` vs behind `az=180`). Paired with Survey v5 Part 2.
+Counts: 40 rendered footprints and craters (512x512, 40 samples), 24-direction overhead sweeps (`Cam A`), upright angled views (`Cam B` full 512x512 and upright horizon-free crop 256x256, lit from front `az=0` vs behind `az=180`). Paired with the human study Part 2.
 
 Across the 10 sphere-passing baseline models, mean polarity flip drops from **48.58%** (overhead `Cam A` 180-deg turn; 47.36% upright `az=0` vs `180`) to **21.25%** (upright cropped `Cam B`, no horizon) and **20.50%** (upright full `Cam B`, with horizon): **97.3%** of the rescue comes from local oblique surface tilt and **2.7%** from the horizon.
 

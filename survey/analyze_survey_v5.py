@@ -1,5 +1,6 @@
-"""Analyze SHADE Human Survey v5 exports against ANALYSIS_PLAN_V5.md.
+"""Analyze SHADE human study exports against survey/ANALYSIS_PLAN.md.
 
+Accepts both new (P_XXXXXXXX) and earlier (V5_XXXXXXXX) random participant IDs.
 Computes per-participant and participant-level bootstrap 95% CIs (10,000 resamples):
 - Part 1 (Corridors / Exp 2): geometric mean R, Brunswik ratio (% of truth), and
   Thouless ratio ln(R)/ln(1.901) for shadow off vs shadow on (4 corridors).
@@ -14,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +23,17 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 R_GT = 1.901
+PARTICIPANT_ID_RE = re.compile(r"^(?:P|V5)_[A-Z0-9]{8}$")
+DEMO_IDS = {"DEMO_01", "DEMO_V5_01"}
+
+
+def is_valid_participant_id(pid: str) -> bool:
+    """Return True for valid study IDs in either P_XXXXXXXX or V5_XXXXXXXX format."""
+    return bool(PARTICIPANT_ID_RE.match(str(pid or "").strip()))
+
+
+def is_demo_id(pid: str) -> bool:
+    return str(pid or "").strip() in DEMO_IDS
 
 
 def bootstrap_ci(values: list[float], n_boot: int = 10000, seed: int = 42) -> tuple[float, float, float]:
@@ -120,14 +133,19 @@ def score_part2_participant(p2: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Analyze SHADE Survey v5 participant JSON exports.")
-    parser.add_argument("--input-dir", type=Path, required=True, help="Directory of exported v5 participant JSON bundles.")
+    parser = argparse.ArgumentParser(description="Analyze SHADE human study participant JSON exports.")
+    parser.add_argument("--input-dir", type=Path, required=True, help="Directory of exported participant JSON bundles (P_XXXXXXXX or V5_XXXXXXXX).")
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON output path.")
     args = parser.parse_args()
 
     p1_rows, p2_rows = [], []
+    skipped_demo = 0
     for path in sorted(args.input_dir.glob("*.json")):
         obj = json.loads(path.read_text(encoding="utf-8"))
+        pid = obj.get("participant_id") or (obj.get("part1") or {}).get("meta", {}).get("participant_id", "")
+        if is_demo_id(pid):
+            skipped_demo += 1
+            continue
         if "part1" in obj and obj["part1"]:
             p1_rows.append(score_part1_participant(obj["part1"]))
         if "part2" in obj and obj["part2"]:
@@ -141,6 +159,8 @@ def main() -> None:
         "n_part1_valid": len(v1),
         "n_part2_total": len(p2_rows),
         "n_part2_valid": len(v2),
+        "n_skipped_demo": skipped_demo,
+        "id_formats_seen": sorted({r["participant_id"].split("_", 1)[0] for r in p1_rows if "_" in r["participant_id"]}),
         "part1_group": {
             k: bootstrap_ci([r[k] for r in v1])
             for k in ("brunswik_pct_shadow_off", "brunswik_pct_shadow_on", "thouless_shadow_off", "thouless_shadow_on", "delta_brunswik_pct", "delta_thouless")

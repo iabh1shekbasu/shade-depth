@@ -1,4 +1,4 @@
-/* SHADE Visual Perception Study v5 - Debrief, Synthetic Demo & Results Card
+/* SHADE Visual Perception Study - Debrief, Synthetic Demo & Results Card
  * Read-only model numbers come strictly from window.MODEL_BENCHMARKS_V5 (copied from
  * cv8508-perceptual-priors/results/survey_v5_model_benchmarks.json).
  * Displays ONLY this participant's own data plus AI model benchmarks. Never includes participant name.
@@ -131,7 +131,7 @@
 
     const p1Data = {
       meta: {
-        participant_id: 'DEMO_V5_01',
+        participant_id: 'DEMO_01',
         version: D1.version,
         seed: 20261204,
         instr: 'objective_scene',
@@ -225,7 +225,7 @@
 
     const p2Data = {
       meta: {
-        participant_id: 'DEMO_V5_01',
+        participant_id: 'DEMO_01',
         version: D2.version,
         seed: 20261204,
         instr_repeated: false,
@@ -941,7 +941,7 @@
       '    </div>' +
       '  </div>' +
       '  <div class="insights-box">' + cmpInsights.map(s => '<p>' + esc(s) + '</p>').join('') + '</div>' +
-      (srcInfo ? '<p class="source-note"><b>Model data source:</b> <code>' + esc(srcInfo.repo) + '/' + esc(srcInfo.results_file) + '</code> (from <code>' + esc(srcInfo.part1_source) + '</code> and <code>' + esc(srcInfo.part2_source) + '</code>, R_GT = ' + srcInfo.R_GT + ').</p>' : '') +
+      (srcInfo ? '<p class="source-note"><b>Model data source:</b> Precomputed model benchmarks from the SHADE project (corridor ground-truth depth ratio R_GT = ' + srcInfo.R_GT + ').</p>' : '') +
       '</section>' +
 
       // SECTION H: Why this matters
@@ -1029,7 +1029,7 @@
     roundRect(40, 36, W - 80, 118, 16, '#1e293b', null);
     g.fillStyle = '#ffffff';
     g.font = '700 32px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
-    g.fillText('SHADE Visual Perception Study v5: Your Results', 72, 90);
+    g.fillText('Visual Perception Study: Size and Shape (MBZUAI)', 72, 90);
     g.fillStyle = '#cbd5e1';
     g.font = '500 18px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
     g.fillText('Study ID: ' + m.participant_id + '   |   ' + m.counts.p1_total + ' corridor trials and ' + m.counts.p2_scored_and_catch + ' footprint/crater trials', 72, 126);
@@ -1164,7 +1164,7 @@
     const url = renderResultsCardDataUrl(m);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'SHADE_v5_results_' + m.participant_id + '.png';
+    a.download = 'SHADE_results_' + m.participant_id + '.png';
     document.body.appendChild(a);
     a.click();
     a.remove();

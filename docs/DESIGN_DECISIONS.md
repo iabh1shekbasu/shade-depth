@@ -1,6 +1,6 @@
 # SHADE Design Decisions
 
-This document summarizes the key methodological choices across Experiments 1 to 5 and Survey v5.
+This document summarizes the key methodological choices across Experiments 1 to 5 and the human study.
 
 ## Hypotheses
 
@@ -35,6 +35,6 @@ This document summarizes the key methodological choices across Experiments 1 to 
 
 - **4x5 factorial grid across 4 worlds (`512x384`, 28 samples, 16 frames):** 52 layouts (`E1` 20, `E2` 12, `E3` 12, `E4` 8), 42 clips per layout (`2,184` clips). Core 2x2 orthogonal contrasts estimate shadow main effect `bA`, opposing retinal-size main effect `bB`, and interaction `bAB`, with Holm-Bonferroni correction across all 14 models for across-world heterogeneity.
 
-## Human Study (Survey v5)
+## Human Study
 
 - **Matched stimuli:** Part 1 tests the 4 Experiment 2 corridors under `shadow off` vs `shadow on` via method of adjustment on the near ball, reporting both Brunswik and Thouless ratios. Part 2 tests 32 balanced Experiment 3 footprint and crater trials (overhead upright/180-deg turns across 4 cardinal light directions plus upright angled front-vs-behind pairs). Experiments 1 and 5 have no matched human study.

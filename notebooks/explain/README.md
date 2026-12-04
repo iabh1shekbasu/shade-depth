@@ -8,8 +8,8 @@ Six executed, self-contained teaching notebooks walking through every SHADE expe
 |---|---|---|---|
 | [00_index.ipynb](00_index.ipynb) | [html/00_index.html](html/00_index.html) | Overview | Index, hypotheses, run instructions, glossary, live final JSON check |
 | [01_exp1_cast_shadows.ipynb](01_exp1_cast_shadows.ipynb) | [html/01_exp1_cast_shadows.html](html/01_exp1_cast_shadows.html) | H1 | Cast shadows across 12 rooms and 9 natural lighting conditions (2,700 posed + 60 BG) |
-| [02_exp2_corridors.ipynb](02_exp2_corridors.ipynb) | [html/02_exp2_corridors.html](html/02_exp2_corridors.html) | H1 | Calibrated 4 corridors (`shadow off` vs `shadow on`, Brunswik and Thouless ratios, Survey v5 Part 1) |
-| [03_exp3_light_from_above.ipynb](03_exp3_light_from_above.ipynb) | [html/03_exp3_light_from_above.html](html/03_exp3_light_from_above.html) | H2 | Light from above on 40 3D footprints/craters (24-dir bump share, upright angled front-vs-back, ordinary SUN397 rotation FT, Survey v5 Part 2) |
+| [02_exp2_corridors.ipynb](02_exp2_corridors.ipynb) | [html/02_exp2_corridors.html](html/02_exp2_corridors.html) | H1 | Calibrated 4 corridors (`shadow off` vs `shadow on`, Brunswik and Thouless ratios, human study Part 1) |
+| [03_exp3_light_from_above.ipynb](03_exp3_light_from_above.ipynb) | [html/03_exp3_light_from_above.html](html/03_exp3_light_from_above.html) | H2 | Light from above on 40 3D footprints/craters (24-dir bump share, upright angled front-vs-back, ordinary SUN397 rotation FT, human study Part 2) |
 | [04_exp4_moving_light.ipynb](04_exp4_moving_light.ipynb) | [html/04_exp4_moving_light.html](html/04_exp4_moving_light.html) | H2 | Moving light vs stationary ball (orbiting sun + 3 poles, signed % of G with 95% CI, video vs single-frame) |
 | [05_exp5_shadow_vs_size.ipynb](05_exp5_shadow_vs_size.ipynb) | [html/05_exp5_shadow_vs_size.html](html/05_exp5_shadow_vs_size.html) | H3 | Shadow-vs-size 2x2 factorial inside 4x5 grid across 4 worlds (52 layouts) |
 

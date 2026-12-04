@@ -1,13 +1,13 @@
-# SHADE Human Study Analysis Plan (Survey v5)
+# SHADE Human Study Analysis Plan
 
-- **Plan date:** 2026-12-04 (locked prior to v5 deployment)
+- **Plan date:** 2026-12-04 (locked prior to study deployment)
 - **Study title:** Visual Perception Study: Size and Shape (MBZUAI)
 - **Investigators:** Arina Kharlamova, Guoran Hu, Abhishek Basu (CV8508, MBZUAI)
 - **Paired benchmark experiments:**
   - **Part 1** pairs with **Experiment 2 (Corridors)** (`results/exp2_corridors_final.json`).
   - **Part 2** pairs with **Experiment 3 (Light from above, footprints and craters)** (`results/exp3_light_from_above_final.json`).
-- **Model comparison file:** `results/survey_v5_model_benchmarks.json` (copied read-only to `model_benchmarks_v5.json` / `model_benchmarks_v5.js` in the survey site).
-- **Prior pilot data handling:** The single existing pilot response collected prior to v5 is excluded from all v5 analyses; its raw file stays private and untouched, and that participant will complete v5 fresh. `ANALYSIS_PLAN_V4.md` remains untouched for record-keeping.
+- **Model comparison file:** `results/survey_v5_model_benchmarks.json` (copied read-only to `model_benchmarks_v5.json` / `model_benchmarks_v5.js` in the study site).
+- **Prior pilot data handling:** Any pre-deployment pilot response is excluded from primary analyses and kept private and untouched.
 
 ---
 
@@ -15,7 +15,7 @@
 
 - **Target sample size:** `N >= 20` complete, valid participants (completing both Part 1 and mandatory Part 2).
 - **Eligibility:** Adults aged 18 or older with normal or corrected-to-normal vision, completing the study on a laptop, desktop, or tablet at roughly arm's length (~57 cm) in a quiet setting.
-- **Privacy separation:** Participant names (optional, used only for thank-you and deduplication) are posted exclusively to `v5-consent-registry`, strictly separated from behavioral payloads (`v5-part1-corridors`, `v5-part2-footprints`), which carry only a crypto-random study ID (`V5_XXXXXXXX`). Raw responses are never committed or published.
+- **Privacy separation:** Participant names (optional, used only for thank-you and deduplication) are posted exclusively to the internal Netlify consent form (`v5-consent-registry`), strictly separated from behavioral payloads (`v5-part1-corridors`, `v5-part2-footprints`), which carry only a crypto-random study ID (`P_XXXXXXXX`; analysis code accepts both `P_XXXXXXXX` and earlier `V5_XXXXXXXX` IDs). Raw responses are never committed or published.
 
 ---
 
@@ -96,7 +96,7 @@ Group estimates report participant means with 95% percentile bootstrap confidenc
 
 - At the end of mandatory Part 2, each participant sees **only their own personal results** alongside the precomputed AI model benchmarks (`results/survey_v5_model_benchmarks.json`).
 - No other participant's answers and no human group averages are ever shown on the debrief page.
-- Test mode (`?test=1`) executes the full survey locally without posting to Netlify Forms. Demo mode (`?debrief_demo=1`) loads a bundled synthetic session (`DEMO_V5_01`) directly into the debrief for visual verification.
+- Test mode (`?test=1`) executes the full study locally without posting to Netlify Forms. Demo mode (`?debrief_demo=1`) loads a bundled synthetic session (`DEMO_01`) directly into the debrief for visual verification.
 
 ---
 

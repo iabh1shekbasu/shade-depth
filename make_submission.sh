@@ -99,7 +99,7 @@ cp -a "${REPO_DIR}/configs" "${STAGE}/configs"
 cp -a "${REPO_DIR}/docs" "${STAGE}/docs"
 cp -a "${REPO_DIR}/notebooks" "${STAGE}/notebooks"
 mkdir -p "${STAGE}/survey"
-cp -a "${REPO_DIR}/survey/ANALYSIS_PLAN_V5.md" "${STAGE}/survey/ANALYSIS_PLAN_V5.md"
+cp -a "${REPO_DIR}/survey/ANALYSIS_PLAN.md" "${STAGE}/survey/ANALYSIS_PLAN.md"
 for f in environment.yml requirements.txt LICENSE LICENSE-DATA THIRD_PARTY.md CHANGELOG.md; do
   if [[ -f "${REPO_DIR}/${f}" ]]; then
     cp -a "${REPO_DIR}/${f}" "${STAGE}/${f}"
@@ -166,7 +166,7 @@ fi
 cat <<'READMEEOF' > "${STAGE}/README.md"
 # SHADE: 3D Physics or 2D Shortcuts? Probing Human Perceptual Priors in Monocular Depth Models
 
-This submission package contains the code, configurations, canonical result tables (`results/*_final.json` and `results/csv/*_final.csv`), executed teaching notebooks (`notebooks/explain/` and static HTML), human study protocol (`survey/ANALYSIS_PLAN_V5.md`), and clean evaluation data (`data/`) for all five SHADE experiments (H1 to H3):
+This submission package contains the code, configurations, canonical result tables (`results/*_final.json` and `results/csv/*_final.csv`), executed teaching notebooks (`notebooks/explain/` and static HTML), human study protocol (`survey/ANALYSIS_PLAN.md`), and clean evaluation data (`data/`) for all five SHADE experiments (H1 to H3):
 
 | Exp | Hypothesis | Name | Natural Stimulus Scope | Models | Canonical Results File |
 |---:|---|---|---|---|---|

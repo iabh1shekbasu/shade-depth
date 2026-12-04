@@ -17,7 +17,7 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square&logo=python&logoColor=white)](environment.yml)
 [![Reproduces on CPU](https://img.shields.io/badge/Reproduces_on_CPU-~30_s-e05a47?style=flat-square)](#reproduce)
 
-[Project Website](https://abasu.ai/CV8505-Project-Results/) · [Visual Study Guide](https://claude.ai/artifact/8P13pFsxgEfm8GWsms2HLa) · [Teaching Notebooks](notebooks/explain/00_index.ipynb) · [Human Study (Survey v5)](https://incandescent-hotteok-387c0c.netlify.app/) · [Experiment Numbering](docs/EXPERIMENT_NUMBERING.md)
+[Project Website](https://abasu.ai/CV8505-Project-Results/) · [Visual Study Guide](https://claude.ai/artifact/8P13pFsxgEfm8GWsms2HLa) · [Teaching Notebooks](notebooks/explain/00_index.ipynb) · [Human Study](https://incandescent-hotteok-387c0c.netlify.app/) · [Experiment Numbering](docs/EXPERIMENT_NUMBERING.md)
 
 </div>
 
@@ -423,9 +423,9 @@ $$
 
 ---
 
-## Human Study (Survey v5)
+## Human Study
 
-A matched online human study (**Survey v5**, [live study](https://incandescent-hotteok-387c0c.netlify.app/), protocol locked in [`survey/ANALYSIS_PLAN_V5.md`](survey/ANALYSIS_PLAN_V5.md)) runs on the exact same stimuli evaluated for the models (roughly `8` to `9` minutes per participant, with consent stored separately from random-ID responses):
+A matched online human study ([live study](https://incandescent-hotteok-387c0c.netlify.app/), protocol locked in [`survey/ANALYSIS_PLAN.md`](survey/ANALYSIS_PLAN.md)) runs on the exact same stimuli evaluated for the models (roughly `8` to `9` minutes per participant, with consent stored separately from random-ID responses):
 
 - **Part 1 (21 trials, paired with Experiment 2):** `2` practice trials, `16` main corridor size-matching trials (`4` corridors x `shadow off` / `shadow on` x `2` start sizes), and `3` neutral-grey catch trials. Under the `objective_scene` instruction, participants resize the lower sphere until the two spheres look the same size as objects in the scene, scored by Brunswik and Thouless ratios.
 - **Part 2 (mandatory, 36 trials, paired with Experiment 3):** Two disjoint labelled bump/dent examples, `2` practice trials with an answer check, `32` main footprint/crater trials (`12` overhead top/bottom `180`-deg pairs, `8` overhead left/right pairs, `12` upright angled front-vs-behind pairs), and `2` catch trials.
@@ -433,11 +433,11 @@ A matched online human study (**Survey v5**, [live study](https://incandescent-h
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/readme/survey_v5_part1.png" alt="Survey v5 Part 1 desktop interface showing a corridor trial with two spheres and Smaller, Bigger, and Confirm controls" width="100%">
+      <img src="docs/readme/survey_v5_part1.png" alt="Human study Part 1 desktop interface showing a corridor trial with two spheres and Smaller, Bigger, and Confirm controls" width="100%">
       <br><sub><b>Part 1:</b> Corridor size matching (shadow off vs. shadow on)</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/readme/survey_v5_part2.png" alt="Survey v5 Part 2 desktop interface showing a 3D sand relief trial with Bump and Dent response buttons" width="100%">
+      <img src="docs/readme/survey_v5_part2.png" alt="Human study Part 2 desktop interface showing a 3D sand relief trial with Bump and Dent response buttons" width="100%">
       <br><sub><b>Part 2:</b> 3D footprints and craters (overhead and upright angled)</sub>
     </td>
   </tr>
@@ -509,7 +509,7 @@ shade-depth/
 │   ├── METHODS.md                # Alignment, readout formulas, and statistics
 │   ├── MODEL_TABLE.md            # Complete 21-checkpoint specification
 │   ├── DESIGN_DECISIONS.md       # Methodological choices across Exps 1 to 5
-│   └── readme/                   # README GIFs, Survey v5 screenshots, light/dark charts
+│   └── readme/                   # README GIFs, human study screenshots, light/dark charts
 ├── notebooks/explain/            # 6 executed CPU teaching notebooks (00_index + 01..05) + HTML
 ├── results/                      # Canonical *_final.json, survey_v5_model_benchmarks.json, csv/
 ├── scripts/
@@ -524,7 +524,7 @@ shade-depth/
 │   ├── run_exp1..5.sh            # End-to-end per-experiment pipelines
 │   └── slurm/                    # Cluster batch templates
 ├── src/                          # Rendering (Cycles), models, metrics, bootstrap stats, figures
-└── survey/                       # Survey v5 locked protocol (ANALYSIS_PLAN_V5.md) and scripts
+└── survey/                       # Human study locked protocol (ANALYSIS_PLAN.md) and scripts
 ```
 
 Further documentation: [`docs/EXPERIMENT_NUMBERING.md`](docs/EXPERIMENT_NUMBERING.md) · [`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md) · [`docs/METHODS.md`](docs/METHODS.md) · [`docs/MODEL_TABLE.md`](docs/MODEL_TABLE.md) · [`docs/DESIGN_DECISIONS.md`](docs/DESIGN_DECISIONS.md) · [`notebooks/explain/00_index.ipynb`](notebooks/explain/00_index.ipynb)

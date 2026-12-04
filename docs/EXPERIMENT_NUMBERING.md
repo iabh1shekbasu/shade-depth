@@ -14,8 +14,7 @@ The five SHADE experiments are numbered in presentation order, grouped by hypoth
 
 ## Human Study Pairing and Stable Identifiers
 
-- **Human study (`Survey v5`, `survey/ANALYSIS_PLAN_V5.md`):** **Part 1** (4 corridors, `shadow off` vs `shadow on`) pairs with **Exp 2** (`results/exp2_corridors_final.json`); **Part 2** (32 footprints/craters, overhead and upright angled) pairs with **Exp 3** (`results/exp3_light_from_above_final.json`).
-- **Model benchmark file for Survey v5:** `results/survey_v5_model_benchmarks.json`.
-- **Historical preregistration:** `survey/ANALYSIS_PLAN_V4.md` and `survey/ANALYSIS_PLAN_V4_ADDENDUM_NUMBERING.md` stay untouched.
+- **Human study (`survey/ANALYSIS_PLAN.md`):** **Part 1** (4 corridors, `shadow off` vs `shadow on`) pairs with **Exp 2** (`results/exp2_corridors_final.json`); **Part 2** (32 footprints/craters, overhead and upright angled) pairs with **Exp 3** (`results/exp3_light_from_above_final.json`).
+- **Model benchmark file for the human study:** `results/survey_v5_model_benchmarks.json`.
 - **Website URLs:** Name-based pages live at `/experiments/cast-shadows/`, `/experiments/corridors/`, `/experiments/light-from-above/`, `/experiments/moving-light/`, and `/experiments/shadow-vs-size/`. Redirect stubs at `/exp1/` through `/exp5/` map each prior numbered link to its matching experiment page.
 - **Identifiers never renumbered:** Exp 5 world codes `E1` to `E4`, Exp 1 lighting codes `S1`, `S2a`, `S2b`, `S2c`, `S3_hard`, `S3_med`, `S3_soft`, `N1`, `N2`, hypotheses `H1` to `H3`, cameras `Cam A` and `Cam B`, layout IDs `L00..`, SUN397 IDs `c003..`, survey `Part 1` and `Part 2`, and read-only archive paths inside `blender_cvpr_upgrade/`.

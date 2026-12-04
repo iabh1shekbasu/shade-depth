@@ -164,7 +164,7 @@ fi
 
 # 3. Top-level submission README.md (explicit Level (a) and Level (b) reproduction)
 cat <<'READMEEOF' > "${STAGE}/README.md"
-# SHADE: Shadow-and-Shading Depth Priors in Monocular and Video Depth Models
+# SHADE: 3D Physics or 2D Shortcuts? Probing Human Perceptual Priors in Monocular Depth Models
 
 This submission package contains the code, configurations, canonical result tables (`results/*_final.json` and `results/csv/*_final.csv`), executed teaching notebooks (`notebooks/explain/` and static HTML), human study protocol (`survey/ANALYSIS_PLAN_V5.md`), and clean evaluation data (`data/`) for all five SHADE experiments (H1 to H3):
 

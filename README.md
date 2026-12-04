@@ -1,6 +1,6 @@
 <div align="center">
 
-# SHADE: 3D Physics or 2D Shortcuts?
+# SHADE: 3D Physics or 2D Shortcuts? Probing Human Perceptual Priors in Monocular Depth Models
 
 **When a monocular or video depth model responds to a cast shadow, shading, or perspective, does it follow 3D scene geometry or a 2D image shortcut?**
 

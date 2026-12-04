@@ -567,9 +567,9 @@ def plot_model_matrix(
     nrows = len(rows)
     ncols = len(cols)
 
-    fig, ax = plt.subplots(figsize=(13.6, 8.8))
+    fig, ax = plt.subplots(figsize=(13.8, 9.8))
     ax.set_xlim(0, ncols + 2.45)
-    ax.set_ylim(0, nrows + 1.55)
+    ax.set_ylim(-1.05, nrows + 1.55)
     ax.axis("off")
 
     x0 = 2.45
@@ -615,13 +615,21 @@ def plot_model_matrix(
         else:
             cells.append(("--", "na"))
 
-        # Col 3: Exp 3 overhead flip
+        # Col 3: Exp 3 overhead flip (coloured by prior, not flip rate alone)
         if k in m3:
             fl = m3[k]["camA_flip180"] * 100.0
             sp = m3[k]["pass_sphere_090"]
-            suffix = "" if sp else " (F)"
-            tone = "bad" if (not sp or fl >= 55.0) else ("warn" if fl >= 35.0 else "good")
-            cells.append((f"{rhu(fl, 1)}%{suffix}", tone))
+            r2 = m3[k]["r2_cosine"]
+            gap_pp = (m3[k]["bump_share_at_0_deg"] - m3[k]["bump_share_at_180_deg"]) * 100.0
+            if not sp:
+                cells.append((f"{rhu(fl, 1)}% (F)", "bad"))
+            elif r2 < 0.7:
+                cells.append((f"{rhu(fl, 1)}%\nno clear prior", "warn"))
+            elif gap_pp < 30.0:
+                cells.append((f"{rhu(fl, 1)}%\nweak prior", "warn"))
+            else:
+                tone = "bad" if fl >= 55.0 else ("warn" if fl >= 35.0 else "good")
+                cells.append((f"{rhu(fl, 1)}%", tone))
         else:
             cells.append(("--", "na"))
 
@@ -666,24 +674,41 @@ def plot_model_matrix(
 
         for c, (txt, tone) in enumerate(cells):
             rect = mpatches.FancyBboxPatch(
-                (x0 + c + 0.06, y + 0.11), 0.88, 0.78,
+                (x0 + c + 0.06, y + 0.10), 0.88, 0.80,
                 boxstyle="round,pad=0.02,rounding_size=0.08",
                 facecolor=tone_bg[tone], edgecolor=th["spine"], linewidth=0.55
             )
             ax.add_patch(rect)
-            ax.text(
-                x0 + c + 0.5, y + 0.5, txt, va="center", ha="center",
-                fontsize=8.1, fontweight="bold" if tone != "na" else "normal",
-                color=tone_fg[tone]
-            )
+            if "\n" in txt:
+                top_line, sub_line = txt.split("\n", 1)
+                ax.text(
+                    x0 + c + 0.5, y + 0.64, top_line, va="center", ha="center",
+                    fontsize=7.9, fontweight="bold", color=tone_fg[tone]
+                )
+                ax.text(
+                    x0 + c + 0.5, y + 0.31, sub_line, va="center", ha="center",
+                    fontsize=6.5, fontweight="normal", color=tone_fg[tone]
+                )
+            else:
+                ax.text(
+                    x0 + c + 0.5, y + 0.5, txt, va="center", ha="center",
+                    fontsize=8.1, fontweight="bold" if tone != "na" else "normal",
+                    color=tone_fg[tone]
+                )
 
     legend_handles = [
         mpatches.Patch(facecolor=th["teal_soft"], edgecolor=th["teal"], label="Closer to 3D geometry / control"),
-        mpatches.Patch(facecolor=th["amber_soft"], edgecolor=th["amber"], label="Mixed / intermediate"),
+        mpatches.Patch(facecolor=th["amber_soft"], edgecolor=th["amber"], label="Mixed / weak / no clear prior"),
         mpatches.Patch(facecolor=th["coral_soft"], edgecolor=th["coral"], label="Strong 2D shortcut, bias, or sphere fail (F)"),
         mpatches.Patch(facecolor=th["grey_soft"], edgecolor=th["spine"], label="Not evaluated in this experiment"),
     ]
-    ax.legend(handles=legend_handles, loc="lower center", bbox_to_anchor=(0.55, -0.055), ncol=4, fontsize=8.4)
+    ax.legend(handles=legend_handles, loc="lower center", bbox_to_anchor=(0.55, 0.015), ncol=4, fontsize=8.3)
+    ax.text(
+        (ncols + x0) / 2.0, -0.78,
+        "Exp 3 overhead column is coloured by prior: (F) sphere fail = red; cosine R^2 < 0.7 = amber (no clear prior); "
+        "0-180 deg bump gap < 30 pp = amber (weak prior); >= 55% flip = red (strong top-light prior).",
+        va="center", ha="center", fontsize=7.9, color=th["muted"]
+    )
     ax.set_title(
         "Model-by-model scorecard across all 21 checkpoints (computed from results/*_final.json)",
         loc="left", fontsize=12.0, fontweight="bold", pad=12, color=th["text"]

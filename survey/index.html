@@ -81,7 +81,7 @@
   .chk-pill { padding:8px 18px; border-radius:99px; font-weight:700; font-size:15.5px; box-shadow:0 3px 10px rgba(0,0,0,.22); }
   .chk-ok { background:#dcfce7; color:#14532d; border:2px solid #16a34a; }
   .chk-wrong { background:#ffedd5; color:#9a3412; border:2px solid #ea580c; }
-  .p1-touch { display:none; gap:10px; margin-top:10px; }
+  .p1-touch { display:flex; gap:10px; margin-top:10px; justify-content:center; flex-wrap:wrap; }
 
   /* Demographics */
   .q-block { background:#fff; border:1px solid var(--border); border-radius:9px; padding:14px 16px; margin:12px 0; }
@@ -332,9 +332,9 @@
   <h1>Part 1 of 2: Size Matching Instructions</h1>
   <p id="instrtext"></p>
   <ul>
-    <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> (or the mouse wheel): make the lower sphere bigger / smaller.</li>
+    <li>Use the <b>&minus; Smaller</b> / <b>+ Bigger</b> buttons, <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> arrow keys, or the mouse wheel to resize the lower sphere.</li>
     <li>Hold <kbd>Shift</kbd> while pressing arrow keys for fine adjustments.</li>
-    <li><kbd>Enter</kbd> or <kbd>Space</kbd>: confirm and move to the next picture (if the starting size already looks equal, press <kbd>Enter</kbd> or <kbd>Space</kbd> twice to confirm as-is).</li>
+    <li>Click <b>Confirm</b> or press <kbd>Enter</kbd> / <kbd>Space</kbd> to move to the next picture (if the starting size already looks the same, confirm twice as-is).</li>
   </ul>
   <p class="muted">Go with how the spheres look to you, without measuring with your fingers or cursor.
      The first 2 pictures are clearly labelled <b>Practice</b> and do not count toward your results (21 pictures total: 2 practice, 16 corridor pictures, 3 quick check pictures).</p>
@@ -510,7 +510,7 @@
   const DEBRIEF_DEMO = qs.get('debrief_demo') === '1';
   const INSTR = qs.get('instr') === 'objective' ? 'objective' : 'apparent';
   const TEXT1 = {
-    apparent: 'Resize the lower sphere until the two spheres look equal in size, as they appear in the picture. Judge how big they look on screen, not how big you think they would be in real life.',
+    apparent: 'Resize the lower sphere until the two spheres look the same size, as objects in the scene.',
     objective: 'Imagine the scene is real. Resize the lower sphere until the two spheres would be the same physical size in the real corridor.'
   };
   const STIM_MM = 160, COARSE = 1.03, FINE = 1.005, SMIN = 0.4, SMAX = 4.5;
@@ -689,7 +689,7 @@
 
     const imgList = [...new Set(trials1.flatMap(t => [t.bg, t.sprite]).filter(Boolean))];
     await Promise.all(imgList.map(loadImg1));
-    const cssW = Math.min(STIM_MM * pxPerMm, window.innerWidth - 28, window.innerHeight - 120);
+    const cssW = Math.min(STIM_MM * pxPerMm, window.innerWidth - 28, window.innerHeight - 165);
     $('cv1').style.width = cssW + 'px'; $('cv1').style.height = cssW + 'px';
 
     p1Data = {
@@ -768,20 +768,20 @@
       } else {
         $('hud1_top').textContent = stepLabel;
       }
-      $('hud1_bot').textContent = '\u2191 / \u2193 (or wheel): resize lower sphere   |   Shift: fine   |   Enter or Space: confirm';
+      $('hud1_bot').textContent = 'Make the two spheres look the same size   |   Buttons, \u2191 / \u2193, or wheel (Shift: fine)   |   Confirm, Enter, or Space';
     }, 350);
   }
 
   function adjust1(f){ s = Math.min(SMAX, Math.max(SMIN, s * f)); nKeys1++; draw1(trials1[t1i]); }
-  $('t_up').onclick = () => { if (active1) adjust1(COARSE); };
-  $('t_down').onclick = () => { if (active1) adjust1(1 / COARSE); };
-  $('t_ok').onclick = () => { if (active1) confirmTrial1(); };
+  $('t_up').onclick = (e) => { e.currentTarget.blur(); if (active1) adjust1(COARSE); };
+  $('t_down').onclick = (e) => { e.currentTarget.blur(); if (active1) adjust1(1 / COARSE); };
+  $('t_ok').onclick = (e) => { e.currentTarget.blur(); if (active1) confirmTrial1(); };
 
   function confirmTrial1(){
     const t = trials1[t1i];
     if (nKeys1 === 0 && !t._warned) {
       t._warned = true;
-      $('hud1_bot').textContent = 'Looks equal already? Press Enter or Space again to confirm as-is, or use \u2191 / \u2193 to adjust.';
+      $('hud1_bot').textContent = 'Look the same size already? Click Confirm (or press Enter / Space) again to keep as-is, or adjust first.';
       return;
     }
     active1 = false;

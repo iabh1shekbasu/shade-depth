@@ -218,6 +218,10 @@ def main() -> None:
             page.wait_for_selector("#p_cal", state="visible")
             page.click("#b_cal_done")
             page.wait_for_selector("#p_instr1", state="visible")
+            instr1_txt = page.locator("#p_instr1").inner_text()
+            assert "look the same size, as objects in the scene" in instr1_txt
+            assert "on screen" not in instr1_txt.lower()
+            page.screenshot(path=str(OUT_DIR / "part1_instr_desktop.png"))
             page.click("#b_instr1")
             page.wait_for_selector("#stage1.on")
 
@@ -225,14 +229,27 @@ def main() -> None:
             for i in range(21):
                 # Wait until active1 becomes true
                 page.wait_for_function("() => document.querySelector('#hud1_bot').textContent.length > 0")
+                if i == 0:
+                    # Confirm desktop shows the same Smaller / Bigger / Confirm buttons as mobile
+                    assert page.locator(".p1-touch").is_visible()
+                    assert page.locator("#t_down").is_visible()
+                    assert page.locator("#t_up").is_visible()
+                    assert page.locator("#t_ok").is_visible()
                 if not shot_p1_done and i == 3:
                     page.screenshot(path=str(OUT_DIR / "part1_corridor_desktop.png"))
                     shot_p1_done = True
-                # Press ArrowUp a deterministic number of times so shadow_on > shadow_off
-                n_up = 5 if (i % 2 == 0) else 2
-                for _ in range(n_up):
-                    page.keyboard.press("ArrowUp")
-                page.keyboard.press("Enter")
+                if i == 0:
+                    # Test desktop button clicks alongside keyboard controls
+                    page.click("#t_up")
+                    page.click("#t_up")
+                    page.click("#t_down")
+                    page.click("#t_ok")
+                else:
+                    # Press ArrowUp a deterministic number of times so shadow_on > shadow_off
+                    n_up = 5 if (i % 2 == 0) else 2
+                    for _ in range(n_up):
+                        page.keyboard.press("ArrowUp")
+                    page.keyboard.press("Enter")
                 # Check if break screen appeared
                 time.sleep(0.05)
                 if page.locator("#p_break1").is_visible():
@@ -339,6 +356,16 @@ def main() -> None:
             pd.screenshot(path=str(OUT_DIR / "debrief_demo_desktop_top.png"))
             pd.click("#btn_toggle_p1_models")
             pd.click("#btn_toggle_p2_models")
+            deb_txt = pd.locator("#p_end").inner_text()
+            assert "Experiment 1" not in deb_txt and " N2" not in deb_txt
+            assert "looked equal in size on screen" not in deb_txt
+            assert "much closer to full 3D geometry" not in deb_txt
+            assert "People usually see partial depth in flat pictures" in deb_txt
+            p2_headers = [h.strip() for h in pd.locator("#box_p2_models thead th").all_inner_texts()]
+            assert len(p2_headers) == 6 and not any("4-dir" in h for h in p2_headers), f"Unexpected p2 headers: {p2_headers}"
+            pd.locator("#sec-what").screenshot(path=str(OUT_DIR / "debrief_changed_what.png"))
+            pd.locator("#sec-p1").screenshot(path=str(OUT_DIR / "debrief_changed_p1.png"))
+            pd.locator("#sec-ai").screenshot(path=str(OUT_DIR / "debrief_changed_ai.png"))
             pd.screenshot(path=str(OUT_DIR / "debrief_demo_desktop_full.png"), full_page=True)
             demo_state = pd.evaluate("""() => ({
                 p1Data: window.__v5.p1Data,
@@ -419,11 +446,13 @@ def main() -> None:
         canvas.paste(im, (x0, y0 + hdr))
         draw.rectangle([x0, y0 + hdr, x0 + pw, y0 + hdr + ph], outline=(203, 213, 225), width=2)
 
-    for dst in [
-        OUT_DIR / "survey_v5_composite.png",
-        ROOT / "cv8505_paper_repo" / "figures" / "fig_supp_survey_v5.png",
-        ROOT / "cv8505_project_website" / "img" / "figures" / "survey_v5_screens.png",
-    ]:
+    composite_targets = [OUT_DIR / "survey_v5_composite.png"]
+    if os.environ.get("UPDATE_SITE_AND_PAPER_COMPOSITE") == "1":
+        composite_targets.extend([
+            ROOT / "cv8505_paper_repo" / "figures" / "fig_supp_survey_v5.png",
+            ROOT / "cv8505_project_website" / "img" / "figures" / "survey_v5_screens.png",
+        ])
+    for dst in composite_targets:
         canvas.save(dst, optimize=True)
         print(f"  Saved {dst} ({dst.stat().st_size // 1024} KB)")
 

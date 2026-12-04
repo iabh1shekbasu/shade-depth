@@ -475,14 +475,7 @@
     const ai2 = m.bench.part2.passing_mean;
 
     if (Number.isFinite(m.p1.pct_on)) {
-      const gapOn = ai1.pct_of_truth_shadow_on - m.p1.pct_on;
-      if (gapOn > 10) {
-        out.push('With shadows on across the 4 corridors, the 6 depth models reached ' + rInt(ai1.pct_of_truth_shadow_on) + '% of truth (Thouless ' + fmtDec2(ai1.thouless_shadow_on) + '), much closer to full 3D geometry than your ' + rInt(m.p1.pct_on) + '% (Thouless ' + fmtDec2(m.p1.thouless_on) + ').');
-      } else if (Math.abs(gapOn) <= 10) {
-        out.push('With shadows on across the 4 corridors, your score (' + rInt(m.p1.pct_on) + '%, Thouless ' + fmtDec2(m.p1.thouless_on) + ') closely matched the 6-model average (' + rInt(ai1.pct_of_truth_shadow_on) + '%, Thouless ' + fmtDec2(ai1.thouless_shadow_on) + ').');
-      } else {
-        out.push('With shadows on across the 4 corridors, you saw even more depth (' + rInt(m.p1.pct_on) + '%) than the 6-model average (' + rInt(ai1.pct_of_truth_shadow_on) + '%).');
-      }
+      out.push('With shadows on across the 4 corridors, your score was ' + rInt(m.p1.pct_on) + '% of truth (Thouless ' + fmtDec2(m.p1.thouless_on) + ') and the 6-model average was ' + rInt(ai1.pct_of_truth_shadow_on) + '% of truth (Thouless ' + fmtDec2(ai1.thouless_shadow_on) + '). People usually see partial depth in flat pictures rather than full 3D distance scaling.');
     }
     if (Number.isFinite(m.p1.delta_pct)) {
       const aiBoost = ai1.pct_of_truth_shadow_on - ai1.pct_of_truth_shadow_off;
@@ -709,7 +702,6 @@
       return '<tr' + cls + '><td><b>' + esc(mod.label) + '</b><div class="m-blurb">' + esc(mod.blurb) + '</div></td>' +
         '<td>' + Math.round(mod.bump_share_4dir['0'] * 100) + '%</td>' +
         '<td>' + Math.round(mod.bump_share_4dir['180'] * 100) + '%</td>' +
-        '<td>' + fmtDeg(mod.phi0_4dir_deg) + '</td>' +
         '<td>' + Math.round(mod.camA_topbot_flip * 100) + '%</td>' +
         '<td>' + Math.round(mod.camB_frontback_flip * 100) + '%</td>' +
         '<td><span class="' + badge + '">' + Math.round(mod.sphere_frac * 100) + '%</span></td></tr>';
@@ -828,8 +820,8 @@
       '      <div class="sub-card-media"><img src="img_v5/' + esc(corridorsList[0] ? corridorsList[0].thumb_on : '') + '" alt="Example Part 1 corridor picture"></div>' +
       '      <h3>Part 1: Corridors size matching</h3>' +
       '      <ul>' +
-      '        <li>You resized the lower sphere until both spheres looked equal in size on screen.</li>' +
-      '        <li>You judged 4 path-traced corridors in two conditions: <b>shadow off</b> (identical scene and light, only the spheres&rsquo; cast shadows switched off, matching Experiment 1 N2) and <b>shadow on</b>.</li>' +
+      '        <li>You resized the lower sphere until both spheres looked the same size as objects in the scene.</li>' +
+      '        <li>You judged 4 path-traced corridors in two conditions: <b>shadow off</b> (the same scene and light, with only the shadows switched off) and <b>shadow on</b>.</li>' +
       '        <li>Three neutral-grey check trials confirmed the task controls were clear.</li>' +
       '      </ul>' +
       '    </div>' +
@@ -859,7 +851,7 @@
       '    </ul>' +
       '  </div>' +
       '  <h3>The 4 corridors: shadow off vs shadow on</h3>' +
-      '  <p class="muted">In <b>shadow off</b>, the room, camera, and light stay identical and only the spheres&rsquo; shadows are switched off (the same control as Experiment 1 N2). In <b>shadow on</b>, each sphere casts its physical contact shadow onto the floor.</p>' +
+      '  <p class="muted">In <b>shadow off</b>, it is the same scene and light, with only the shadows switched off. In <b>shadow on</b>, each sphere casts its physical contact shadow onto the floor.</p>' +
       corrStripHtml +
       '  <hr class="sec-div">' +
       '  <h2>Your Part 1 results</h2>' +
@@ -941,9 +933,9 @@
       '  <div class="toggle-wrap">' +
       '    <button type="button" class="toggle-btn" id="btn_toggle_p2_models" aria-expanded="false">Show each model (all ' + (aiP2 ? aiP2.n_total : 18) + ' models)</button>' +
       '    <div class="expand-box" id="box_p2_models" style="display:none">' +
-      '      <div class="table-scroll"><table class="mod-tbl"><thead><tr><th>Model</th><th>Bump @ 0&deg;</th><th>Bump @ 180&deg;</th><th>&phi;0 (4-dir)</th><th>Overhead flip</th><th>Angled flip</th><th>Sphere check</th></tr></thead><tbody>' +
+      '      <div class="table-scroll"><table class="mod-tbl"><thead><tr><th>Model</th><th>Bump @ 0&deg;</th><th>Bump @ 180&deg;</th><th>Overhead flip</th><th>Angled flip</th><th>Sphere check</th></tr></thead><tbody>' +
              p2PassRows +
-      '      <tr class="fail-sep"><td colspan="7">Failed sphere check (below 90%): these models do not reliably reconstruct a lit sphere as convex, so their relief signs are greyed out.</td></tr>' +
+      '      <tr class="fail-sep"><td colspan="6">Failed sphere check (below 90%): these models do not reliably reconstruct a lit sphere as convex, so their relief signs are greyed out.</td></tr>' +
              p2FailRows +
       '      </tbody></table></div>' +
       '    </div>' +

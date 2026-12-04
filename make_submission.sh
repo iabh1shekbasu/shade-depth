@@ -114,6 +114,9 @@ cp -a "${REPO_DIR}"/results/csv/*_final.csv "${STAGE}/results/csv/"
 
 # Explicitly exclude team prose update notes, any renumbering helper artifacts, caches, and build outputs
 rm -f "${STAGE}/docs/paper_update_notes.md" "${STAGE}/docs/renumber_inventory.md"
+if [[ "${LITE_MODE}" -eq 1 ]]; then
+  rm -rf "${STAGE}/docs/readme"
+fi
 rm -rf "${STAGE}/tools"
 find "${STAGE}" -name "__pycache__" -type d -exec rm -rf {} +
 find "${STAGE}" -name "*.pyc" -delete

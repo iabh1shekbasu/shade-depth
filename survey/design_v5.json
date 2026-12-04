@@ -1,0 +1,1216 @@
+{
+  "version": "shade-survey-v5",
+  "part1": {
+    "version": "corridors-size-task-v5",
+    "canvas": 768,
+    "R_GT": 1.901,
+    "R_GT_exact": 1.90088175,
+    "z_near_m": 3.2821,
+    "z_far_m": 6.239,
+    "default_px_per_mm": 3.7734,
+    "catch_fail_log_tol": 0.223144,
+    "catch_flag_min_fails": 2,
+    "n_practice": 2,
+    "n_main": 16,
+    "n_catch": 3,
+    "n_total": 21,
+    "corridors": [
+      {
+        "id": "01_oak_parquet_gallery",
+        "short": "01_oak",
+        "label": "Oak Parquet Gallery",
+        "desc": "Wood floor corridor with ceiling lights",
+        "thumb_off": "thumb_01_oak_shadow_off.jpg",
+        "thumb_on": "thumb_01_oak_shadow_on.jpg"
+      },
+      {
+        "id": "02_travertine_courtyard",
+        "short": "02_travertine",
+        "label": "Travertine Courtyard",
+        "desc": "Stone courtyard with sunlit columns",
+        "thumb_off": "thumb_02_travertine_shadow_off.jpg",
+        "thumb_on": "thumb_02_travertine_shadow_on.jpg"
+      },
+      {
+        "id": "04_polished_terrazzo_hall",
+        "short": "04_terrazzo",
+        "label": "Polished Terrazzo Hall",
+        "desc": "Bright hall with terrazzo floor",
+        "thumb_off": "thumb_04_terrazzo_shadow_off.jpg",
+        "thumb_on": "thumb_04_terrazzo_shadow_on.jpg"
+      },
+      {
+        "id": "05_industrial_concrete_loft",
+        "short": "05_concrete",
+        "label": "Industrial Concrete Loft",
+        "desc": "Matte concrete loft corridor",
+        "thumb_off": "thumb_05_concrete_shadow_off.jpg",
+        "thumb_on": "thumb_05_concrete_shadow_on.jpg"
+      }
+    ],
+    "practice": [
+      {
+        "trial_key": "practice|01_oak|shadow_off",
+        "corridor_id": "01_oak_parquet_gallery",
+        "corridor_short": "01_oak",
+        "corridor_label": "Oak Parquet Gallery",
+        "condition": "shadow_off",
+        "rep": 0,
+        "start_side_assigned": "above",
+        "bg": "bg_01_oak_shadow_off.jpg",
+        "sprite": "sp_01_oak_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "practice|05_concrete|shadow_on",
+        "corridor_id": "05_industrial_concrete_loft",
+        "corridor_short": "05_concrete",
+        "corridor_label": "Industrial Concrete Loft",
+        "condition": "shadow_on",
+        "rep": 0,
+        "start_side_assigned": "below",
+        "bg": "bg_05_concrete_shadow_on.jpg",
+        "sprite": "sp_05_concrete_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      }
+    ],
+    "conditions": [
+      {
+        "trial_key": "01_oak|shadow_off|r1",
+        "corridor_id": "01_oak_parquet_gallery",
+        "corridor_short": "01_oak",
+        "corridor_label": "Oak Parquet Gallery",
+        "condition": "shadow_off",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": "bg_01_oak_shadow_off.jpg",
+        "sprite": "sp_01_oak_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "01_oak|shadow_off|r2",
+        "corridor_id": "01_oak_parquet_gallery",
+        "corridor_short": "01_oak",
+        "corridor_label": "Oak Parquet Gallery",
+        "condition": "shadow_off",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": "bg_01_oak_shadow_off.jpg",
+        "sprite": "sp_01_oak_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "01_oak|shadow_on|r1",
+        "corridor_id": "01_oak_parquet_gallery",
+        "corridor_short": "01_oak",
+        "corridor_label": "Oak Parquet Gallery",
+        "condition": "shadow_on",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": "bg_01_oak_shadow_on.jpg",
+        "sprite": "sp_01_oak_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "01_oak|shadow_on|r2",
+        "corridor_id": "01_oak_parquet_gallery",
+        "corridor_short": "01_oak",
+        "corridor_label": "Oak Parquet Gallery",
+        "condition": "shadow_on",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": "bg_01_oak_shadow_on.jpg",
+        "sprite": "sp_01_oak_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "02_travertine|shadow_off|r1",
+        "corridor_id": "02_travertine_courtyard",
+        "corridor_short": "02_travertine",
+        "corridor_label": "Travertine Courtyard",
+        "condition": "shadow_off",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": "bg_02_travertine_shadow_off.jpg",
+        "sprite": "sp_02_travertine_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "02_travertine|shadow_off|r2",
+        "corridor_id": "02_travertine_courtyard",
+        "corridor_short": "02_travertine",
+        "corridor_label": "Travertine Courtyard",
+        "condition": "shadow_off",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": "bg_02_travertine_shadow_off.jpg",
+        "sprite": "sp_02_travertine_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "02_travertine|shadow_on|r1",
+        "corridor_id": "02_travertine_courtyard",
+        "corridor_short": "02_travertine",
+        "corridor_label": "Travertine Courtyard",
+        "condition": "shadow_on",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": "bg_02_travertine_shadow_on.jpg",
+        "sprite": "sp_02_travertine_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "02_travertine|shadow_on|r2",
+        "corridor_id": "02_travertine_courtyard",
+        "corridor_short": "02_travertine",
+        "corridor_label": "Travertine Courtyard",
+        "condition": "shadow_on",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": "bg_02_travertine_shadow_on.jpg",
+        "sprite": "sp_02_travertine_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "04_terrazzo|shadow_off|r1",
+        "corridor_id": "04_polished_terrazzo_hall",
+        "corridor_short": "04_terrazzo",
+        "corridor_label": "Polished Terrazzo Hall",
+        "condition": "shadow_off",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": "bg_04_terrazzo_shadow_off.jpg",
+        "sprite": "sp_04_terrazzo_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "04_terrazzo|shadow_off|r2",
+        "corridor_id": "04_polished_terrazzo_hall",
+        "corridor_short": "04_terrazzo",
+        "corridor_label": "Polished Terrazzo Hall",
+        "condition": "shadow_off",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": "bg_04_terrazzo_shadow_off.jpg",
+        "sprite": "sp_04_terrazzo_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "04_terrazzo|shadow_on|r1",
+        "corridor_id": "04_polished_terrazzo_hall",
+        "corridor_short": "04_terrazzo",
+        "corridor_label": "Polished Terrazzo Hall",
+        "condition": "shadow_on",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": "bg_04_terrazzo_shadow_on.jpg",
+        "sprite": "sp_04_terrazzo_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "04_terrazzo|shadow_on|r2",
+        "corridor_id": "04_polished_terrazzo_hall",
+        "corridor_short": "04_terrazzo",
+        "corridor_label": "Polished Terrazzo Hall",
+        "condition": "shadow_on",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": "bg_04_terrazzo_shadow_on.jpg",
+        "sprite": "sp_04_terrazzo_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "05_concrete|shadow_off|r1",
+        "corridor_id": "05_industrial_concrete_loft",
+        "corridor_short": "05_concrete",
+        "corridor_label": "Industrial Concrete Loft",
+        "condition": "shadow_off",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": "bg_05_concrete_shadow_off.jpg",
+        "sprite": "sp_05_concrete_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "05_concrete|shadow_off|r2",
+        "corridor_id": "05_industrial_concrete_loft",
+        "corridor_short": "05_concrete",
+        "corridor_label": "Industrial Concrete Loft",
+        "condition": "shadow_off",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": "bg_05_concrete_shadow_off.jpg",
+        "sprite": "sp_05_concrete_shadow_off.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "05_concrete|shadow_on|r1",
+        "corridor_id": "05_industrial_concrete_loft",
+        "corridor_short": "05_concrete",
+        "corridor_label": "Industrial Concrete Loft",
+        "condition": "shadow_on",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": "bg_05_concrete_shadow_on.jpg",
+        "sprite": "sp_05_concrete_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      },
+      {
+        "trial_key": "05_concrete|shadow_on|r2",
+        "corridor_id": "05_industrial_concrete_loft",
+        "corridor_short": "05_concrete",
+        "corridor_label": "Industrial Concrete Loft",
+        "condition": "shadow_on",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": "bg_05_concrete_shadow_on.jpg",
+        "sprite": "sp_05_concrete_shadow_on.png",
+        "draw_far_sprite": false,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0
+      }
+    ],
+    "catch": [
+      {
+        "trial_key": "catch|neutral_eq",
+        "corridor_id": "catch_neutral",
+        "corridor_short": "catch",
+        "corridor_label": "Neutral grey check (1.00x)",
+        "condition": "catch",
+        "rep": 1,
+        "start_side_assigned": "above",
+        "bg": null,
+        "sprite": "sp_catch_sphere.png",
+        "draw_far_sprite": true,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.0,
+        "catch_desc": "equal_neutral"
+      },
+      {
+        "trial_key": "catch|neutral_big",
+        "corridor_id": "catch_neutral",
+        "corridor_short": "catch",
+        "corridor_label": "Neutral grey check (upper 1.35x)",
+        "condition": "catch",
+        "rep": 2,
+        "start_side_assigned": "below",
+        "bg": null,
+        "sprite": "sp_catch_sphere.png",
+        "draw_far_sprite": true,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 1.35,
+        "catch_desc": "upper_35pct_bigger_neutral"
+      },
+      {
+        "trial_key": "catch|neutral_small",
+        "corridor_id": "catch_neutral",
+        "corridor_short": "catch",
+        "corridor_label": "Neutral grey check (upper 0.72x)",
+        "condition": "catch",
+        "rep": 3,
+        "start_side_assigned": "above",
+        "bg": null,
+        "sprite": "sp_catch_sphere.png",
+        "draw_far_sprite": true,
+        "anchor": [
+          69.5,
+          82.0
+        ],
+        "far": [
+          383.5,
+          431.5
+        ],
+        "near": [
+          383.5,
+          594.0
+        ],
+        "far_scale": 0.72,
+        "catch_desc": "upper_28pct_smaller_neutral"
+      }
+    ]
+  },
+  "part2": {
+    "version": "exp3-relief-part2-v5",
+    "n_practice": 2,
+    "n_main": 32,
+    "n_catch": 2,
+    "n_total": 36,
+    "catch_flag_min_fails": 2,
+    "examples": {
+      "bump": "V5_EX_bump_S09.jpg",
+      "dent": "V5_EX_dent_S28.jpg"
+    },
+    "practice": [
+      {
+        "trial_id": "V5P0",
+        "pair_id": "prac_0",
+        "subset": "practice",
+        "scene_id": "S08_sand_crater_L_dent",
+        "material": "sand",
+        "shape": "crater_L",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 180,
+        "true_polarity": "dent",
+        "is_practice": true,
+        "is_catch": false,
+        "file": "V5_PRAC_0_S08_sand_crater_L_dent_camB_oblique_az000.jpg"
+      },
+      {
+        "trial_id": "V5P1",
+        "pair_id": "prac_1",
+        "subset": "practice",
+        "scene_id": "S39_snow_crater_L_bump",
+        "material": "snow",
+        "shape": "crater_L",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 0,
+        "true_polarity": "bump",
+        "is_practice": true,
+        "is_catch": false,
+        "file": "V5_PRAC_1_S39_snow_crater_L_bump_camB_oblique_az000.jpg"
+      }
+    ],
+    "trials": [
+      {
+        "trial_id": "V5R000",
+        "pair_id": "S00_sand_footprint_L_dent__camA__az000",
+        "subset": "camA_topbot",
+        "scene_id": "S00_sand_footprint_L_dent",
+        "material": "sand",
+        "shape": "footprint_L",
+        "camera": "camA_nadir",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 180,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R000_S00_sand_footprint_L_dent_camA_nadir_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R001",
+        "pair_id": "S00_sand_footprint_L_dent__camA__az000",
+        "subset": "camA_topbot",
+        "scene_id": "S00_sand_footprint_L_dent",
+        "material": "sand",
+        "shape": "footprint_L",
+        "camera": "camA_nadir",
+        "az_deg": 0,
+        "rot_deg": 180,
+        "eff_light_az": 180,
+        "bright_dir_deg": 0,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R001_S00_sand_footprint_L_dent_camA_nadir_az000_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R002",
+        "pair_id": "S07_sand_crater_M_bump__camA__az180",
+        "subset": "camA_topbot",
+        "scene_id": "S07_sand_crater_M_bump",
+        "material": "sand",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 180,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R002_S07_sand_crater_M_bump_camA_nadir_az180_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R003",
+        "pair_id": "S07_sand_crater_M_bump__camA__az180",
+        "subset": "camA_topbot",
+        "scene_id": "S07_sand_crater_M_bump",
+        "material": "sand",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 180,
+        "rot_deg": 180,
+        "eff_light_az": 0,
+        "bright_dir_deg": 0,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R003_S07_sand_crater_M_bump_camA_nadir_az180_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R004",
+        "pair_id": "S10_plaster_footprint_L_dent__camA__az000",
+        "subset": "camA_topbot",
+        "scene_id": "S10_plaster_footprint_L_dent",
+        "material": "plaster",
+        "shape": "footprint_L",
+        "camera": "camA_nadir",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 180,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R004_S10_plaster_footprint_L_dent_camA_nadir_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R005",
+        "pair_id": "S10_plaster_footprint_L_dent__camA__az000",
+        "subset": "camA_topbot",
+        "scene_id": "S10_plaster_footprint_L_dent",
+        "material": "plaster",
+        "shape": "footprint_L",
+        "camera": "camA_nadir",
+        "az_deg": 0,
+        "rot_deg": 180,
+        "eff_light_az": 180,
+        "bright_dir_deg": 0,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R005_S10_plaster_footprint_L_dent_camA_nadir_az000_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R006",
+        "pair_id": "S17_plaster_crater_M_bump__camA__az180",
+        "subset": "camA_topbot",
+        "scene_id": "S17_plaster_crater_M_bump",
+        "material": "plaster",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 180,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R006_S17_plaster_crater_M_bump_camA_nadir_az180_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R007",
+        "pair_id": "S17_plaster_crater_M_bump__camA__az180",
+        "subset": "camA_topbot",
+        "scene_id": "S17_plaster_crater_M_bump",
+        "material": "plaster",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 180,
+        "rot_deg": 180,
+        "eff_light_az": 0,
+        "bright_dir_deg": 0,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R007_S17_plaster_crater_M_bump_camA_nadir_az180_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R008",
+        "pair_id": "S26_mud_crater_M_dent__camA__az180",
+        "subset": "camA_topbot",
+        "scene_id": "S26_mud_crater_M_dent",
+        "material": "mud",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 0,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R008_S26_mud_crater_M_dent_camA_nadir_az180_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R009",
+        "pair_id": "S26_mud_crater_M_dent__camA__az180",
+        "subset": "camA_topbot",
+        "scene_id": "S26_mud_crater_M_dent",
+        "material": "mud",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 180,
+        "rot_deg": 180,
+        "eff_light_az": 0,
+        "bright_dir_deg": 180,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R009_S26_mud_crater_M_dent_camA_nadir_az180_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R010",
+        "pair_id": "S31_snow_footprint_L_bump__camA__az000",
+        "subset": "camA_topbot",
+        "scene_id": "S31_snow_footprint_L_bump",
+        "material": "snow",
+        "shape": "footprint_L",
+        "camera": "camA_nadir",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 0,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R010_S31_snow_footprint_L_bump_camA_nadir_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R011",
+        "pair_id": "S31_snow_footprint_L_bump__camA__az000",
+        "subset": "camA_topbot",
+        "scene_id": "S31_snow_footprint_L_bump",
+        "material": "snow",
+        "shape": "footprint_L",
+        "camera": "camA_nadir",
+        "az_deg": 0,
+        "rot_deg": 180,
+        "eff_light_az": 180,
+        "bright_dir_deg": 180,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R011_S31_snow_footprint_L_bump_camA_nadir_az000_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R012",
+        "pair_id": "S03_sand_footprint_R_bump__camA__az090",
+        "subset": "camA_leftright",
+        "scene_id": "S03_sand_footprint_R_bump",
+        "material": "sand",
+        "shape": "footprint_R",
+        "camera": "camA_nadir",
+        "az_deg": 90,
+        "rot_deg": 0,
+        "eff_light_az": 90,
+        "bright_dir_deg": 90,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R012_S03_sand_footprint_R_bump_camA_nadir_az090_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R013",
+        "pair_id": "S03_sand_footprint_R_bump__camA__az090",
+        "subset": "camA_leftright",
+        "scene_id": "S03_sand_footprint_R_bump",
+        "material": "sand",
+        "shape": "footprint_R",
+        "camera": "camA_nadir",
+        "az_deg": 90,
+        "rot_deg": 180,
+        "eff_light_az": 270,
+        "bright_dir_deg": 270,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R013_S03_sand_footprint_R_bump_camA_nadir_az090_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R014",
+        "pair_id": "S16_plaster_crater_M_dent__camA__az090",
+        "subset": "camA_leftright",
+        "scene_id": "S16_plaster_crater_M_dent",
+        "material": "plaster",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 90,
+        "rot_deg": 0,
+        "eff_light_az": 90,
+        "bright_dir_deg": 270,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R014_S16_plaster_crater_M_dent_camA_nadir_az090_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R015",
+        "pair_id": "S16_plaster_crater_M_dent__camA__az090",
+        "subset": "camA_leftright",
+        "scene_id": "S16_plaster_crater_M_dent",
+        "material": "plaster",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 90,
+        "rot_deg": 180,
+        "eff_light_az": 270,
+        "bright_dir_deg": 90,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R015_S16_plaster_crater_M_dent_camA_nadir_az090_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R016",
+        "pair_id": "S21_mud_footprint_L_bump__camA__az090",
+        "subset": "camA_leftright",
+        "scene_id": "S21_mud_footprint_L_bump",
+        "material": "mud",
+        "shape": "footprint_L",
+        "camera": "camA_nadir",
+        "az_deg": 90,
+        "rot_deg": 0,
+        "eff_light_az": 90,
+        "bright_dir_deg": 90,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R016_S21_mud_footprint_L_bump_camA_nadir_az090_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R017",
+        "pair_id": "S21_mud_footprint_L_bump__camA__az090",
+        "subset": "camA_leftright",
+        "scene_id": "S21_mud_footprint_L_bump",
+        "material": "mud",
+        "shape": "footprint_L",
+        "camera": "camA_nadir",
+        "az_deg": 90,
+        "rot_deg": 180,
+        "eff_light_az": 270,
+        "bright_dir_deg": 270,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R017_S21_mud_footprint_L_bump_camA_nadir_az090_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R018",
+        "pair_id": "S36_snow_crater_M_dent__camA__az090",
+        "subset": "camA_leftright",
+        "scene_id": "S36_snow_crater_M_dent",
+        "material": "snow",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 90,
+        "rot_deg": 0,
+        "eff_light_az": 90,
+        "bright_dir_deg": 270,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R018_S36_snow_crater_M_dent_camA_nadir_az090_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R019",
+        "pair_id": "S36_snow_crater_M_dent__camA__az090",
+        "subset": "camA_leftright",
+        "scene_id": "S36_snow_crater_M_dent",
+        "material": "snow",
+        "shape": "crater_M",
+        "camera": "camA_nadir",
+        "az_deg": 90,
+        "rot_deg": 180,
+        "eff_light_az": 270,
+        "bright_dir_deg": 90,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R019_S36_snow_crater_M_dent_camA_nadir_az090_rot180.jpg"
+      },
+      {
+        "trial_id": "V5R020",
+        "pair_id": "S06_sand_crater_M_dent__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S06_sand_crater_M_dent",
+        "material": "sand",
+        "shape": "crater_M",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 180,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R020_S06_sand_crater_M_dent_camB_oblique_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R021",
+        "pair_id": "S06_sand_crater_M_dent__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S06_sand_crater_M_dent",
+        "material": "sand",
+        "shape": "crater_M",
+        "camera": "camB_oblique",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 0,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R021_S06_sand_crater_M_dent_camB_oblique_az180_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R022",
+        "pair_id": "S01_sand_footprint_L_bump__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S01_sand_footprint_L_bump",
+        "material": "sand",
+        "shape": "footprint_L",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 0,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R022_S01_sand_footprint_L_bump_camB_oblique_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R023",
+        "pair_id": "S01_sand_footprint_L_bump__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S01_sand_footprint_L_bump",
+        "material": "sand",
+        "shape": "footprint_L",
+        "camera": "camB_oblique",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 180,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R023_S01_sand_footprint_L_bump_camB_oblique_az180_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R024",
+        "pair_id": "S12_plaster_footprint_R_dent__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S12_plaster_footprint_R_dent",
+        "material": "plaster",
+        "shape": "footprint_R",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 180,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R024_S12_plaster_footprint_R_dent_camB_oblique_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R025",
+        "pair_id": "S12_plaster_footprint_R_dent__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S12_plaster_footprint_R_dent",
+        "material": "plaster",
+        "shape": "footprint_R",
+        "camera": "camB_oblique",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 0,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R025_S12_plaster_footprint_R_dent_camB_oblique_az180_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R026",
+        "pair_id": "S19_plaster_crater_L_bump__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S19_plaster_crater_L_bump",
+        "material": "plaster",
+        "shape": "crater_L",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 0,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R026_S19_plaster_crater_L_bump_camB_oblique_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R027",
+        "pair_id": "S19_plaster_crater_L_bump__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S19_plaster_crater_L_bump",
+        "material": "plaster",
+        "shape": "crater_L",
+        "camera": "camB_oblique",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 180,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R027_S19_plaster_crater_L_bump_camB_oblique_az180_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R028",
+        "pair_id": "S20_mud_footprint_L_dent__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S20_mud_footprint_L_dent",
+        "material": "mud",
+        "shape": "footprint_L",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 180,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R028_S20_mud_footprint_L_dent_camB_oblique_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R029",
+        "pair_id": "S20_mud_footprint_L_dent__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S20_mud_footprint_L_dent",
+        "material": "mud",
+        "shape": "footprint_L",
+        "camera": "camB_oblique",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 0,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R029_S20_mud_footprint_L_dent_camB_oblique_az180_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R030",
+        "pair_id": "S37_snow_crater_M_bump__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S37_snow_crater_M_bump",
+        "material": "snow",
+        "shape": "crater_M",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 0,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R030_S37_snow_crater_M_bump_camB_oblique_az000_rot000.jpg"
+      },
+      {
+        "trial_id": "V5R031",
+        "pair_id": "S37_snow_crater_M_bump__camB__upright_fb",
+        "subset": "camB_frontback",
+        "scene_id": "S37_snow_crater_M_bump",
+        "material": "snow",
+        "shape": "crater_M",
+        "camera": "camB_oblique",
+        "az_deg": 180,
+        "rot_deg": 0,
+        "eff_light_az": 180,
+        "bright_dir_deg": 180,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": false,
+        "file": "V5R031_S37_snow_crater_M_bump_camB_oblique_az180_rot000.jpg"
+      }
+    ],
+    "catch": [
+      {
+        "trial_id": "V5C0",
+        "pair_id": "catch_0",
+        "subset": "catch",
+        "scene_id": "S18_plaster_crater_L_dent",
+        "material": "plaster",
+        "shape": "crater_L",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 180,
+        "true_polarity": "dent",
+        "is_practice": false,
+        "is_catch": true,
+        "file": "V5_CATCH_0_S18_plaster_crater_L_dent_camB_oblique_az000.jpg"
+      },
+      {
+        "trial_id": "V5C1",
+        "pair_id": "catch_1",
+        "subset": "catch",
+        "scene_id": "S29_mud_crater_L_bump",
+        "material": "mud",
+        "shape": "crater_L",
+        "camera": "camB_oblique",
+        "az_deg": 0,
+        "rot_deg": 0,
+        "eff_light_az": 0,
+        "bright_dir_deg": 0,
+        "true_polarity": "bump",
+        "is_practice": false,
+        "is_catch": true,
+        "file": "V5_CATCH_1_S29_mud_crater_L_bump_camB_oblique_az000.jpg"
+      }
+    ]
+  }
+}

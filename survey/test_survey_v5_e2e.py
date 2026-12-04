@@ -450,8 +450,8 @@ def main() -> None:
     composite_targets = [OUT_DIR / "survey_v5_composite.png"]
     if os.environ.get("UPDATE_SITE_AND_PAPER_COMPOSITE") == "1":
         composite_targets.extend([
-            ROOT / "cv8505_paper_repo" / "figures" / "fig_supp_survey_v5.png",
-            ROOT / "cv8505_project_website" / "img" / "figures" / "survey_v5_screens.png",
+            ROOT / "cv8505_paper_repo" / "figures" / "fig_supp_survey.png",
+            ROOT / "cv8505_project_website" / "img" / "figures" / "survey_screens.png",
         ])
     for dst in composite_targets:
         canvas.save(dst, optimize=True)

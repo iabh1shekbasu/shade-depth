@@ -433,11 +433,11 @@ A matched online human study ([live study](https://incandescent-hotteok-387c0c.n
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/readme/survey_v5_part1.png" alt="Human study Part 1 desktop interface showing a corridor trial with two spheres and Smaller, Bigger, and Confirm controls" width="100%">
+      <img src="docs/readme/survey_part1.png" alt="Human study Part 1 desktop interface showing a corridor trial with two spheres and Smaller, Bigger, and Confirm controls" width="100%">
       <br><sub><b>Part 1:</b> Corridor size matching (shadow off vs. shadow on)</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/readme/survey_v5_part2.png" alt="Human study Part 2 desktop interface showing a 3D sand relief trial with Bump and Dent response buttons" width="100%">
+      <img src="docs/readme/survey_part2.png" alt="Human study Part 2 desktop interface showing a 3D sand relief trial with Bump and Dent response buttons" width="100%">
       <br><sub><b>Part 2:</b> 3D footprints and craters (overhead and upright angled)</sub>
     </td>
   </tr>

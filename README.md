@@ -531,7 +531,7 @@ Further documentation: [`docs/EXPERIMENT_NUMBERING.md`](docs/EXPERIMENT_NUMBERIN
 
 ---
 
-## Metric Grounding, Citation, License, and Acknowledgements
+## Metric Grounding, License, and Acknowledgements
 
 ### Metric Grounding
 
@@ -542,18 +542,6 @@ Every primary metric follows published psychophysical and monocular-depth conven
 - **Light-from-above 24-direction sweep and bump share (Exp. 3):** Ramachandran (1988, [doi:10.1038/331163a0](https://doi.org/10.1038/331163a0)); Howard, Bergstrom & Ohmi (1990, [doi:10.1068/p190523](https://doi.org/10.1068/p190523)); Sun & Perona (1998, [doi:10.1038/630](https://doi.org/10.1038/630)); Barnett-Cowan, Ernst & Bulthoff (2018, [doi:10.1038/s41598-018-33625-2](https://doi.org/10.1038/s41598-018-33625-2)).
 - **Moving cast shadows and illusory ball motion (Exps. 4 and 5):** Kersten, Knill, Mamassian & Bulthoff (1996, [doi:10.1038/379031a0](https://doi.org/10.1038/379031a0)); Kersten, Mamassian & Knill (1997, [doi:10.1068/p260171](https://doi.org/10.1068/p260171)).
 - **Scale-and-shift depth alignment and cue probing (Exps. 1 to 5):** Ranftl et al. (2022, [doi:10.1109/TPAMI.2020.3019967](https://doi.org/10.1109/TPAMI.2020.3019967)); van Dijk & de Croon (2019, [doi:10.1109/ICCV.2019.00227](https://doi.org/10.1109/ICCV.2019.00227)); Danier et al. (2025, [doi:10.1109/CVPR52734.2025.01867](https://doi.org/10.1109/CVPR52734.2025.01867)); Xiao et al. (2010, [doi:10.1109/CVPR.2010.5539970](https://doi.org/10.1109/CVPR.2010.5539970)).
-
-### Citation
-
-```bibtex
-@misc{kharlamova2026shade,
-  title        = {3D Physics or 2D Shortcuts? Probing Human Perceptual Priors in Monocular Depth, Video Depth, and Surface Normal Models},
-  author       = {Kharlamova, Arina and Hu, Guoran and Basu, Abhishek},
-  year         = {2026},
-  howpublished = {CV8508 Course Project, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)},
-  url          = {https://github.com/iabh1shekbasu/shade-depth}
-}
-```
 
 ### License
 

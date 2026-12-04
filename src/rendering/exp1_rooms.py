@@ -1,8 +1,8 @@
-"""Experiment 1 Cycles renderer: 12 architectural rooms x 10 lighting conditions (H1).
+"""Experiment 1 Cycles renderer: 12 architectural rooms x 9 natural lighting conditions (H1).
 
 Ported directly from the evaluated stimulus generator (``exp1b_lighting/render_exp1b.py``) so
 re-rendering produces the exact lighting, fixed-ray pose geometry, physical 16-panel N1 lightbox,
-N2 pixel-matched ball compositing, and L bright floor patch control used for ``results/exp1_cast_shadow_lighting.json``.
+and N2 pixel-matched ball compositing used for ``results/exp1_cast_shadows_final.json``.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ BASE_YBS = [242.0, 260.0, 278.0, 296.0, 314.0]
 ALPHAS = [1.00, 0.90, 0.81, 0.72, 0.64]  # j=0 resting contact; j=1..4 floating
 
 CORE_CONDS = ("S1", "N1", "N2", "S2a", "S2b", "S2c")
-EXTRA_CONDS = ("S3_hard", "S3_med", "S3_soft", "L")
+EXTRA_CONDS = ("S3_hard", "S3_med", "S3_soft")
 ALL_CONDS = CORE_CONDS + EXTRA_CONDS
 
 
@@ -100,7 +100,7 @@ def get_light_specs(preset: dict, cond: str) -> dict:
     az0 = float(preset["sun_azim"])
     amb0 = float(preset["ambient"])
 
-    if cond in ("S1", "N2", "L"):
+    if cond in ("S1", "N2"):
         l0 = sun_vec_from_elev_azim(el0, az0, ly_scale=0.25)
         return dict(
             mode="suns",
@@ -357,28 +357,14 @@ def render_room(
     ball.pass_index = 1
     ball.data.materials.append(CPL.mat_sphere_pbr("BallPBR", color=preset["ball_color"], rough=0.32, metallic=0.04))
 
-    bpy.ops.mesh.primitive_plane_add(size=2.0, location=(0, 5, -10))
-    patch_light = bpy.context.active_object
-    patch_light.name = "WhiteBlobPatch"
-    patch_light.pass_index = 0
-    patch_light.visible_shadow = False
-    patch_light.data.materials.append(CPL.mat_soft_floor_patch("WhiteBlobMat", is_light=True, strength=0.68))
-
     def hide_all() -> None:
         ball.hide_render = True
-        patch_light.hide_render = True
 
     def place_ball(p_ball: np.ndarray, rad: float, cast_shadow: bool) -> None:
         ball.hide_render = False
         ball.location = Vector((float(p_ball[0]), float(p_ball[1]), float(p_ball[2])))
         ball.scale = Vector((rad, rad, rad))
         ball.visible_shadow = cast_shadow
-
-    def place_patch(sx: float, sy: float, r_minor: float, r_major: float, yaw: float) -> None:
-        patch_light.hide_render = False
-        patch_light.location = Vector((float(sx), float(sy), 0.003))
-        patch_light.rotation_euler = Euler((0.0, 0.0, float(yaw)), "XYZ")
-        patch_light.scale = Vector((r_major * 1.35, r_minor * 1.35, 1.0))
 
     poses = {}
     gt_ball_z = np.zeros((NE, ND), dtype=np.float32)
@@ -401,7 +387,6 @@ def render_room(
     bg_group = {
         "S1": "S1",
         "N2": "S1",
-        "L": "S1",
         "S3_hard": "S1",
         "S3_med": "S1",
         "S3_soft": "S1",
@@ -448,10 +433,6 @@ def render_room(
 
             if cond == "N2":
                 place_ball(p_ball, rad, cast_shadow=False)
-            elif cond == "L":
-                place_ball(p_ball, rad, cast_shadow=False)
-                s1_sh = shadow_floor_masks_for_cond(cb, width, height, p_ball, rad, get_light_specs(preset, "S1"))[0]
-                place_patch(s1_sh["S_xyz"][0], s1_sh["S_xyz"][1], rad, rad * s1_sh["stretch"], s1_sh["yaw"])
             else:
                 place_ball(p_ball, rad, cast_shadow=True)
 

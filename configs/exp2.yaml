@@ -1,13 +1,13 @@
 # Experiment 2: Calibrated corridor size scaling (H1)
 experiment: exp2
-name: exp2_corridors_and_ladder
+name: exp2_corridors
 hypothesis: H1
 seed: 42
 
 paths:
   data_root: "${DATA_ROOT:-data/exp2}"
   output_root: "${OUT_ROOT:-outputs/exp2}"
-  results_json: "results/exp2_corridors_and_ladder.json"
+  results_json: "results/exp2_corridors_final.json"
   survey_dir: "survey"
 
 rendering:
@@ -21,16 +21,10 @@ rendering:
   camera_loc: [0.0, 0.0, 1.45]
   camera_look_at: [0.0, 6.0, 0.45]
   n_corridors: 4
+  conditions:
+    - shadow_off
+    - shadow_on
   ground_truth_depth_ratio_corridors: 1.901
-  ground_truth_depth_ratio_ladder: 1.902
-  ladder_stages:
-    - blank
-    - scrambled
-    - ponzo
-    - wire
-    - clay
-    - pbr
-  n_ladder_stimuli: 30
 
 corridor_models:
   - depthpro
@@ -39,12 +33,6 @@ corridor_models:
   - zoedepth
   - da3_large
   - da3mono_large
-
-ladder_models:
-  - depthpro
-  - moge2
-  - metric3d_vitl
-  - zoedepth
 
 stats:
   n_bootstrap: 10000

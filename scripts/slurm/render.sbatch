@@ -28,7 +28,6 @@ case "${EXP}" in
   exp2) "${BLENDER_PYTHON}" -m src.rendering.exp2_corridors --config "${REPO_DIR}/configs/exp2.yaml" --out "${DATA_ROOT}/exp2" --threads "${THREADS}" ;;
   exp3) "${BLENDER_PYTHON}" -m src.rendering.exp3_footprints --config "${REPO_DIR}/configs/exp3.yaml" --out "${DATA_ROOT}/exp3/footprints" --threads "${THREADS}" ;;
   exp4)
-    "${BLENDER_PYTHON}" -m src.rendering.exp4_moving_light --config "${REPO_DIR}/configs/exp4.yaml" --out "${DATA_ROOT}/exp4/pure" --mode pure_moving_shadow --threads "${THREADS}"
     "${BLENDER_PYTHON}" -m src.rendering.exp4_moving_light --config "${REPO_DIR}/configs/exp4.yaml" --out "${DATA_ROOT}/exp4/orbit" --mode orbiting_sun --threads "${THREADS}"
     ;;
   exp5) "${BLENDER_PYTHON}" -m src.rendering.exp5_worlds --config "${REPO_DIR}/configs/exp5.yaml" --out "${DATA_ROOT}/exp5" --threads "${THREADS}" ;;

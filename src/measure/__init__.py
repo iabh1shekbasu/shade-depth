@@ -29,9 +29,11 @@ from src.measure.exp4_metrics import (
 )
 from src.measure.exp3_metrics import (
     NORMAL_XY_SIGNS,
+    compute_bump_share_by_bright_dir,
     compute_flip180_rate,
     compute_projective_detrended_map,
     compute_shift180_deg,
+    compute_upright_front_vs_back_flip,
     depth_relief_curvature,
     evaluate_sphere_sanity_check,
     fit_cosine_tuning,
@@ -46,10 +48,11 @@ from src.measure.exp3_metrics import (
     wrap180,
 )
 from src.measure.exp2_metrics import (
+    brunswik_ratio,
     corridor_depth_ratio,
-    ladder_geometric_pct,
     measure_corridor_pair,
     shadow_log_multiplier,
+    thouless_ratio,
 )
 
 __all__ = [
@@ -73,9 +76,11 @@ __all__ = [
     "measure_exp4_frame",
     "signed_false_motion_over_gain",
     "NORMAL_XY_SIGNS",
+    "compute_bump_share_by_bright_dir",
     "compute_flip180_rate",
     "compute_projective_detrended_map",
     "compute_shift180_deg",
+    "compute_upright_front_vs_back_flip",
     "depth_relief_curvature",
     "evaluate_sphere_sanity_check",
     "fit_cosine_tuning",
@@ -88,8 +93,9 @@ __all__ = [
     "score_sphere_normal",
     "to_aligned_relief_depth",
     "wrap180",
+    "brunswik_ratio",
     "corridor_depth_ratio",
-    "ladder_geometric_pct",
     "measure_corridor_pair",
     "shadow_log_multiplier",
+    "thouless_ratio",
 ]

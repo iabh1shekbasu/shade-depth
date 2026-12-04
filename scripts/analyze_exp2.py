@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyze Experiment 2 corridor predictions to produce ``results/exp2_corridors_and_ladder.json``."""
+"""Analyze Experiment 2 corridor predictions (shadow off vs shadow on, Brunswik and Thouless ratios)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from src.measure.exp2_metrics import measure_corridor_pair
+from src.measure.exp2_metrics import brunswik_ratio, measure_corridor_pair, thouless_ratio
 from src.models.registry import MODEL_SPECS
 
 
@@ -23,6 +23,7 @@ def _analyze_archive_corridors(stim_dir: Path, preds_dir: Path, model_keys: list
     """Analyze 4-corridor subdirectories (``<corridor>/meta.json`` + ``gt_and_masks.npz``)."""
     scenes = sorted(p for p in stim_dir.iterdir() if p.is_dir() and (p / "gt_and_masks.npz").exists())
     r_gt_vals = [float(json.loads((s / "meta.json").read_text(encoding="utf-8"))["R_GT_emmert"]) for s in scenes]
+    r_gt = float(np.mean(r_gt_vals)) if r_gt_vals else 1.901
     corridors_out: list[dict[str, Any]] = []
     for mkey in model_keys:
         spec = MODEL_SPECS[mkey]
@@ -30,27 +31,33 @@ def _analyze_archive_corridors(stim_dir: Path, preds_dir: Path, model_keys: list
         if not npz_p.exists():
             continue
         zp = np.load(npz_p)
-        r_no_list, r_sh_list = [], []
+        r_off_list, r_on_list = [], []
         for sdir in scenes:
-            k_no, k_sh = f"{sdir.name}__noshadow", f"{sdir.name}__shadow"
-            if k_no not in zp.files or k_sh not in zp.files:
+            k_off, k_on = f"{sdir.name}__noshadow", f"{sdir.name}__shadow"
+            if k_off not in zp.files or k_on not in zp.files:
                 continue
             gt = np.load(sdir / "gt_and_masks.npz")
             gt_z = gt["gt_z_empty"] if "gt_z_empty" in gt.files else gt["gt_z"]
             pair = measure_corridor_pair(
-                zp[k_no], zp[k_sh], gt["mask_near"] > 0, gt["mask_far"] > 0, spec.raw_output_type, gt_z_empty=gt_z
+                zp[k_off], zp[k_on], gt["mask_near"] > 0, gt["mask_far"] > 0, spec.raw_output_type, gt_z_empty=gt_z, r_gt=r_gt
             )
-            r_no_list.append(pair["R_noshadow"])
-            r_sh_list.append(pair["R_shadow"])
+            r_off_list.append(pair["R_shadow_off"])
+            r_on_list.append(pair["R_shadow_on"])
         mode = "raw_metric" if spec.raw_output_type == "metric_depth" else "bg_aligned_relative"
+        r_off = float(np.nanmean(r_off_list)) if r_off_list else float("nan")
+        r_on = float(np.nanmean(r_on_list)) if r_on_list else float("nan")
         corridors_out.append({
             "model": mkey,
             "label": spec.label,
             "mode": mode,
-            "float_R": round(float(np.nanmean(r_no_list)), 4) if r_no_list else None,
-            "shadow_R": round(float(np.nanmean(r_sh_list)), 4) if r_sh_list else None,
+            "shadow_off_R": round(r_off, 4) if np.isfinite(r_off) else None,
+            "shadow_on_R": round(r_on, 4) if np.isfinite(r_on) else None,
+            "pct_of_truth_shadow_off": round(brunswik_ratio(r_off, r_gt) * 100.0, 2) if np.isfinite(r_off) else None,
+            "pct_of_truth_shadow_on": round(brunswik_ratio(r_on, r_gt) * 100.0, 2) if np.isfinite(r_on) else None,
+            "thouless_shadow_off": round(thouless_ratio(r_off, r_gt), 4) if np.isfinite(r_off) else None,
+            "thouless_shadow_on": round(thouless_ratio(r_on, r_gt), 4) if np.isfinite(r_on) else None,
         })
-    return corridors_out, (round(float(np.mean(r_gt_vals)), 3) if r_gt_vals else 1.901)
+    return corridors_out, round(r_gt, 4)
 
 
 def main() -> None:
@@ -58,7 +65,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze Experiment 2 corridor predictions into canonical JSON.")
     parser.add_argument("--stim-dir", required=True, help="Experiment 2 stimulus directory.")
     parser.add_argument("--preds-dir", required=True, help="Predictions directory produced by scripts/infer.py.")
-    parser.add_argument("--out", required=True, help="Output JSON path (same schema as results/exp2_corridors_and_ladder.json).")
+    parser.add_argument("--out", required=True, help="Output JSON path (same schema as results/exp2_corridors_final.json).")
     parser.add_argument("--models", default="all", help="'all' or comma-separated model keys.")
     args = parser.parse_args()
 
@@ -82,11 +89,11 @@ def main() -> None:
             meta = json.loads(mp.read_text(encoding="utf-8"))
             stem = mp.name[: -len("_meta.json")]
             cidx = int(meta.get("corridor_idx", 0))
-            tag = "shadow" if meta.get("contact_shadow", True) else "noshadow"
+            tag = "shadow_on" if meta.get("contact_shadow", True) else "shadow_off"
             by_corr.setdefault(cidx, {})[tag] = (stem, meta)
             if "r_gt" in meta:
                 r_gt_vals.append(float(meta["r_gt"]))
-
+        r_gt = round(float(np.mean(r_gt_vals)), 4) if r_gt_vals else 1.901
         corridors_out = []
         for mkey in keys:
             spec = MODEL_SPECS[mkey]
@@ -94,51 +101,52 @@ def main() -> None:
             if not npz_p.exists():
                 continue
             zp = np.load(npz_p)
-            r_no_list, r_sh_list = [], []
+            r_off_list, r_on_list = [], []
             for cidx in sorted(by_corr):
                 entry = by_corr[cidx]
-                if "noshadow" in entry and "shadow" in entry:
-                    s_no, _ = entry["noshadow"]
-                    s_sh, _ = entry["shadow"]
-                    if s_no in zp.files and s_sh in zp.files:
-                        gt = np.load(stim_dir / f"{s_sh}_gt_depth.npy")
-                        masks = np.load(stim_dir / f"{s_sh}_masks.npz")
+                if "shadow_off" in entry and "shadow_on" in entry:
+                    s_off, _ = entry["shadow_off"]
+                    s_on, _ = entry["shadow_on"]
+                    if s_off in zp.files and s_on in zp.files:
+                        gt = np.load(stim_dir / f"{s_on}_gt_depth.npy")
+                        masks = np.load(stim_dir / f"{s_on}_masks.npz")
                         pair = measure_corridor_pair(
-                            zp[s_no], zp[s_sh], masks["near"], masks["far"], spec.raw_output_type, gt_z_empty=gt
+                            zp[s_off], zp[s_on], masks["near"], masks["far"], spec.raw_output_type, gt_z_empty=gt, r_gt=r_gt
                         )
-                        r_no_list.append(pair["R_noshadow"])
-                        r_sh_list.append(pair["R_shadow"])
-                elif "shadow" in entry:
-                    s_sh, _ = entry["shadow"]
-                    if s_sh in zp.files:
-                        gt = np.load(stim_dir / f"{s_sh}_gt_depth.npy")
-                        masks = np.load(stim_dir / f"{s_sh}_masks.npz")
+                        r_off_list.append(pair["R_shadow_off"])
+                        r_on_list.append(pair["R_shadow_on"])
+                elif "shadow_on" in entry:
+                    s_on, _ = entry["shadow_on"]
+                    if s_on in zp.files:
+                        gt = np.load(stim_dir / f"{s_on}_gt_depth.npy")
+                        masks = np.load(stim_dir / f"{s_on}_masks.npz")
                         pair = measure_corridor_pair(
-                            zp[s_sh], zp[s_sh], masks["near"], masks["far"], spec.raw_output_type, gt_z_empty=gt
+                            zp[s_on], zp[s_on], masks["near"], masks["far"], spec.raw_output_type, gt_z_empty=gt, r_gt=r_gt
                         )
-                        r_sh_list.append(pair["R_shadow"])
+                        r_on_list.append(pair["R_shadow_on"])
             mode = "raw_metric" if spec.raw_output_type == "metric_depth" else "bg_aligned_relative"
+            r_off = float(np.nanmean(r_off_list)) if r_off_list else float("nan")
+            r_on = float(np.nanmean(r_on_list)) if r_on_list else float("nan")
             corridors_out.append({
                 "model": mkey,
                 "label": spec.label,
                 "mode": mode,
-                "float_R": round(float(np.nanmean(r_no_list)), 4) if r_no_list else None,
-                "shadow_R": round(float(np.nanmean(r_sh_list)), 4) if r_sh_list else None,
+                "shadow_off_R": round(r_off, 4) if np.isfinite(r_off) else None,
+                "shadow_on_R": round(r_on, 4) if np.isfinite(r_on) else None,
+                "pct_of_truth_shadow_off": round(brunswik_ratio(r_off, r_gt) * 100.0, 2) if np.isfinite(r_off) else None,
+                "pct_of_truth_shadow_on": round(brunswik_ratio(r_on, r_gt) * 100.0, 2) if np.isfinite(r_on) else None,
+                "thouless_shadow_off": round(thouless_ratio(r_off, r_gt), 4) if np.isfinite(r_off) else None,
+                "thouless_shadow_on": round(thouless_ratio(r_on, r_gt), 4) if np.isfinite(r_on) else None,
             })
-        r_gt = round(float(np.mean(r_gt_vals)), 3) if r_gt_vals else 1.901
         n_corr = len(by_corr)
 
     out_obj = {
-        "experiment": "exp2_corridors_and_ladder",
-        "R_GT_corridors": r_gt,
-        "R_GT_ladder": 1.902,
+        "experiment": "exp2_corridors",
+        "hypothesis": "H1",
+        "n_corridors": n_corr,
+        "conditions": ["shadow_off", "shadow_on"],
+        "R_GT": r_gt,
         "corridors": corridors_out,
-        "ladder_pct": {},
-        "human_study": {
-            "survey": "Survey v4",
-            "url": "https://incandescent-hotteok-387c0c.netlify.app",
-            "status": "Data collection under way (target N >= 20)",
-        },
     }
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)

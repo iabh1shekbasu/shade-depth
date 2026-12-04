@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Analyze Experiment 1 predictions to produce ``results/exp1_cast_shadow_lighting.json``.
+"""Analyze Experiment 1 predictions to produce ``results/exp1_cast_shadows_final.json``.
 
 Supports both:
   1. Clean repo renders (`src/rendering/exp1_rooms.py` + `scripts/infer.py`), and
-  2. Full 12-room x 10-condition room subdirectories (`<room>/meta.json`, `masks.npz`, `<model>/<room>.npz`).
+  2. Full 12-room x 9-condition room subdirectories (`<room>/meta.json`, `masks.npz`, `<model>/<room>.npz`).
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from src.measure.exp1_metrics import ball_depth_readout, fit_2pred_shadow, fit_w
 from src.models.registry import MODEL_SPECS
 from src.stats.bootstrap import bootstrap_ci
 
-_ALL_CONDS = ("S1", "N1", "N2", "S2a", "S2b", "S2c", "S3_hard", "S3_med", "S3_soft", "L")
+_ALL_CONDS = ("S1", "N1", "N2", "S2a", "S2b", "S2c", "S3_hard", "S3_med", "S3_soft")
 
 
 def _r4(val: float) -> float | None:
@@ -35,7 +35,7 @@ def _r4(val: float) -> float | None:
 
 
 def _analyze_room_grid_archive(stim_dir: Path, preds_dir: Path, model_keys: list[str]) -> dict[str, Any]:
-    """Analyze full 12-room x 5x5 pose x 10-condition predictions (exact archive protocol)."""
+    """Analyze full 12-room x 5x5 pose x 9-condition predictions (exact archive protocol)."""
     rooms = sorted(d for d in stim_dir.iterdir() if d.is_dir() and (d / "meta.json").exists() and (d / "masks.npz").exists())
     models_out: list[dict[str, Any]] = []
     seen_conds: set[str] = set()
@@ -169,7 +169,6 @@ def _analyze_room_grid_archive(stim_dir: Path, preds_dir: Path, model_keys: list
             "s2a": _cond_mean("S2a"),
             "s2b": _cond_mean("S2b"),
             "s2c": _cond_mean("S2c"),
-            "L_bright": _cond_mean("L"),
             "s3_hard": _cond_mean("S3_hard"),
             "s3_med": _cond_mean("S3_med"),
             "s3_soft": _cond_mean("S3_soft"),
@@ -177,10 +176,10 @@ def _analyze_room_grid_archive(stim_dir: Path, preds_dir: Path, model_keys: list
 
     models_out.sort(key=lambda r: -(r["s1_vs_n2"] if r["s1_vs_n2"] is not None else -999.0))
     return {
-        "experiment": "exp1_cast_shadow_lighting",
+        "experiment": "exp1_cast_shadows",
         "hypothesis": "H1",
         "n_rooms": len(rooms),
-        "n_conditions": len(seen_conds) or 10,
+        "n_conditions": len(seen_conds) or 9,
         "models": models_out,
     }
 
@@ -248,14 +247,13 @@ def _analyze_flat_renders(stim_dir: Path, preds_dir: Path, model_keys: list[str]
             "s2a": None,
             "s2b": None,
             "s2c": None,
-            "L_bright": None,
             "s3_hard": None,
             "s3_med": None,
             "s3_soft": None,
         })
 
     return {
-        "experiment": "exp1_cast_shadow_lighting",
+        "experiment": "exp1_cast_shadows",
         "hypothesis": "H1",
         "n_rooms": len(room_ids),
         "n_conditions": len(conds),
@@ -268,7 +266,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze Experiment 1 predictions into canonical results JSON.")
     parser.add_argument("--stim-dir", required=True, help="Experiment 1 stimulus directory.")
     parser.add_argument("--preds-dir", required=True, help="Directory of per-model .npz predictions.")
-    parser.add_argument("--out", required=True, help="Output JSON path (same schema as results/exp1_cast_shadow_lighting.json).")
+    parser.add_argument("--out", required=True, help="Output JSON path (same schema as results/exp1_cast_shadows_final.json).")
     parser.add_argument("--models", default="all", help="'all' or comma-separated model keys.")
     args = parser.parse_args()
 

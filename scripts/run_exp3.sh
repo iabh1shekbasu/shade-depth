@@ -21,5 +21,5 @@ THREADS="${THREADS:-32}"
 "${ENV_PYTHON}" "${REPO_DIR}/scripts/download_sun397.py" --out "${SUN397_ROOT}"
 "${BLENDER_PYTHON}" -m src.rendering.exp3_footprints --config "${REPO_DIR}/configs/exp3.yaml" --out "${DATA_ROOT}/footprints" --threads "${THREADS}"
 "${ENV_PYTHON}" "${REPO_DIR}/scripts/infer.py" --exp exp3 --config "${REPO_DIR}/configs/exp3.yaml" --stim-dir "${DATA_ROOT}/footprints" --out-dir "${PREDS_ROOT}" --models "${MODELS}" --device "${DEVICE}" --sphere-check
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp3.py" --stim-dir "${DATA_ROOT}/footprints" --preds-dir "${PREDS_ROOT}" --sphere-dir "${PREDS_ROOT}/sphere_validity" --out "${OUT_ROOT}/exp3_rotation_and_footprints.json" --models "${MODELS}"
-"${ENV_PYTHON}" -m src.figures.fig3_exp3_rotation_footprints --results-dir "${OUT_ROOT}" --out "${OUT_ROOT}/fig3_exp3_rotation_footprints.png"
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp3.py" --stim-dir "${DATA_ROOT}/footprints" --preds-dir "${PREDS_ROOT}" --sphere-dir "${PREDS_ROOT}/sphere_validity" --out "${OUT_ROOT}/exp3_light_from_above_final.json" --models "${MODELS}"
+"${ENV_PYTHON}" -m src.figures.fig3_exp3_light_from_above --results-dir "${OUT_ROOT}" --out "${OUT_ROOT}/fig3_exp3_light_from_above.png"

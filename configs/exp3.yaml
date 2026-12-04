@@ -1,6 +1,6 @@
-# Experiment 3: Light-from-above prior, equal-step rotation fine-tuning, and 3D footprints/craters (H2)
+# Experiment 3: Light-from-above prior on 3D footprints/craters and equal-step rotation fine-tuning (H2)
 experiment: exp3
-name: exp3_rotation_and_footprints
+name: exp3_light_from_above
 hypothesis: H2
 seed: 42
 
@@ -8,22 +8,8 @@ paths:
   data_root: "${DATA_ROOT:-data/exp3}"
   sun397_root: "${SUN397_ROOT:-data/sun397}"
   output_root: "${OUT_ROOT:-outputs/exp3}"
-  results_json: "results/exp3_rotation_and_footprints.json"
-  sun397_test_manifest: "configs/sun397_test_manifest.json"
+  results_json: "results/exp3_light_from_above_final.json"
   sun397_splits_manifest: "configs/sun397_splits.json"
-
-sun397_rotation:
-  n_test_photos: 30
-  rotations_deg: [0, 90, 180, 270]
-  blur_control_sigma_px: 16.0
-  zero_shot_models:
-    - da2_small
-    - da2_base
-    - da2_large
-    - da3_large
-    - da3mono_large
-    - dsine
-    - moge2_normal
 
 equal_step_finetune:
   models: [da2_small, da2_base, da2_large]
@@ -50,7 +36,6 @@ rendering:
   polarities: [dent, bump]
   elevations_deg: [35]
   azimuths_deg: [0, 180]
-  rotations_deg: [0, 180]
   full_sweep_elevations_deg: [20, 35, 50]
   full_sweep_n_azimuths: 24
   full_sweep_azimuths_deg: [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345]

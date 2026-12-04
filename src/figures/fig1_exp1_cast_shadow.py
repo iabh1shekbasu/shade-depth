@@ -1,4 +1,4 @@
-"""Generate Paper Figure 1: Experiment 1 cast-shadow pull (S1 - N2) and N2 lighting decomposition."""
+"""Generate Figure 1: Experiment 1 cast-shadow pull (S1 - N2) and N2 shading decomposition."""
 
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ _FAMILY_COLORS = {"metric": "#1f77b4", "relative": "#d62728", "diffusion": "#946
 
 
 def make_figure1(results_dir: Path, out_path: Path) -> Path:
-    """Render Figure 1 from ``results/exp1_cast_shadow_lighting.json``."""
-    data = json.loads((results_dir / "exp1_cast_shadow_lighting.json").read_text(encoding="utf-8"))
+    """Render Figure 1 from ``results/exp1_cast_shadows_final.json``."""
+    data = json.loads((results_dir / "exp1_cast_shadows_final.json").read_text(encoding="utf-8"))
     models = sorted(
         data["models"],
         key=lambda m: float(m["s1_vs_n2"]) if m.get("s1_vs_n2") is not None else -999.0,
@@ -47,11 +47,11 @@ def make_figure1(results_dir: Path, out_path: Path) -> Path:
     ax2.barh(y, n2_vals, color=colors, alpha=0.88, edgecolor="#222222", linewidth=0.6)
     ax2.errorbar(n2_vals, y, xerr=[n2_lo, n2_hi], fmt="none", ecolor="#111111", elinewidth=1.2, capsize=3)
     ax2.axvline(0.0, color="#333333", linestyle="--", linewidth=0.9)
-    ax2.set_xlabel("No-Shadow Room-Lighting Slope (N2) [95% CI]", fontsize=10)
-    ax2.set_title("(b) Room-Lighting Drift Without Cast Shadow (N2)", fontsize=11, fontweight="bold")
+    ax2.set_xlabel("Shadow-Off Shading Slope (N2) [95% CI]", fontsize=10)
+    ax2.set_title("(b) Shading on Object Without Cast Shadow (N2)", fontsize=11, fontweight="bold")
     ax2.grid(axis="x", alpha=0.25)
 
-    fig.suptitle("Experiment 1 (H1): Cast-Shadow Pull vs. Non-Shadow Lighting Slope (12 Rooms, 11 Models)", fontsize=12, fontweight="bold")
+    fig.suptitle("Experiment 1 (H1): Cast-Shadow Pull vs. Shadow-Off Shading Slope (12 Rooms, 9 Natural Conditions)", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160)

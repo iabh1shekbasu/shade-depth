@@ -1,0 +1,7 @@
+model,label,mode,shadow_off_R,shadow_on_R,pct_of_truth_shadow_off,pct_of_truth_shadow_on,thouless_shadow_off,thouless_shadow_on,R_GT
+depthpro,Depth Pro,raw_metric,1.5044,1.9409,55.99,104.43,0.6358,1.0323,1.901
+moge2,MoGe-2,raw_metric,1.2981,1.8549,33.09,94.89,0.4062,0.9618,1.901
+da3_large,DA3-Large,bg_aligned_relative,1.2847,1.8216,31.59,91.18,0.3899,0.9336,1.901
+metric3d_vitl,Metric3D v2,raw_metric_exact_fx,1.5131,1.8084,56.95,89.72,0.6448,0.9223,1.901
+da3mono_large,DA3-Mono-Large,bg_aligned_relative,1.2484,2.0215,27.57,113.37,0.3453,1.0957,1.901
+zoedepth,ZoeDepth,raw_metric,1.1286,1.5069,14.27,56.26,0.1883,0.6383,1.901

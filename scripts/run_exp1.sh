@@ -18,5 +18,5 @@ THREADS="${THREADS:-32}"
 
 "${BLENDER_PYTHON}" -m src.rendering.exp1_rooms --config "${REPO_DIR}/configs/exp1.yaml" --out "${DATA_ROOT}" --threads "${THREADS}"
 "${ENV_PYTHON}" "${REPO_DIR}/scripts/infer.py" --exp exp1 --config "${REPO_DIR}/configs/exp1.yaml" --stim-dir "${DATA_ROOT}" --out-dir "${PREDS_ROOT}" --models "${MODELS}" --device "${DEVICE}"
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp1.py" --stim-dir "${DATA_ROOT}" --preds-dir "${PREDS_ROOT}" --out "${OUT_ROOT}/exp1_cast_shadow_lighting.json" --models "${MODELS}"
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp1.py" --stim-dir "${DATA_ROOT}" --preds-dir "${PREDS_ROOT}" --out "${OUT_ROOT}/exp1_cast_shadows_final.json" --models "${MODELS}"
 "${ENV_PYTHON}" -m src.figures.fig1_exp1_cast_shadow --results-dir "${OUT_ROOT}" --out "${OUT_ROOT}/fig1_exp1_cast_shadow.png"

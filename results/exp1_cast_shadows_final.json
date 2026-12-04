@@ -1,0 +1,287 @@
+{
+  "experiment": "exp1_cast_shadows",
+  "hypothesis": "H1",
+  "hypothesis_text": "Models use cast shadows like people, but some get the effect from shading on the object instead.",
+  "n_rooms": 12,
+  "n_conditions": 9,
+  "conditions": [
+    "S1",
+    "S2a",
+    "S2b",
+    "S2c",
+    "S3_hard",
+    "S3_med",
+    "S3_soft",
+    "N1",
+    "N2"
+  ],
+  "n_posed_images": 2700,
+  "n_empty_backgrounds": 60,
+  "parity_max_abs_diff": 0.0,
+  "models": [
+    {
+      "model": "depthpro",
+      "label": "Depth Pro",
+      "family": "metric",
+      "s1_vs_n2": 0.8556,
+      "s1_vs_n2_ci": [
+        0.771,
+        0.9408
+      ],
+      "s1_vs_n1": 0.8602,
+      "s1_vs_n1_ci": [
+        0.734,
+        0.9755
+      ],
+      "n2_slope_1d": 0.1409,
+      "n2_slope_2p": 0.0965,
+      "s2a": 0.7378,
+      "s2b": 0.7435,
+      "s2c": 0.6557,
+      "s3_hard": 0.8498,
+      "s3_med": 0.8192,
+      "s3_soft": 0.8527,
+      "shading_share_of_s1_n1": 0.1638
+    },
+    {
+      "model": "zoedepth",
+      "label": "ZoeDepth",
+      "family": "metric",
+      "s1_vs_n2": 0.7922,
+      "s1_vs_n2_ci": [
+        0.6313,
+        0.9579
+      ],
+      "s1_vs_n1": 0.7088,
+      "s1_vs_n1_ci": [
+        0.5797,
+        0.8244
+      ],
+      "n2_slope_1d": 0.0135,
+      "n2_slope_2p": 0.0413,
+      "s2a": 0.6892,
+      "s2b": 0.6745,
+      "s2c": 0.4725,
+      "s3_hard": 0.6617,
+      "s3_med": 0.7603,
+      "s3_soft": 0.8848,
+      "shading_share_of_s1_n1": 0.019
+    },
+    {
+      "model": "moge2",
+      "label": "MoGe-2",
+      "family": "metric",
+      "s1_vs_n2": 0.7572,
+      "s1_vs_n2_ci": [
+        0.7194,
+        0.7944
+      ],
+      "s1_vs_n1": 0.7986,
+      "s1_vs_n1_ci": [
+        0.7479,
+        0.8485
+      ],
+      "n2_slope_1d": 0.1725,
+      "n2_slope_2p": 0.1653,
+      "s2a": 0.6575,
+      "s2b": 0.6128,
+      "s2c": 0.5002,
+      "s3_hard": 0.7561,
+      "s3_med": 0.7635,
+      "s3_soft": 0.7805,
+      "shading_share_of_s1_n1": 0.216
+    },
+    {
+      "model": "da2_small",
+      "label": "DA-V2-Small",
+      "family": "relative",
+      "s1_vs_n2": 0.6496,
+      "s1_vs_n2_ci": [
+        0.5038,
+        0.7731
+      ],
+      "s1_vs_n1": 0.7579,
+      "s1_vs_n1_ci": [
+        0.7059,
+        0.8089
+      ],
+      "n2_slope_1d": 0.4856,
+      "n2_slope_2p": 0.339,
+      "s2a": 0.5755,
+      "s2b": 0.5987,
+      "s2c": 0.5028,
+      "s3_hard": 0.548,
+      "s3_med": 0.5934,
+      "s3_soft": 0.5211,
+      "shading_share_of_s1_n1": 0.6407
+    },
+    {
+      "model": "metric3d_vitl",
+      "label": "Metric3D v2",
+      "family": "metric",
+      "s1_vs_n2": 0.5387,
+      "s1_vs_n2_ci": [
+        0.4459,
+        0.6325
+      ],
+      "s1_vs_n1": 0.5191,
+      "s1_vs_n1_ci": [
+        0.4397,
+        0.5965
+      ],
+      "n2_slope_1d": 0.0562,
+      "n2_slope_2p": 0.019,
+      "s2a": 0.466,
+      "s2b": 0.4769,
+      "s2c": 0.347,
+      "s3_hard": 0.2475,
+      "s3_med": 0.5981,
+      "s3_soft": 0.551,
+      "shading_share_of_s1_n1": 0.1083
+    },
+    {
+      "model": "da3_large",
+      "label": "DA3-Large",
+      "family": "relative",
+      "s1_vs_n2": 0.4709,
+      "s1_vs_n2_ci": [
+        0.1757,
+        0.7935
+      ],
+      "s1_vs_n1": 0.8157,
+      "s1_vs_n1_ci": [
+        0.5474,
+        1.0688
+      ],
+      "n2_slope_1d": 0.611,
+      "n2_slope_2p": 0.6004,
+      "s2a": 0.2316,
+      "s2b": 0.3313,
+      "s2c": 0.1934,
+      "s3_hard": 0.4249,
+      "s3_med": 0.3556,
+      "s3_soft": 0.3555,
+      "shading_share_of_s1_n1": 0.749
+    },
+    {
+      "model": "marigold",
+      "label": "Marigold (ens=10)",
+      "family": "diffusion",
+      "s1_vs_n2": 0.4595,
+      "s1_vs_n2_ci": [
+        0.274,
+        0.6269
+      ],
+      "s1_vs_n1": 0.5286,
+      "s1_vs_n1_ci": [
+        0.3184,
+        0.7065
+      ],
+      "n2_slope_1d": 0.1828,
+      "n2_slope_2p": 0.0624,
+      "s2a": 0.2858,
+      "s2b": 0.3361,
+      "s2c": 0.1022,
+      "s3_hard": 0.5397,
+      "s3_med": 0.5219,
+      "s3_soft": 0.44,
+      "shading_share_of_s1_n1": 0.3458
+    },
+    {
+      "model": "da2_base",
+      "label": "DA-V2-Base",
+      "family": "relative",
+      "s1_vs_n2": 0.4284,
+      "s1_vs_n2_ci": [
+        0.319,
+        0.5249
+      ],
+      "s1_vs_n1": 0.4139,
+      "s1_vs_n1_ci": [
+        0.2972,
+        0.5381
+      ],
+      "n2_slope_1d": 0.584,
+      "n2_slope_2p": 0.456,
+      "s2a": 0.4085,
+      "s2b": 0.4087,
+      "s2c": 0.3718,
+      "s3_hard": 0.3469,
+      "s3_med": 0.3992,
+      "s3_soft": 0.4032,
+      "shading_share_of_s1_n1": 1.411
+    },
+    {
+      "model": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "family": "relative",
+      "s1_vs_n2": 0.4216,
+      "s1_vs_n2_ci": [
+        0.2849,
+        0.5534
+      ],
+      "s1_vs_n1": 0.1468,
+      "s1_vs_n1_ci": [
+        -0.0733,
+        0.3699
+      ],
+      "n2_slope_1d": 0.7603,
+      "n2_slope_2p": 0.6767,
+      "s2a": 0.4843,
+      "s2b": 0.4909,
+      "s2c": 0.4512,
+      "s3_hard": 0.3368,
+      "s3_med": 0.3932,
+      "s3_soft": 0.4273,
+      "shading_share_of_s1_n1": 5.1792
+    },
+    {
+      "model": "dpt_large",
+      "label": "DPT-Large",
+      "family": "relative",
+      "s1_vs_n2": 0.3622,
+      "s1_vs_n2_ci": [
+        0.2192,
+        0.4913
+      ],
+      "s1_vs_n1": 0.4351,
+      "s1_vs_n1_ci": [
+        0.2443,
+        0.6086
+      ],
+      "n2_slope_1d": 0.2539,
+      "n2_slope_2p": 0.0842,
+      "s2a": 0.3598,
+      "s2b": 0.3875,
+      "s2c": 0.3354,
+      "s3_hard": 0.3387,
+      "s3_med": 0.4797,
+      "s3_soft": 0.4854,
+      "shading_share_of_s1_n1": 0.5835
+    },
+    {
+      "model": "da2_large",
+      "label": "DA-V2-Large",
+      "family": "relative",
+      "s1_vs_n2": 0.2395,
+      "s1_vs_n2_ci": [
+        0.1658,
+        0.3106
+      ],
+      "s1_vs_n1": 0.4754,
+      "s1_vs_n1_ci": [
+        0.3417,
+        0.5968
+      ],
+      "n2_slope_1d": 0.7155,
+      "n2_slope_2p": 0.6633,
+      "s2a": 0.2998,
+      "s2b": 0.3237,
+      "s2c": 0.3227,
+      "s3_hard": 0.2169,
+      "s3_med": 0.2605,
+      "s3_soft": 0.3235,
+      "shading_share_of_s1_n1": 1.505
+    }
+  ]
+}

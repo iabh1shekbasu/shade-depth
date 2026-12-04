@@ -1,0 +1,15 @@
+key,label,family,is_video,G,orbit_poles_pct,orbit_poles_ci_lo,orbit_poles_ci_hi,orbit_bare_pct,orbit_bare_ci_lo,orbit_bare_ci_hi,sign_category
+da3mono_large,DA3-Mono-Large,Relative (single-frame),False,1.0408,-24.38,-38.56,-11.46,-3.81,-12.98,4.92,negative
+da2_base,DA-V2-Base,Relative (single-frame),False,1.0329,-22.87,-45.48,-4.53,-6.45,-28.56,11.77,negative
+moge2,MoGe-2,Metric (single-frame),False,1.0501,-20.18,-26.68,-13.61,-13.51,-20.15,-7.01,negative
+vda_large,VDA-Large,Video Relative,True,0.8298,-3.51,-12.2,4.39,7.83,0.9,14.03,near_zero
+depthpro,Depth Pro,Metric (single-frame),False,1.0825,-2.16,-12.3,7.42,5.71,-1.07,12.39,near_zero
+da2_large,DA-V2-Large,Relative (single-frame),False,1.0739,-1.15,-7.9,4.87,10.56,5.55,15.35,near_zero
+metric3d_vitl,Metric3D v2,Metric (single-frame),False,1.0668,-0.34,-5.87,5.3,6.77,-4.42,18.13,near_zero
+depthcrafter,DepthCrafter,Video Diffusion,True,0.4864,19.27,14.6,24.66,38.56,31.84,46.1,positive
+da3_large,DA3-Large,Relative (single-frame),False,1.0767,33.63,12.12,55.82,46.97,36.1,60.11,positive
+vda_small,VDA-Small,Video Relative,True,0.657,38.51,28.16,50.18,49.4,40.04,57.6,positive
+da2_small,DA-V2-Small,Relative (single-frame),False,1.1267,39.3,18.64,56.24,65.21,53.92,76.51,positive
+dpt_large,DPT-Large,Relative (single-frame),False,0.8756,57.27,6.64,100.18,93.88,60.34,129.39,positive
+marigold,Marigold (3 seeds),Diffusion (single-frame),False,0.8888,60.05,41.41,83.98,69.62,36.28,109.83,positive
+zoedepth,ZoeDepth,Metric (single-frame),False,1.0837,78.87,53.32,110.41,81.34,61.06,102.51,positive

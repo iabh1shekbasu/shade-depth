@@ -1,0 +1,443 @@
+{
+  "experiment": "exp2_corridors",
+  "hypothesis": "H1",
+  "hypothesis_text": "Models use cast shadows like people, but some get the effect from shading on the object instead.",
+  "n_corridors": 4,
+  "corridor_ids": [
+    "01_oak_parquet_gallery",
+    "02_travertine_courtyard",
+    "04_polished_terrazzo_hall",
+    "05_industrial_concrete_loft"
+  ],
+  "conditions": [
+    "shadow_off",
+    "shadow_on"
+  ],
+  "condition_note": "shadow_off uses the same control as Experiment 1 N2: identical room, lighting, and sphere placement with only the balls' shadows switched off.",
+  "R_GT": 1.901,
+  "ln_R_GT": 0.64238,
+  "ratio_definitions": {
+    "brunswik_ratio": "(R - 1) / (R_GT - 1), also reported as % of truth",
+    "thouless_ratio": "ln(R) / ln(1.901)"
+  },
+  "parity_max_abs_diff": 0.0,
+  "corridors": [
+    {
+      "model": "depthpro",
+      "label": "Depth Pro",
+      "mode": "raw_metric",
+      "shadow_off_R": 1.5044,
+      "shadow_on_R": 1.9409,
+      "brunswik_shadow_off": 0.5599,
+      "brunswik_shadow_on": 1.0443,
+      "pct_of_truth_shadow_off": 55.99,
+      "pct_of_truth_shadow_on": 104.43,
+      "thouless_shadow_off": 0.6358,
+      "thouless_shadow_on": 1.0323,
+      "thouless_per_corridor_mean_off": 0.6157,
+      "thouless_per_corridor_mean_on": 1.0323,
+      "shadow_gain_R": 0.4365,
+      "shadow_gain_brunswik_pp": 48.44,
+      "shadow_gain_thouless": 0.3965,
+      "per_corridor": [
+        {
+          "corridor": "01_oak_parquet_gallery",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.888,
+          "R_shadow_on": 1.903,
+          "brunswik_shadow_off": 0.9857,
+          "brunswik_shadow_on": 1.0023,
+          "pct_of_truth_shadow_off": 98.57,
+          "pct_of_truth_shadow_on": 100.23,
+          "thouless_shadow_off": 0.9894,
+          "thouless_shadow_on": 1.0017
+        },
+        {
+          "corridor": "02_travertine_courtyard",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.4699,
+          "R_shadow_on": 1.9581,
+          "brunswik_shadow_off": 0.5217,
+          "brunswik_shadow_on": 1.0636,
+          "pct_of_truth_shadow_off": 52.17,
+          "pct_of_truth_shadow_on": 106.36,
+          "thouless_shadow_off": 0.5997,
+          "thouless_shadow_on": 1.0462
+        },
+        {
+          "corridor": "04_polished_terrazzo_hall",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.4556,
+          "R_shadow_on": 1.9602,
+          "brunswik_shadow_off": 0.5058,
+          "brunswik_shadow_on": 1.0659,
+          "pct_of_truth_shadow_off": 50.58,
+          "pct_of_truth_shadow_on": 106.59,
+          "thouless_shadow_off": 0.5845,
+          "thouless_shadow_on": 1.0479
+        },
+        {
+          "corridor": "05_industrial_concrete_loft",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.2042,
+          "R_shadow_on": 1.9423,
+          "brunswik_shadow_off": 0.2266,
+          "brunswik_shadow_on": 1.046,
+          "pct_of_truth_shadow_off": 22.66,
+          "pct_of_truth_shadow_on": 104.6,
+          "thouless_shadow_off": 0.2893,
+          "thouless_shadow_on": 1.0335
+        }
+      ]
+    },
+    {
+      "model": "moge2",
+      "label": "MoGe-2",
+      "mode": "raw_metric",
+      "shadow_off_R": 1.2981,
+      "shadow_on_R": 1.8549,
+      "brunswik_shadow_off": 0.3309,
+      "brunswik_shadow_on": 0.9489,
+      "pct_of_truth_shadow_off": 33.09,
+      "pct_of_truth_shadow_on": 94.89,
+      "thouless_shadow_off": 0.4062,
+      "thouless_shadow_on": 0.9618,
+      "thouless_per_corridor_mean_off": 0.3664,
+      "thouless_per_corridor_mean_on": 0.9619,
+      "shadow_gain_R": 0.5568,
+      "shadow_gain_brunswik_pp": 61.8,
+      "shadow_gain_thouless": 0.5556,
+      "per_corridor": [
+        {
+          "corridor": "01_oak_parquet_gallery",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.8415,
+          "R_shadow_on": 1.8472,
+          "brunswik_shadow_off": 0.9341,
+          "brunswik_shadow_on": 0.9404,
+          "pct_of_truth_shadow_off": 93.41,
+          "pct_of_truth_shadow_on": 94.04,
+          "thouless_shadow_off": 0.9506,
+          "thouless_shadow_on": 0.9554
+        },
+        {
+          "corridor": "02_travertine_courtyard",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.096,
+          "R_shadow_on": 1.8654,
+          "brunswik_shadow_off": 0.1066,
+          "brunswik_shadow_on": 0.9606,
+          "pct_of_truth_shadow_off": 10.66,
+          "pct_of_truth_shadow_on": 96.06,
+          "thouless_shadow_off": 0.1428,
+          "thouless_shadow_on": 0.9706
+        },
+        {
+          "corridor": "04_polished_terrazzo_hall",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.1636,
+          "R_shadow_on": 1.8586,
+          "brunswik_shadow_off": 0.1816,
+          "brunswik_shadow_on": 0.953,
+          "pct_of_truth_shadow_off": 18.16,
+          "pct_of_truth_shadow_on": 95.3,
+          "thouless_shadow_off": 0.2359,
+          "thouless_shadow_on": 0.9649
+        },
+        {
+          "corridor": "05_industrial_concrete_loft",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.0914,
+          "R_shadow_on": 1.8486,
+          "brunswik_shadow_off": 0.1015,
+          "brunswik_shadow_on": 0.942,
+          "pct_of_truth_shadow_off": 10.15,
+          "pct_of_truth_shadow_on": 94.2,
+          "thouless_shadow_off": 0.1362,
+          "thouless_shadow_on": 0.9566
+        }
+      ]
+    },
+    {
+      "model": "da3_large",
+      "label": "DA3-Large",
+      "mode": "bg_aligned_relative",
+      "shadow_off_R": 1.2847,
+      "shadow_on_R": 1.8216,
+      "brunswik_shadow_off": 0.3159,
+      "brunswik_shadow_on": 0.9118,
+      "pct_of_truth_shadow_off": 31.59,
+      "pct_of_truth_shadow_on": 91.18,
+      "thouless_shadow_off": 0.3899,
+      "thouless_shadow_on": 0.9336,
+      "thouless_per_corridor_mean_off": 0.3126,
+      "thouless_per_corridor_mean_on": 0.9336,
+      "shadow_gain_R": 0.5369,
+      "shadow_gain_brunswik_pp": 59.59,
+      "shadow_gain_thouless": 0.5436,
+      "per_corridor": [
+        {
+          "corridor": "01_oak_parquet_gallery",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.8396,
+          "R_shadow_on": 1.8393,
+          "brunswik_shadow_off": 0.932,
+          "brunswik_shadow_on": 0.9316,
+          "pct_of_truth_shadow_off": 93.2,
+          "pct_of_truth_shadow_on": 93.16,
+          "thouless_shadow_off": 0.949,
+          "thouless_shadow_on": 0.9487
+        },
+        {
+          "corridor": "02_travertine_courtyard",
+          "R_GT": 1.9009,
+          "R_shadow_off": 0.8283,
+          "R_shadow_on": 1.8255,
+          "brunswik_shadow_off": -0.1906,
+          "brunswik_shadow_on": 0.9163,
+          "pct_of_truth_shadow_off": -19.06,
+          "pct_of_truth_shadow_on": 91.63,
+          "thouless_shadow_off": -0.2933,
+          "thouless_shadow_on": 0.937
+        },
+        {
+          "corridor": "04_polished_terrazzo_hall",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.4819,
+          "R_shadow_on": 1.8121,
+          "brunswik_shadow_off": 0.5349,
+          "brunswik_shadow_on": 0.9015,
+          "pct_of_truth_shadow_off": 53.49,
+          "pct_of_truth_shadow_on": 90.15,
+          "thouless_shadow_off": 0.6124,
+          "thouless_shadow_on": 0.9255
+        },
+        {
+          "corridor": "05_industrial_concrete_loft",
+          "R_GT": 1.9009,
+          "R_shadow_off": 0.9888,
+          "R_shadow_on": 1.8094,
+          "brunswik_shadow_off": -0.0124,
+          "brunswik_shadow_on": 0.8985,
+          "pct_of_truth_shadow_off": -1.24,
+          "pct_of_truth_shadow_on": 89.85,
+          "thouless_shadow_off": -0.0175,
+          "thouless_shadow_on": 0.9232
+        }
+      ]
+    },
+    {
+      "model": "metric3d_vitl",
+      "label": "Metric3D v2",
+      "mode": "raw_metric_exact_fx",
+      "shadow_off_R": 1.5131,
+      "shadow_on_R": 1.8084,
+      "brunswik_shadow_off": 0.5695,
+      "brunswik_shadow_on": 0.8972,
+      "pct_of_truth_shadow_off": 56.95,
+      "pct_of_truth_shadow_on": 89.72,
+      "thouless_shadow_off": 0.6448,
+      "thouless_shadow_on": 0.9223,
+      "thouless_per_corridor_mean_off": 0.6328,
+      "thouless_per_corridor_mean_on": 0.9223,
+      "shadow_gain_R": 0.2953,
+      "shadow_gain_brunswik_pp": 32.77,
+      "shadow_gain_thouless": 0.2775,
+      "per_corridor": [
+        {
+          "corridor": "01_oak_parquet_gallery",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.7441,
+          "R_shadow_on": 1.7954,
+          "brunswik_shadow_off": 0.826,
+          "brunswik_shadow_on": 0.8829,
+          "pct_of_truth_shadow_off": 82.6,
+          "pct_of_truth_shadow_on": 88.29,
+          "thouless_shadow_off": 0.866,
+          "thouless_shadow_on": 0.9111
+        },
+        {
+          "corridor": "02_travertine_courtyard",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.6021,
+          "R_shadow_on": 1.7871,
+          "brunswik_shadow_off": 0.6683,
+          "brunswik_shadow_on": 0.8737,
+          "pct_of_truth_shadow_off": 66.83,
+          "pct_of_truth_shadow_on": 87.37,
+          "thouless_shadow_off": 0.7338,
+          "thouless_shadow_on": 0.9039
+        },
+        {
+          "corridor": "04_polished_terrazzo_hall",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.4618,
+          "R_shadow_on": 1.8139,
+          "brunswik_shadow_off": 0.5126,
+          "brunswik_shadow_on": 0.9034,
+          "pct_of_truth_shadow_off": 51.26,
+          "pct_of_truth_shadow_on": 90.34,
+          "thouless_shadow_off": 0.5911,
+          "thouless_shadow_on": 0.9271
+        },
+        {
+          "corridor": "05_industrial_concrete_loft",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.2445,
+          "R_shadow_on": 1.8372,
+          "brunswik_shadow_off": 0.2714,
+          "brunswik_shadow_on": 0.9293,
+          "pct_of_truth_shadow_off": 27.14,
+          "pct_of_truth_shadow_on": 92.93,
+          "thouless_shadow_off": 0.3405,
+          "thouless_shadow_on": 0.9469
+        }
+      ]
+    },
+    {
+      "model": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "mode": "bg_aligned_relative",
+      "shadow_off_R": 1.2484,
+      "shadow_on_R": 2.0215,
+      "brunswik_shadow_off": 0.2757,
+      "brunswik_shadow_on": 1.1337,
+      "pct_of_truth_shadow_off": 27.57,
+      "pct_of_truth_shadow_on": 113.37,
+      "thouless_shadow_off": 0.3453,
+      "thouless_shadow_on": 1.0957,
+      "thouless_per_corridor_mean_off": 0.267,
+      "thouless_per_corridor_mean_on": 1.0956,
+      "shadow_gain_R": 0.7731,
+      "shadow_gain_brunswik_pp": 85.8,
+      "shadow_gain_thouless": 0.7503,
+      "per_corridor": [
+        {
+          "corridor": "01_oak_parquet_gallery",
+          "R_GT": 1.9009,
+          "R_shadow_off": 2.0011,
+          "R_shadow_on": 2.0653,
+          "brunswik_shadow_off": 1.1112,
+          "brunswik_shadow_on": 1.1825,
+          "pct_of_truth_shadow_off": 111.12,
+          "pct_of_truth_shadow_on": 118.25,
+          "thouless_shadow_off": 1.08,
+          "thouless_shadow_on": 1.1292
+        },
+        {
+          "corridor": "02_travertine_courtyard",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.0049,
+          "R_shadow_on": 1.9803,
+          "brunswik_shadow_off": 0.0054,
+          "brunswik_shadow_on": 1.0882,
+          "pct_of_truth_shadow_off": 0.54,
+          "pct_of_truth_shadow_on": 108.82,
+          "thouless_shadow_off": 0.0076,
+          "thouless_shadow_on": 1.0637
+        },
+        {
+          "corridor": "04_polished_terrazzo_hall",
+          "R_GT": 1.9009,
+          "R_shadow_off": 0.9937,
+          "R_shadow_on": 2.0381,
+          "brunswik_shadow_off": -0.007,
+          "brunswik_shadow_on": 1.1523,
+          "pct_of_truth_shadow_off": -0.7,
+          "pct_of_truth_shadow_on": 115.23,
+          "thouless_shadow_off": -0.0098,
+          "thouless_shadow_on": 1.1085
+        },
+        {
+          "corridor": "05_industrial_concrete_loft",
+          "R_GT": 1.9009,
+          "R_shadow_off": 0.9938,
+          "R_shadow_on": 2.0022,
+          "brunswik_shadow_off": -0.0069,
+          "brunswik_shadow_on": 1.1125,
+          "pct_of_truth_shadow_off": -0.69,
+          "pct_of_truth_shadow_on": 111.25,
+          "thouless_shadow_off": -0.0097,
+          "thouless_shadow_on": 1.0808
+        }
+      ]
+    },
+    {
+      "model": "zoedepth",
+      "label": "ZoeDepth",
+      "mode": "raw_metric",
+      "shadow_off_R": 1.1286,
+      "shadow_on_R": 1.5069,
+      "brunswik_shadow_off": 0.1427,
+      "brunswik_shadow_on": 0.5626,
+      "pct_of_truth_shadow_off": 14.27,
+      "pct_of_truth_shadow_on": 56.26,
+      "thouless_shadow_off": 0.1883,
+      "thouless_shadow_on": 0.6383,
+      "thouless_per_corridor_mean_off": 0.1741,
+      "thouless_per_corridor_mean_on": 0.638,
+      "shadow_gain_R": 0.3783,
+      "shadow_gain_brunswik_pp": 41.99,
+      "shadow_gain_thouless": 0.45,
+      "per_corridor": [
+        {
+          "corridor": "01_oak_parquet_gallery",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.3425,
+          "R_shadow_on": 1.5362,
+          "brunswik_shadow_off": 0.3802,
+          "brunswik_shadow_on": 0.5952,
+          "pct_of_truth_shadow_off": 38.02,
+          "pct_of_truth_shadow_on": 59.52,
+          "thouless_shadow_off": 0.4585,
+          "thouless_shadow_on": 0.6684
+        },
+        {
+          "corridor": "02_travertine_courtyard",
+          "R_GT": 1.9009,
+          "R_shadow_off": 0.9147,
+          "R_shadow_on": 1.5226,
+          "brunswik_shadow_off": -0.0947,
+          "brunswik_shadow_on": 0.5801,
+          "pct_of_truth_shadow_off": -9.47,
+          "pct_of_truth_shadow_on": 58.01,
+          "thouless_shadow_off": -0.1388,
+          "thouless_shadow_on": 0.6545
+        },
+        {
+          "corridor": "04_polished_terrazzo_hall",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.1173,
+          "R_shadow_on": 1.4518,
+          "brunswik_shadow_off": 0.1302,
+          "brunswik_shadow_on": 0.5015,
+          "pct_of_truth_shadow_off": 13.02,
+          "pct_of_truth_shadow_on": 50.15,
+          "thouless_shadow_off": 0.1727,
+          "thouless_shadow_on": 0.5804
+        },
+        {
+          "corridor": "05_industrial_concrete_loft",
+          "R_GT": 1.9009,
+          "R_shadow_off": 1.1398,
+          "R_shadow_on": 1.517,
+          "brunswik_shadow_off": 0.1552,
+          "brunswik_shadow_on": 0.5739,
+          "pct_of_truth_shadow_off": 15.52,
+          "pct_of_truth_shadow_on": 57.39,
+          "thouless_shadow_off": 0.2037,
+          "thouless_shadow_on": 0.6488
+        }
+      ]
+    }
+  ],
+  "human_study": {
+    "status": "survey_v5_ready_not_deployed",
+    "analysis_plan": "survey/ANALYSIS_PLAN_V5.md",
+    "target_n": 20,
+    "outcomes": [
+      "brunswik_ratio",
+      "thouless_ratio"
+    ]
+  }
+}

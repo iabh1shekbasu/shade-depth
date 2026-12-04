@@ -60,9 +60,10 @@ def render_experiment2(
         far_obj.data.materials.append(sphere_mat)
 
         for cast_shadow in shadow_modes:
+            # shadow_off matches Experiment 1 N2: identical room, lighting, and sphere placement with shadows off.
             near_obj.visible_shadow = cast_shadow
             far_obj.visible_shadow = cast_shadow
-            tag = "shadow" if cast_shadow else "noshadow"
+            tag = "shadow_on" if cast_shadow else "shadow_off"
             stem = f"corridor{c_idx:02d}_{tag}"
             png_path = out_dir / f"{stem}.png"
             depth, oidx = CPL.render_rgb_and_passes(scene, str(png_path), str(aux_dir), need_passes=True)
@@ -73,6 +74,7 @@ def render_experiment2(
             meta = {
                 "experiment": "exp2",
                 "corridor_idx": c_idx,
+                "condition": tag,
                 "contact_shadow": cast_shadow,
                 "r_gt": float(rcfg["ground_truth_depth_ratio_corridors"]),
                 "fx_px": float(cb["f"]),

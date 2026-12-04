@@ -18,5 +18,5 @@ THREADS="${THREADS:-32}"
 
 "${BLENDER_PYTHON}" -m src.rendering.exp5_worlds --config "${REPO_DIR}/configs/exp5.yaml" --out "${DATA_ROOT}" --threads "${THREADS}"
 "${ENV_PYTHON}" "${REPO_DIR}/scripts/infer.py" --exp exp5 --config "${REPO_DIR}/configs/exp5.yaml" --stim-dir "${DATA_ROOT}" --out-dir "${PREDS_ROOT}" --models "${MODELS}" --device "${DEVICE}"
-"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp5.py" --stim-dir "${DATA_ROOT}" --preds-dir "${PREDS_ROOT}" --out "${OUT_ROOT}/exp5_shadow_vs_size_factorial.json" --models "${MODELS}"
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/analyze_exp5.py" --stim-dir "${DATA_ROOT}" --preds-dir "${PREDS_ROOT}" --out "${OUT_ROOT}/exp5_shadow_vs_size_final.json" --models "${MODELS}"
 "${ENV_PYTHON}" -m src.figures.fig5_exp5_factorial --results-dir "${OUT_ROOT}" --out "${OUT_ROOT}/fig5_exp5_factorial.png"

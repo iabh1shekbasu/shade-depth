@@ -1,4 +1,4 @@
-# Experiment 4: Moving light, stationary ball (orbiting sun, H2)
+# Experiment 4: Moving light, stationary ball (orbiting sun with 3 static poles, H2)
 experiment: exp4
 name: exp4_moving_light
 hypothesis: H2
@@ -7,7 +7,7 @@ seed: 42
 paths:
   data_root: "${DATA_ROOT:-data/exp4}"
   output_root: "${OUT_ROOT:-outputs/exp4}"
-  results_json: "results/exp4_moving_light.json"
+  results_json: "results/exp4_moving_light_final.json"
 
 rendering:
   engine: CYCLES
@@ -22,9 +22,11 @@ rendering:
   n_layouts: 24
   n_frames: 16
   smoke_frames: 4
-  modes:
-    main: pure_moving_shadow
-    side: orbiting_sun
+  mode: orbiting_sun
+  conditions:
+    - light_ref
+    - light_noref
+    - ball
   include_static_drift_check: true
 
 models:

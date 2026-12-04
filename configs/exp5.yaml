@@ -7,7 +7,7 @@ seed: 42
 paths:
   data_root: "${DATA_ROOT:-data/exp5}"
   output_root: "${OUT_ROOT:-outputs/exp5}"
-  results_json: "results/exp5_shadow_vs_size_factorial.json"
+  results_json: "results/exp5_shadow_vs_size_final.json"
 
 rendering:
   engine: CYCLES

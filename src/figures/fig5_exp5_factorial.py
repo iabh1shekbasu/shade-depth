@@ -1,4 +1,4 @@
-"""Generate Paper Figure 2: Experiment 5 shadow-vs.-size 2x2 factorial effects and world heterogeneity."""
+"""Generate Figure 5: Experiment 5 shadow-vs.-size 2x2 factorial effects and world heterogeneity."""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ import numpy as np
 
 
 def make_figure5(results_dir: Path, out_path: Path) -> Path:
-    """Render Figure 2 from ``results/exp5_shadow_vs_size_factorial.json``."""
-    data = json.loads((results_dir / "exp5_shadow_vs_size_factorial.json").read_text(encoding="utf-8"))
+    """Render Figure 5 from ``results/exp5_shadow_vs_size_final.json``."""
+    data = json.loads((results_dir / "exp5_shadow_vs_size_final.json").read_text(encoding="utf-8"))
     models = sorted(data["models"], key=lambda m: float(m["bA"]) if m.get("bA") is not None else -999.0)
     labels = [f"{m['label']}{' *' if m.get('holm_sig_bA') else ''}" for m in models]
     y = np.arange(len(models))

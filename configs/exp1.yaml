@@ -1,13 +1,13 @@
 # Experiment 1: Cast-shadow depth pull with controlled room lighting (H1)
 experiment: exp1
-name: exp1_cast_shadow_lighting
+name: exp1_cast_shadows
 hypothesis: H1
 seed: 42
 
 paths:
   data_root: "${DATA_ROOT:-data/exp1}"
   output_root: "${OUT_ROOT:-outputs/exp1}"
-  results_json: "results/exp1_cast_shadow_lighting.json"
+  results_json: "results/exp1_cast_shadows_final.json"
 
 rendering:
   engine: CYCLES
@@ -30,7 +30,6 @@ rendering:
     - S3_soft
     - N1
     - N2
-    - L
   y_rays_px: [242.0, 260.0, 278.0, 296.0, 314.0]
   alphas: [1.00, 0.90, 0.81, 0.72, 0.64]
   ball_radius_px: 25.0

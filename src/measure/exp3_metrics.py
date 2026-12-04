@@ -466,3 +466,35 @@ def evaluate_sphere_sanity_check(
         "mean_score": round(float(np.mean(arr_s)), 5),
         "pass_ge_090": bool(frac >= pass_bar),
     }
+
+
+def compute_upright_front_vs_back_flip(
+    front_scores: list[float] | np.ndarray,
+    back_scores: list[float] | np.ndarray,
+    n_boot: int = 10000,
+    seed: int = 402,
+) -> tuple[float, list[float]]:
+    """Compute sign-reversal flip rate between upright front-lit (az 0) and back-lit (az 180) views."""
+    f = np.asarray(front_scores, dtype=np.float64)
+    b = np.asarray(back_scores, dtype=np.float64)
+    ok = np.isfinite(f) & np.isfinite(b) & (np.abs(f) > 1e-7) & (np.abs(b) > 1e-7)
+    flips = ((f[ok] > 0.0) != (b[ok] > 0.0)).astype(np.float64)
+    est, lo, hi = bootstrap_ci(flips, np.mean, n_resamples=n_boot, seed=seed)
+    return round(est, 4), [round(lo, 4), round(hi, 4)]
+
+
+def compute_bump_share_by_bright_dir(
+    scene_scores_by_az: list[tuple[bool, dict[int, float]]],
+    azimuths_deg: tuple[int, ...] = tuple(range(0, 360, 15)),
+) -> list[float]:
+    """Compute bump-answer share per bright-side image direction (0=top, 90=right, 180=bottom, 270=left)."""
+    out: list[float] = []
+    for baz in azimuths_deg:
+        vals = []
+        for is_bump, mp in scene_scores_by_az:
+            req_az = baz if is_bump else (baz + 180) % 360
+            v = mp.get(req_az)
+            if v is not None and np.isfinite(v) and abs(float(v)) > 1e-7:
+                vals.append(float(float(v) > 0.0))
+        out.append(round(float(np.mean(vals)), 4) if vals else float("nan"))
+    return out

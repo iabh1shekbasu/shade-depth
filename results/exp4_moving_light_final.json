@@ -1,0 +1,298 @@
+{
+  "experiment": "exp4_moving_light",
+  "hypothesis": "H2",
+  "stimulus_protocol": "Orbiting directional sun with 3 static reference poles (stationary ball, moving cast shadow and moving ball shading), normalised by real-motion gain G",
+  "sign_convention": "Positive = illusory ball depth drift following shadow motion; negative = ball depth drifts opposite to shadow motion.",
+  "n_layouts": 24,
+  "n_frames": 16,
+  "static_drift_max": 0.0022,
+  "parity_max_abs_diff_pct": 0.0041,
+  "sign_breakdown": {
+    "positive_ci": 7,
+    "near_zero_ci": 4,
+    "negative_ci": 3
+  },
+  "n_models_poles_reduce_positive_drift": 14,
+  "video_vs_single_frame": {
+    "n_video": 3,
+    "video_signed_mean_pct": 18.09,
+    "video_signed_median_pct": 19.27,
+    "video_abs_mean_pct": 20.43,
+    "video_min_pct": -3.51,
+    "video_max_pct": 38.51,
+    "n_single_frame": 11,
+    "single_frame_signed_mean_pct": 18.0,
+    "single_frame_signed_median_pct": -0.34,
+    "single_frame_abs_mean_pct": 30.93,
+    "single_frame_min_pct": -24.38,
+    "single_frame_max_pct": 78.87
+  },
+  "models": [
+    {
+      "key": "da3mono_large",
+      "label": "DA3-Mono-Large",
+      "family": "Relative (single-frame)",
+      "is_video": false,
+      "G": 1.0408,
+      "orbit_poles_pct": -24.38,
+      "orbit_poles_ci": [
+        -38.56,
+        -11.46
+      ],
+      "orbit_bare_pct": -3.81,
+      "orbit_bare_ci": [
+        -12.98,
+        4.92
+      ],
+      "pole_shift_pp": -20.56,
+      "sign_category": "negative"
+    },
+    {
+      "key": "da2_base",
+      "label": "DA-V2-Base",
+      "family": "Relative (single-frame)",
+      "is_video": false,
+      "G": 1.0329,
+      "orbit_poles_pct": -22.87,
+      "orbit_poles_ci": [
+        -45.48,
+        -4.53
+      ],
+      "orbit_bare_pct": -6.45,
+      "orbit_bare_ci": [
+        -28.56,
+        11.77
+      ],
+      "pole_shift_pp": -16.42,
+      "sign_category": "negative"
+    },
+    {
+      "key": "moge2",
+      "label": "MoGe-2",
+      "family": "Metric (single-frame)",
+      "is_video": false,
+      "G": 1.0501,
+      "orbit_poles_pct": -20.18,
+      "orbit_poles_ci": [
+        -26.68,
+        -13.61
+      ],
+      "orbit_bare_pct": -13.51,
+      "orbit_bare_ci": [
+        -20.15,
+        -7.01
+      ],
+      "pole_shift_pp": -6.67,
+      "sign_category": "negative"
+    },
+    {
+      "key": "vda_large",
+      "label": "VDA-Large",
+      "family": "Video Relative",
+      "is_video": true,
+      "G": 0.8298,
+      "orbit_poles_pct": -3.51,
+      "orbit_poles_ci": [
+        -12.2,
+        4.39
+      ],
+      "orbit_bare_pct": 7.83,
+      "orbit_bare_ci": [
+        0.9,
+        14.03
+      ],
+      "pole_shift_pp": -11.34,
+      "sign_category": "near_zero"
+    },
+    {
+      "key": "depthpro",
+      "label": "Depth Pro",
+      "family": "Metric (single-frame)",
+      "is_video": false,
+      "G": 1.0825,
+      "orbit_poles_pct": -2.16,
+      "orbit_poles_ci": [
+        -12.3,
+        7.42
+      ],
+      "orbit_bare_pct": 5.71,
+      "orbit_bare_ci": [
+        -1.07,
+        12.39
+      ],
+      "pole_shift_pp": -7.87,
+      "sign_category": "near_zero"
+    },
+    {
+      "key": "da2_large",
+      "label": "DA-V2-Large",
+      "family": "Relative (single-frame)",
+      "is_video": false,
+      "G": 1.0739,
+      "orbit_poles_pct": -1.15,
+      "orbit_poles_ci": [
+        -7.9,
+        4.87
+      ],
+      "orbit_bare_pct": 10.56,
+      "orbit_bare_ci": [
+        5.55,
+        15.35
+      ],
+      "pole_shift_pp": -11.7,
+      "sign_category": "near_zero"
+    },
+    {
+      "key": "metric3d_vitl",
+      "label": "Metric3D v2",
+      "family": "Metric (single-frame)",
+      "is_video": false,
+      "G": 1.0668,
+      "orbit_poles_pct": -0.34,
+      "orbit_poles_ci": [
+        -5.87,
+        5.3
+      ],
+      "orbit_bare_pct": 6.77,
+      "orbit_bare_ci": [
+        -4.42,
+        18.13
+      ],
+      "pole_shift_pp": -7.11,
+      "sign_category": "near_zero"
+    },
+    {
+      "key": "depthcrafter",
+      "label": "DepthCrafter",
+      "family": "Video Diffusion",
+      "is_video": true,
+      "G": 0.4864,
+      "orbit_poles_pct": 19.27,
+      "orbit_poles_ci": [
+        14.6,
+        24.66
+      ],
+      "orbit_bare_pct": 38.56,
+      "orbit_bare_ci": [
+        31.84,
+        46.1
+      ],
+      "pole_shift_pp": -19.29,
+      "sign_category": "positive"
+    },
+    {
+      "key": "da3_large",
+      "label": "DA3-Large",
+      "family": "Relative (single-frame)",
+      "is_video": false,
+      "G": 1.0767,
+      "orbit_poles_pct": 33.63,
+      "orbit_poles_ci": [
+        12.12,
+        55.82
+      ],
+      "orbit_bare_pct": 46.97,
+      "orbit_bare_ci": [
+        36.1,
+        60.11
+      ],
+      "pole_shift_pp": -13.34,
+      "sign_category": "positive"
+    },
+    {
+      "key": "vda_small",
+      "label": "VDA-Small",
+      "family": "Video Relative",
+      "is_video": true,
+      "G": 0.657,
+      "orbit_poles_pct": 38.51,
+      "orbit_poles_ci": [
+        28.16,
+        50.18
+      ],
+      "orbit_bare_pct": 49.4,
+      "orbit_bare_ci": [
+        40.04,
+        57.6
+      ],
+      "pole_shift_pp": -10.89,
+      "sign_category": "positive"
+    },
+    {
+      "key": "da2_small",
+      "label": "DA-V2-Small",
+      "family": "Relative (single-frame)",
+      "is_video": false,
+      "G": 1.1267,
+      "orbit_poles_pct": 39.3,
+      "orbit_poles_ci": [
+        18.64,
+        56.24
+      ],
+      "orbit_bare_pct": 65.21,
+      "orbit_bare_ci": [
+        53.92,
+        76.51
+      ],
+      "pole_shift_pp": -25.9,
+      "sign_category": "positive"
+    },
+    {
+      "key": "dpt_large",
+      "label": "DPT-Large",
+      "family": "Relative (single-frame)",
+      "is_video": false,
+      "G": 0.8756,
+      "orbit_poles_pct": 57.27,
+      "orbit_poles_ci": [
+        6.64,
+        100.18
+      ],
+      "orbit_bare_pct": 93.88,
+      "orbit_bare_ci": [
+        60.34,
+        129.39
+      ],
+      "pole_shift_pp": -36.61,
+      "sign_category": "positive"
+    },
+    {
+      "key": "marigold",
+      "label": "Marigold (3 seeds)",
+      "family": "Diffusion (single-frame)",
+      "is_video": false,
+      "G": 0.8888,
+      "orbit_poles_pct": 60.05,
+      "orbit_poles_ci": [
+        41.41,
+        83.98
+      ],
+      "orbit_bare_pct": 69.62,
+      "orbit_bare_ci": [
+        36.28,
+        109.83
+      ],
+      "pole_shift_pp": -9.57,
+      "sign_category": "positive"
+    },
+    {
+      "key": "zoedepth",
+      "label": "ZoeDepth",
+      "family": "Metric (single-frame)",
+      "is_video": false,
+      "G": 1.0837,
+      "orbit_poles_pct": 78.87,
+      "orbit_poles_ci": [
+        53.32,
+        110.41
+      ],
+      "orbit_bare_pct": 81.34,
+      "orbit_bare_ci": [
+        61.06,
+        102.51
+      ],
+      "pole_shift_pp": -2.48,
+      "sign_category": "positive"
+    }
+  ]
+}

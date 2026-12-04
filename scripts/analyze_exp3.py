@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Analyze Experiment 3 predictions (footprints/craters, cropped Cam B, cosine tuning, sphere check).
+"""Analyze Experiment 3 predictions (footprints/craters, upright cropped Cam B, cosine tuning, sphere check).
 
-Outputs JSON matching the exact schema of ``results/exp3_rotation_and_footprints.json``.
+Outputs JSON matching the exact schema of ``results/exp3_light_from_above_final.json``.
 """
 
 from __future__ import annotations
@@ -187,13 +187,18 @@ def _analyze_archive_relief(
                             s_top.append(float(np.mean(t_seed)))
                         if b_seed:
                             s_bot.append(float(np.mean(b_seed)))
-                    fl_seed = []
-                    for az in (0, 180):
-                        v0, v1 = vals.get((az, 0), float("nan")), vals.get((az, 180), float("nan"))
+                        fl_seed = []
+                        for az in (0, 180):
+                            v0, v1 = vals.get((az, 0), float("nan")), vals.get((az, 180), float("nan"))
+                            if np.isfinite(v0) and np.isfinite(v1) and abs(v0) > 1e-7 and abs(v1) > 1e-7:
+                                fl_seed.append(float((v0 > 0.0) != (v1 > 0.0)))
+                        if fl_seed:
+                            fl_acc.append(float(np.mean(fl_seed)))
+                    else:
+                        # Angled view: upright only, front-lit (az=0) vs back-lit (az=180)
+                        v0, v1 = vals.get((0, 0), float("nan")), vals.get((180, 0), float("nan"))
                         if np.isfinite(v0) and np.isfinite(v1) and abs(v0) > 1e-7 and abs(v1) > 1e-7:
-                            fl_seed.append(float((v0 > 0.0) != (v1 > 0.0)))
-                    if fl_seed:
-                        fl_acc.append(float(np.mean(fl_seed)))
+                            fl_acc.append(float((v0 > 0.0) != (v1 > 0.0)))
             cam_a_top.append(float(np.mean(s_top)) if s_top else float("nan"))
             cam_a_bot.append(float(np.mean(s_bot)) if s_bot else float("nan"))
             cam_a_fl.append(float(np.mean(s_fla)) if s_fla else float("nan"))
@@ -207,16 +212,13 @@ def _analyze_archive_relief(
                     if not cp_p.exists():
                         continue
                     zpc = np.load(cp_p)
-                    pair_fl = []
-                    for az in ("000", "180"):
-                        k0, k1 = f"az{az}_rot000", f"az{az}_rot180"
-                        if k0 in zpc.files and k1 in zpc.files:
-                            v0 = _score_one_frame(zpc[k0], mkey, gtc["gt_z"], gtc["shape"], gtc["ring"], 0)
-                            v1 = _score_one_frame(zpc[k1], mkey, gtc["gt_z"], gtc["shape"], gtc["ring"], 180)
-                            if np.isfinite(v0) and np.isfinite(v1) and abs(v0) > 1e-7 and abs(v1) > 1e-7:
-                                pair_fl.append(float((v0 > 0.0) != (v1 > 0.0)))
-                    if pair_fl:
-                        c_fl.append(float(np.mean(pair_fl)))
+                    # Upright cropped Cam B only: front-lit (az=0) vs back-lit (az=180)
+                    k0, k1 = "az000_rot000", "az180_rot000"
+                    if k0 in zpc.files and k1 in zpc.files:
+                        v0 = _score_one_frame(zpc[k0], mkey, gtc["gt_z"], gtc["shape"], gtc["ring"], 0)
+                        v1 = _score_one_frame(zpc[k1], mkey, gtc["gt_z"], gtc["shape"], gtc["ring"], 0)
+                        if np.isfinite(v0) and np.isfinite(v1) and abs(v0) > 1e-7 and abs(v1) > 1e-7:
+                            c_fl.append(float((v0 > 0.0) != (v1 > 0.0)))
                 cam_b_crop_fl.append(float(np.mean(c_fl)) if c_fl else float("nan"))
 
         fl_a, fl_a_ci = compute_flip180_rate(cam_a_fl, seed=300)
@@ -242,10 +244,10 @@ def _analyze_archive_relief(
             "camA_bot_acc": round(bot_acc, 4) if np.isfinite(bot_acc) else None,
             "camA_flip180": fl_a,
             "camA_flip180_ci": fl_a_ci,
-            "camB_crop_flip180": fl_c,
-            "camB_crop_flip180_ci": fl_c_ci,
-            "camB_full_flip180": fl_b,
-            "camB_full_flip180_ci": fl_b_ci,
+            "camB_crop_front_vs_back_flip": fl_c,
+            "camB_crop_front_vs_back_flip_ci": fl_c_ci,
+            "camB_full_front_vs_back_flip": fl_b,
+            "camB_full_front_vs_back_flip_ci": fl_b_ci,
             "phi0_deg": phi0,
             "r2_cosine": r2c,
             "sh180_deg": sh180,
@@ -257,29 +259,27 @@ def _analyze_archive_relief(
         if m["pass_sphere_090"] is True
         and not m["model"].endswith("_rotft")
         and m["camA_flip180"] is not None
-        and m["camB_crop_flip180"] is not None
-        and m["camB_full_flip180"] is not None
+        and m["camB_crop_front_vs_back_flip"] is not None
+        and m["camB_full_front_vs_back_flip"] is not None
     ]
     if valid_crop:
         mean_a = 100.0 * float(np.mean([m["camA_flip180"] for m in valid_crop]))
-        mean_c = 100.0 * float(np.mean([m["camB_crop_flip180"] for m in valid_crop]))
-        mean_b = 100.0 * float(np.mean([m["camB_full_flip180"] for m in valid_crop]))
+        mean_c = 100.0 * float(np.mean([m["camB_crop_front_vs_back_flip"] for m in valid_crop]))
+        mean_b = 100.0 * float(np.mean([m["camB_full_front_vs_back_flip"] for m in valid_crop]))
         tot_drop = max(mean_a - mean_b, 1e-8)
         rescue_split = {
-            "camA": round(mean_a, 1),
-            "cropB": round(mean_c, 1),
-            "fullB": round(mean_b, 1),
+            "camA_rot180_pct": round(mean_a, 2),
+            "camB_crop_upright_front_vs_back_pct": round(mean_c, 2),
+            "camB_full_upright_front_vs_back_pct": round(mean_b, 2),
             "local_oblique_pct": round(100.0 * (mean_a - mean_c) / tot_drop, 1),
             "horizon_pct": round(100.0 * (mean_c - mean_b) / tot_drop, 1),
         }
 
     return {
-        "experiment": "exp3_rotation_and_footprints",
+        "experiment": "exp3_light_from_above",
         "hypothesis": "H2",
-        "n_sun397_test": 30,
         "n_relief_scenes": len(scenes),
-        "cropped_rescue_split": rescue_split,
-        "sun397_models": [],
+        "local_tilt_vs_horizon_split": rescue_split,
         "footprint_models": fp_models,
     }
 

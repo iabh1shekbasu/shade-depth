@@ -17,11 +17,11 @@ from src.rendering import pbr_library as CPL
 def render_experiment4(
     out_dir: Path,
     cfg: dict,
-    mode: str = "pure_moving_shadow",
+    mode: str = "orbiting_sun",
     smoke: bool = False,
     threads: int = 8,
 ) -> list[Path]:
-    """Render Experiment 4 static-ball clips under pure moving shadows or orbiting sun."""
+    """Render Experiment 4 static-ball clips under a physically orbiting sun with 3 reference poles."""
     set_seed(int(cfg["seed"]))
     rcfg = cfg["rendering"]
     width, height = rcfg["smoke_resolution"] if smoke else rcfg["resolution"]
@@ -66,11 +66,8 @@ def render_experiment4(
         clip_dir.mkdir(parents=True, exist_ok=True)
         for fi in range(n_frames):
             frac = fi / max(n_frames - 1, 1)
-            if mode == "pure_moving_shadow":
-                dir_vec = (0.12, -0.60 + 0.95 * frac, 0.78)
-            else:
-                az = math.radians(-50.0 + 100.0 * frac)
-                dir_vec = (math.sin(az) * 0.65, -math.cos(az) * 0.65, 0.76)
+            az = math.radians(-50.0 + 100.0 * frac)
+            dir_vec = (math.sin(az) * 0.65, -math.cos(az) * 0.65, 0.76)
             CPL.set_sun_direction(sun, dir_vec)
             png_path = clip_dir / f"frame_{fi:03d}.png"
             depth, oidx = CPL.render_rgb_and_passes(scene, str(png_path), str(aux_dir), need_passes=True)
@@ -96,7 +93,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Render Experiment 4 (moving light, stationary ball) in Cycles.")
     parser.add_argument("--config", default="configs/exp4.yaml")
     parser.add_argument("--out", required=True)
-    parser.add_argument("--mode", default="pure_moving_shadow", choices=["pure_moving_shadow", "orbiting_sun"])
+    parser.add_argument("--mode", default="orbiting_sun", choices=["orbiting_sun"])
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()

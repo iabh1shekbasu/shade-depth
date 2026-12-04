@@ -1,4 +1,4 @@
-"""Experiment 2 readouts: calibrated corridor depth ratio R, contact-shadow multiplier, and 6-stage ladder."""
+"""Experiment 2 readouts: calibrated corridor depth ratio R, Brunswik ratio, and Thouless ratio."""
 
 from __future__ import annotations
 
@@ -25,50 +25,63 @@ def corridor_depth_ratio(
     return float(z_far / z_near)
 
 
-def shadow_log_multiplier(r_with_shadow: float, r_no_shadow: float) -> float:
-    """Compute log contact-shadow grounding multiplier ``log(R_shadow) / log(R_noshadow)``."""
-    if r_with_shadow <= 1.001 or r_no_shadow <= 1.001:
+def brunswik_ratio(r_value: float, r_gt: float = 1.901) -> float:
+    """Compute linear Brunswik constancy ratio ``(R - 1) / (R_GT - 1)`` (fractional % of truth)."""
+    if not np.isfinite(r_value) or abs(r_gt - 1.0) < 1e-9:
         return float("nan")
-    return float(math.log(r_with_shadow) / math.log(r_no_shadow))
+    return float((r_value - 1.0) / (r_gt - 1.0))
+
+
+def thouless_ratio(r_value: float, r_gt: float = 1.901) -> float:
+    """Compute logarithmic Thouless constancy ratio ``ln(R) / ln(R_GT)``."""
+    if not np.isfinite(r_value) or r_value <= 0.0 or r_gt <= 1.0:
+        return float("nan")
+    return float(math.log(r_value) / math.log(r_gt))
+
+
+def shadow_log_multiplier(r_shadow_on: float, r_shadow_off: float) -> float:
+    """Compute log shadow multiplier ``log(R_shadow_on) / log(R_shadow_off)``."""
+    if r_shadow_on <= 1.001 or r_shadow_off <= 1.001:
+        return float("nan")
+    return float(math.log(r_shadow_on) / math.log(r_shadow_off))
 
 
 def measure_corridor_pair(
-    pred_noshadow: np.ndarray,
-    pred_shadow: np.ndarray,
+    pred_shadow_off: np.ndarray,
+    pred_shadow_on: np.ndarray,
     mask_near: np.ndarray,
     mask_far: np.ndarray,
     raw_output_type: str,
     gt_z_empty: np.ndarray | None = None,
+    r_gt: float = 1.901,
     erode_px: int = 3,
 ) -> dict[str, float]:
-    """Evaluate one calibrated corridor with and without contact shadows.
+    """Evaluate one calibrated corridor under shadow off vs shadow on.
 
-    Ported from ``fixes_abc/run_fixB_all.py:run_fix_b2_exp2_models``:
-      - Metric models are evaluated strictly in raw metric metres.
-      - Relative models (DA3-Large, DA3-Mono-Large) are 2-pass affine-aligned to ``gt_z_empty``
-        over background pixels excluding a 6-px dilation around both spheres.
+    Metric models are evaluated in raw metric metres. Relative models (DA3-Large,
+    DA3-Mono-Large) are 2-pass affine-aligned to ``gt_z_empty`` over background pixels
+    excluding a 6-px dilation around both spheres.
     """
     mn = np.asarray(mask_near, dtype=bool)
     mf = np.asarray(mask_far, dtype=bool)
     if raw_output_type == "metric_depth":
-        z_no = np.asarray(pred_noshadow, dtype=np.float64)
-        z_sh = np.asarray(pred_shadow, dtype=np.float64)
+        z_off = np.asarray(pred_shadow_off, dtype=np.float64)
+        z_on = np.asarray(pred_shadow_on, dtype=np.float64)
     else:
         if gt_z_empty is None:
             raise ValueError("Relative models in Exp 2 require gt_z_empty for background alignment.")
         gt64 = np.asarray(gt_z_empty, dtype=np.float64)
         bg = (~ndimage.binary_dilation(mn | mf, iterations=6)) & np.isfinite(gt64) & (gt64 > 0.2) & (gt64 < 30.0)
-        z_no = align_depth_map(pred_noshadow, raw_output_type, gt64, bg, force_align=True)
-        z_sh = align_depth_map(pred_shadow, raw_output_type, gt64, bg, force_align=True)
-    r_no = corridor_depth_ratio(z_no, mn, mf, erode_px=erode_px)
-    r_sh = corridor_depth_ratio(z_sh, mn, mf, erode_px=erode_px)
-    return {"R_noshadow": r_no, "R_shadow": r_sh, "log_mult": shadow_log_multiplier(r_sh, r_no)}
-
-
-def ladder_geometric_pct(ratios: list[float] | np.ndarray) -> float:
-    """Compute geometric-mean depth expansion percentage ``(gmean(R) - 1) * 100`` for one ladder stage."""
-    vs = [float(v) for v in ratios if np.isfinite(v) and float(v) > 0.0]
-    if not vs:
-        return float("nan")
-    gmean = math.exp(sum(math.log(v) for v in vs) / len(vs))
-    return float((gmean - 1.0) * 100.0)
+        z_off = align_depth_map(pred_shadow_off, raw_output_type, gt64, bg, force_align=True)
+        z_on = align_depth_map(pred_shadow_on, raw_output_type, gt64, bg, force_align=True)
+    r_off = corridor_depth_ratio(z_off, mn, mf, erode_px=erode_px)
+    r_on = corridor_depth_ratio(z_on, mn, mf, erode_px=erode_px)
+    return {
+        "R_shadow_off": r_off,
+        "R_shadow_on": r_on,
+        "brunswik_shadow_off": brunswik_ratio(r_off, r_gt),
+        "brunswik_shadow_on": brunswik_ratio(r_on, r_gt),
+        "thouless_shadow_off": thouless_ratio(r_off, r_gt),
+        "thouless_shadow_on": thouless_ratio(r_on, r_gt),
+        "log_mult": shadow_log_multiplier(r_on, r_off),
+    }

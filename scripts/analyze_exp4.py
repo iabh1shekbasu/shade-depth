@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Analyze Experiment 4 predictions/measurements to produce ``results/exp4_moving_light.json``.
+"""Analyze Experiment 4 orbiting-sun predictions/measurements to produce ``results/exp4_moving_light_final.json``.
 
-Ports the exact signed ``A_ref / G`` and ``A_noref / G`` readouts (normalized by each model's
-own real-motion gain ``G``) with joint 10,000-layout bootstrap CIs from ``analyze_cycles_exp4.py``
-and ``killtests/video_depth_pilot/scripts/analyze.py``.
+Computes signed ``A_ref / G`` (3 static reference poles) and ``A_noref / G`` (bare floor),
+normalized by each model's own real-motion gain ``G``, with joint 10,000-layout bootstrap CIs.
 """
 
 from __future__ import annotations
@@ -160,15 +159,14 @@ def _analyze_clean_renders(
             "label": spec.label,
             "family": spec.family,
             "G": stat["G"],
-            "pure_ref": stat["A_ref_over_G_pct"],
-            "pure_ref_ci": stat["A_ref_over_G_ci_pct"],
-            "pure_bare": None,
-            "pure_bare_ci": [None, None],
-            "orbit_ref": orb["A_ref_over_G_pct"] if orb else None,
-            "orbit_ref_ci": orb["A_ref_over_G_ci_pct"] if orb else [None, None],
+            "orbit_poles_pct": stat["A_ref_over_G_pct"],
+            "orbit_poles_ci": stat["A_ref_over_G_ci_pct"],
+            "orbit_bare_pct": None,
+            "orbit_bare_ci": [None, None],
         })
     return {
         "experiment": "exp4_moving_light",
+        "hypothesis": "H2",
         "n_layouts": len(clip_dirs),
         "static_drift_max": 0.0,
         "models": models_out,
@@ -176,13 +174,11 @@ def _analyze_clean_renders(
 
 
 def main() -> None:
-    """CLI entry point for Experiment 4 signed A/G analysis."""
-    parser = argparse.ArgumentParser(description="Analyze Experiment 4 moving-light outputs into canonical JSON.")
-    parser.add_argument("--stim-dir", required=True, help="Pure moving-shadow stimulus directory.")
+    """CLI entry point for Experiment 4 signed orbiting-sun A/G analysis."""
+    parser = argparse.ArgumentParser(description="Analyze Experiment 4 orbiting-sun outputs into canonical JSON.")
+    parser.add_argument("--stim-dir", required=True, help="Orbiting-sun stimulus directory.")
     parser.add_argument("--preds-dir", required=True, help="Predictions or measurement JSON directory (comma-separated for multiple).")
-    parser.add_argument("--orbit-stim-dir", default=None, help="Optional orbiting-sun stimulus directory.")
-    parser.add_argument("--orbit-preds-dir", default=None, help="Optional orbiting-sun measurement dirs (comma-separated).")
-    parser.add_argument("--out", required=True, help="Output JSON path (same schema as results/exp4_moving_light.json).")
+    parser.add_argument("--out", required=True, help="Output JSON path (same schema as results/exp4_moving_light_final.json).")
     parser.add_argument("--models", default="all", help="'all' or comma-separated model keys.")
     args = parser.parse_args()
 
@@ -196,40 +192,32 @@ def main() -> None:
 
     is_archive = any(list(d.glob("meas_*.json")) for d in meas_dirs if d.is_dir())
     if not is_archive:
-        orbit_stim = Path(args.orbit_stim_dir) if args.orbit_stim_dir else None
-        orbit_pred = Path(args.orbit_preds_dir.split(",")[0].strip()) if args.orbit_preds_dir else None
-        res = _analyze_clean_renders(stim_dir, meas_dirs[0], keys, orbit_stim_dir=orbit_stim, orbit_preds_dir=orbit_pred)
+        res = _analyze_clean_renders(stim_dir, meas_dirs[0], keys)
     else:
-        orbit_dirs = [Path(p.strip()) for p in (args.orbit_preds_dir or "").split(",") if p.strip()]
-        orbit_stim = Path(args.orbit_stim_dir) if args.orbit_stim_dir else None
         models_out: list[dict[str, Any]] = []
         static_max = 0.0
         for mkey in keys:
             spec = MODEL_SPECS[mkey]
-            pure = _summarize_archive_mode(stim_dir, meas_dirs, mkey, align="g")
-            if pure is None:
+            orb = _summarize_archive_mode(stim_dir, meas_dirs, mkey, align="g")
+            if orb is None:
                 continue
-            if "S_static_mean" in pure and np.isfinite(pure["S_static_mean"]):
-                static_max = max(static_max, abs(pure["S_static_mean"]))
-            orb = _summarize_archive_mode(orbit_stim, orbit_dirs, mkey, align="g") if (orbit_stim and orbit_dirs) else None
-            if orb and "S_static_mean" in orb and np.isfinite(orb["S_static_mean"]):
+            if "S_static_mean" in orb and np.isfinite(orb["S_static_mean"]):
                 static_max = max(static_max, abs(orb["S_static_mean"]))
             models_out.append({
                 "key": mkey,
                 "label": spec.label,
                 "family": spec.family,
-                "G": pure["G"],
-                "pure_ref": pure["A_ref_over_G_pct"],
-                "pure_ref_ci": pure["A_ref_over_G_ci_pct"],
-                "pure_bare": pure.get("A_noref_over_G_pct"),
-                "pure_bare_ci": pure.get("A_noref_over_G_ci_pct", [None, None]),
-                "orbit_ref": orb["A_ref_over_G_pct"] if orb else None,
-                "orbit_ref_ci": orb["A_ref_over_G_ci_pct"] if orb else [None, None],
+                "G": round(float(orb["G"]), 4),
+                "orbit_poles_pct": round(float(orb["A_ref_over_G_pct"]), 2),
+                "orbit_poles_ci": [round(float(x), 2) for x in orb["A_ref_over_G_ci_pct"]],
+                "orbit_bare_pct": round(float(orb["A_noref_over_G_pct"]), 2) if orb.get("A_noref_over_G_pct") is not None else None,
+                "orbit_bare_ci": [round(float(x), 2) for x in orb["A_noref_over_G_ci_pct"]] if orb.get("A_noref_over_G_ci_pct") else [None, None],
             })
-        models_out.sort(key=lambda r: r["pure_ref"] if r["pure_ref"] is not None else 999.0)
+        models_out.sort(key=lambda r: r["orbit_poles_pct"] if r["orbit_poles_pct"] is not None else 999.0)
         n_lay = sum(1 for d in stim_dir.iterdir() if d.is_dir() and d.name.startswith("L"))
         res = {
             "experiment": "exp4_moving_light",
+            "hypothesis": "H2",
             "n_layouts": n_lay,
             "static_drift_max": round(static_max, 5),
             "models": models_out,

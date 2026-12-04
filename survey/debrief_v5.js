@@ -134,7 +134,7 @@
         participant_id: 'DEMO_V5_01',
         version: D1.version,
         seed: 20261204,
-        instr: 'apparent',
+        instr: 'objective_scene',
         calibration_status: 'done',
         calibration_slider_moved: true,
         px_per_mm: 3.7734,

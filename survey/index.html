@@ -508,9 +508,10 @@
   const qs = new URLSearchParams(location.search);
   const TEST_MODE = qs.get('test') === '1';
   const DEBRIEF_DEMO = qs.get('debrief_demo') === '1';
-  const INSTR = qs.get('instr') === 'objective' ? 'objective' : 'apparent';
+  const rawInstr = qs.get('instr');
+  const INSTR = (rawInstr === 'objective' || rawInstr === 'objective_scene') ? rawInstr : 'objective_scene';
   const TEXT1 = {
-    apparent: 'Resize the lower sphere until the two spheres look the same size, as objects in the scene.',
+    objective_scene: 'Resize the lower sphere until the two spheres look the same size, as objects in the scene.',
     objective: 'Imagine the scene is real. Resize the lower sphere until the two spheres would be the same physical size in the real corridor.'
   };
   const STIM_MM = 160, COARSE = 1.03, FINE = 1.005, SMIN = 0.4, SMAX = 4.5;

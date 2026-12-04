@@ -325,6 +325,7 @@ def main() -> None:
                 },
                 overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
             })""")
+            assert state["p1Data"]["meta"]["instr"] == "objective_scene", f"Unexpected instr: {state['p1Data']['meta']['instr']}"
             assert "Test Participant Private Name" not in json.dumps(state["p1Data"])
             assert "Test Participant Private Name" not in json.dumps(state["p2Data"])
             assert len(posts) == 0, f"Unexpected real POSTs in test mode: {posts}"

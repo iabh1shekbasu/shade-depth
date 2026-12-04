@@ -26,7 +26,7 @@
 - **Two conditions:**
   1. **`shadow off`:** Same control as Experiment 1 `N2`: identical scene, geometry, camera, and lighting, with only the balls' cast shadows switched off (`visible_shadow = False`).
   2. **`shadow on`:** Full physical rendering with each ball casting its contact shadow onto the corridor floor.
-- **Task:** Method of adjustment on the near (lower) sphere. Participants resize the lower sphere using the Smaller / Bigger / Confirm buttons, Up/Down arrow keys (Shift for fine steps), or mouse wheel until both spheres look the same size as objects in the scene (default `apparent` instruction; optional `?instr=objective` query parameter recorded in metadata).
+- **Task:** Method of adjustment on the near (lower) sphere. Participants resize the lower sphere using the Smaller / Bigger / Confirm buttons, Up/Down arrow keys (Shift for fine steps), or mouse wheel under the default **objective (as objects in the scene)** instruction (recorded in metadata as `instr = "objective_scene"`): *"Resize the lower sphere until the two spheres look the same size, as objects in the scene."* An optional `?instr=objective` query parameter is also supported and recorded in metadata.
 - **Screen calibration:** Standard credit/ID card width slider (85.6 mm) before Part 1 (optional skip defaults to `3.7734` CSS px/mm; calibration status is recorded).
 
 ### 2.2 Trial Structure and Counts (~5 to 6 minutes)

@@ -23,4 +23,5 @@ pyarrow==26.0.1
 # Blender 4.3.0 (bpy) is maintained in a dedicated Python 3.11 rendering environment
 # (bpy==4.3.0, numpy==1.26.4, scipy==1.14.1, Pillow==13.0.0).
 # Optional external model repositories (MoGe-2, Depth Anything 3, Metric3D v2,
-# Video Depth Anything, DepthCrafter, DSINE, Lotus) are installed via scripts/download_models.py.
+# Video Depth Anything, DepthCrafter, DSINE, Lotus) require separate setup. See docs/HF_INFERENCE.md.
+zstandard>=0.22,<1

@@ -65,8 +65,8 @@ class DepthCrafterWrapper(BaseModelWrapper):
             output_type="np",
             guidance_scale=1.0,
             num_inference_steps=5,
-            window_size=len(frames),
-            overlap=0,
+            window_size=110,
+            overlap=25,
             generator=gen,
         ).frames[0]
-        return np.asarray(res[..., 0], dtype=np.float32)
+        return np.asarray(res.mean(axis=-1), dtype=np.float32)

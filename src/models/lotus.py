@@ -50,6 +50,8 @@ class LotusNormalsWrapper(BaseModelWrapper):
         rgb = np.asarray(image.convert("RGB"), dtype=np.float32) / 127.5 - 1.0
         tensor = torch.from_numpy(rgb).permute(2, 0, 1).unsqueeze(0).to(self.device)
         gen = torch.Generator(device=self.device).manual_seed(seed)
+        tensor = tensor.to(dtype=self.pipe.unet.dtype)
+        task = torch.tensor([[1.0, 0.0]], device=self.device)
         pred = self.pipe(
             rgb_in=tensor,
             prompt="",
@@ -57,7 +59,7 @@ class LotusNormalsWrapper(BaseModelWrapper):
             generator=gen,
             output_type="np",
             timesteps=[999],
-            task_emb=torch.tensor([[1, 0]], device=self.device, dtype=tensor.dtype),
+            task_emb=torch.cat([task.sin(), task.cos()], dim=-1).to(tensor.dtype),
         ).images[0]
         normals = pred.astype(np.float32) * 2.0 - 1.0
         norms = np.linalg.norm(normals, axis=-1, keepdims=True)

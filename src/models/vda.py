@@ -49,5 +49,5 @@ class VideoDepthAnythingWrapper(BaseModelWrapper):
     ) -> np.ndarray:
         """Predict native clip disparity of shape (T, H, W)."""
         stack = np.stack([np.asarray(f, dtype=np.uint8) for f in frames], axis=0)
-        depths, _ = self.model.infer_video_depth(stack, target_fps=16, input_size=518, device=self.device)
+        depths, _ = self.model.infer_video_depth(stack, 30, input_size=518, device=self.device)
         return np.asarray(depths, dtype=np.float32)

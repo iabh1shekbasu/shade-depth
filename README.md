@@ -467,7 +467,7 @@ python3 -m pip install -r requirements-cpu.txt
 bash scripts/reproduce_main.sh
 ```
 
-The first run automatically downloads only `shade_eval_bundle_v1.tar.gz` (43.3 MiB) from the [public SHADE dataset](https://huggingface.co/datasets/iabhishekbasu/SHADE/tree/d6c3d2f30a21c254bff84a63c8559018b5c002b2). The downloader pins the dataset revision and verifies SHA-256 before unpacking into `data/`. No account, model weights, raw prediction shards, GPU or Blender are required.
+The first run automatically downloads only `shade_eval_bundle_v1.tar.gz` (43.3 MiB) from the [public SHADE dataset](https://huggingface.co/datasets/iabhishekbasu/SHADE/tree/main). The downloader pins the dataset revision and verifies SHA-256 before unpacking into `data/`. No account, model weights, raw prediction shards, GPU or Blender are required.
 
 The script recomputes the main measurements for all five experiments and compares them with the published JSON. For Experiment 2 it combines the original six models from Hugging Face with the five additional models in [the per-image calibration runs](results/exp2_calibration_runs.json). It also exports CSV tables and figures from the checked results. Set `REPRO_OUT_DIR` to keep these in a chosen folder. By default the script prints a temporary output directory.
 
@@ -480,9 +480,27 @@ HF_HUB_OFFLINE=1 SHADE_DATA_DIR=./data REPRO_OUT_DIR=./repro_out bash scripts/re
 
 To regenerate the light and dark README charts, run `python3 scripts/make_readme_figures.py` in the full environment.
 
-### Level (b): Full Re-Render and Model Inference (Blender 4.3 + GPU)
+### Fresh inference from Hugging Face
 
-Install the full inference environment with `conda env create -f environment.yml && conda activate shade-depth`. The [per-experiment stimulus archives](https://huggingface.co/datasets/iabhishekbasu/SHADE/tree/main) are optional for CPU reproduction.
+Use the released RGB images and video frames to generate new predictions without Blender. The runner checks SHA-256 and input counts, keeps the archives in the Hugging Face cache, and unpacks them separately from the evaluation bundle. Start with one small model on the four corridors.
+
+```bash
+conda env create -f environment.yml
+conda activate shade-depth
+python scripts/infer_hf.py --plan
+python scripts/infer_hf.py --experiments exp2 --models da2_small --device auto
+python scripts/analyze_exp2.py --stim-dir data/hf-stimuli/exp2 --preds-dir outputs/hf/exp2 --models da2_small --out outputs/hf/exp2/results.json
+```
+
+For the **full roster**, follow the [model setup and storage guide](docs/HF_INFERENCE.md) first. Then run all five experiments with the following command.
+
+```bash
+python scripts/infer_hf.py --device cuda --resume
+```
+
+Use `--download-only` to stage just the stimuli, or select a subset with `--experiments exp4 exp5 --models vda_small`. The runner saves fresh raw predictions and metadata in `outputs/hf/`. Use the CPU workflow above to verify the published tables from saved measurements. The full sweep and clip runs can require substantial GPU time and disk space.
+
+### Level (b): Full Re-Render and Model Inference (Blender 4.3 + GPU)
 
 Install Blender 4.3 (`bpy==4.3.0`) in a separate Python 3.11 environment so its bundled OpenColorIO/OpenImageIO libraries stay isolated from PyTorch:
 

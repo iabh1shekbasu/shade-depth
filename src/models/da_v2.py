@@ -28,7 +28,7 @@ class DepthAnythingV2Wrapper(BaseModelWrapper):
         self.model = AutoModelForDepthEstimation.from_pretrained(hf_id, local_files_only=local_files_only)
         if weights_path is not None:
             state = torch.load(weights_path, map_location="cpu", weights_only=True)
-            self.model.load_state_dict(state, strict=False)
+            self.model.load_state_dict(state.get("state_dict", state), strict=True)
         self.model = self.model.to(device).eval()
 
     @torch.inference_mode()

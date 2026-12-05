@@ -32,5 +32,5 @@ class DSINEWrapper(BaseModelWrapper):
         fx_px: float | None = None,
     ) -> np.ndarray:
         """Predict camera-frame surface normals of shape (H, W, 3)."""
-        out = self.predictor.infer_pil(image.convert("RGB"))[0]
+        out = self.predictor.infer_pil(np.array(image.convert("RGB")))[0]
         return out.permute(1, 2, 0).detach().cpu().numpy().astype(np.float32)

@@ -3,18 +3,6 @@
 from __future__ import annotations
 
 from src.models.base import BaseModelWrapper, ModelSpec
-from src.models.da3 import DepthAnything3Wrapper
-from src.models.da_v2 import DepthAnythingV2Wrapper
-from src.models.depth_pro import DepthProWrapper
-from src.models.depthcrafter import DepthCrafterWrapper
-from src.models.dpt import DPTLargeWrapper
-from src.models.dsine import DSINEWrapper
-from src.models.lotus import LotusNormalsWrapper
-from src.models.marigold import MarigoldWrapper
-from src.models.metric3d_v2 import Metric3DV2Wrapper
-from src.models.moge2 import MoGe2Wrapper
-from src.models.vda import VideoDepthAnythingWrapper
-from src.models.zoedepth import ZoeDepthWrapper
 
 MODEL_SPECS: dict[str, ModelSpec] = {
     "da2_small": ModelSpec("da2_small", "DA-V2-Small", "relative", "depth-anything/Depth-Anything-V2-Small-hf", "24.8M", "disparity", ("exp1", "exp2", "exp3", "exp4", "exp5")),
@@ -40,30 +28,6 @@ MODEL_SPECS: dict[str, ModelSpec] = {
     "da2_large_rotft": ModelSpec("da2_large_rotft", "DA-V2-L (RotFT)", "finetuned", "depth-anything/Depth-Anything-V2-Large-hf + rotation fine-tune", "335.3M", "disparity", ("exp3",)),
 }
 
-_WRAPPER_BY_KEY: dict[str, type[BaseModelWrapper]] = {
-    "da2_small": DepthAnythingV2Wrapper,
-    "da2_base": DepthAnythingV2Wrapper,
-    "da2_large": DepthAnythingV2Wrapper,
-    "da2_small_rotft": DepthAnythingV2Wrapper,
-    "da2_base_rotft": DepthAnythingV2Wrapper,
-    "da2_large_rotft": DepthAnythingV2Wrapper,
-    "da3_large": DepthAnything3Wrapper,
-    "da3mono_large": DepthAnything3Wrapper,
-    "dpt_large": DPTLargeWrapper,
-    "depthpro": DepthProWrapper,
-    "moge2": MoGe2Wrapper,
-    "moge2_normal": MoGe2Wrapper,
-    "metric3d_vitl": Metric3DV2Wrapper,
-    "zoedepth": ZoeDepthWrapper,
-    "marigold": MarigoldWrapper,
-    "marigold_normals": MarigoldWrapper,
-    "lotus_normals": LotusNormalsWrapper,
-    "dsine": DSINEWrapper,
-    "vda_small": VideoDepthAnythingWrapper,
-    "vda_large": VideoDepthAnythingWrapper,
-    "depthcrafter": DepthCrafterWrapper,
-}
-
 
 def list_models(experiment: str | None = None) -> list[str]:
     """Return ordered model keys, optionally filtered to one experiment."""
@@ -82,5 +46,7 @@ def load_model(
     if key not in MODEL_SPECS:
         raise KeyError(f"Unknown model key '{key}'. Expected one of: {list(MODEL_SPECS)}")
     spec = MODEL_SPECS[key]
+    from src.models.wrappers import _WRAPPER_BY_KEY
+
     cls = _WRAPPER_BY_KEY[key]
     return cls(spec=spec, device=device, local_files_only=local_files_only, weights_path=weights_path)

@@ -17,7 +17,7 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square&logo=python&logoColor=white)](environment.yml)
 [![Reproduces on CPU](https://img.shields.io/badge/Reproduces_on_CPU-~30_s-e05a47?style=flat-square)](#reproduce)
 
-[Project Website](https://abasu.ai/CV8505-Project-Results/) · [Visual Study Guide](https://claude.ai/artifact/8P13pFsxgEfm8GWsms2HLa) · [Teaching Notebooks](notebooks/explain/00_index.ipynb) · [Human Study](https://incandescent-hotteok-387c0c.netlify.app/) · [Experiment Numbering](docs/EXPERIMENT_NUMBERING.md)
+[Hugging Face Dataset](https://huggingface.co/datasets/iabhishekbasu/SHADE) · [Project Website](https://abasu.ai/CV8505-Project-Results/) · [Visual Study Guide](https://claude.ai/artifact/8P13pFsxgEfm8GWsms2HLa) · [Teaching Notebooks](notebooks/explain/00_index.ipynb) · [Human Study](https://incandescent-hotteok-387c0c.netlify.app/) · [Experiment Numbering](docs/EXPERIMENT_NUMBERING.md)
 
 </div>
 
@@ -460,19 +460,29 @@ A matched online human study ([live study](https://incandescent-hotteok-387c0c.n
 
 ### Level (a): CPU-Only Recompute (~30 s, No GPU or Blender)
 
-Unpack `shade_eval_bundle_v1.tar.gz` into `data/` (or use the unpacked submission archive), install the Python environment (`conda env create -f environment.yml && conda activate shade-depth`), and run:
+From the repository root, use Python 3.11 in a fresh environment.
 
 ```bash
-SHADE_DATA_DIR=data bash scripts/reproduce_main.sh
+python3 -m pip install -r requirements-cpu.txt
+bash scripts/reproduce_main.sh
 ```
 
-This recomputes every metric and `95%` bootstrap CI across Experiments 1 to 5 from the saved per-image readouts, verifies parity (`max_abs_diff = 0.000000`) against `results/*_final.json`, regenerates `results/csv/*_final.csv`, and rebuilds the summary figures. To regenerate all 12 light/dark README charts directly from `results/*_final.json`:
+The first run automatically downloads only `shade_eval_bundle_v1.tar.gz` (43.3 MiB) from the [public SHADE dataset](https://huggingface.co/datasets/iabhishekbasu/SHADE/tree/d6c3d2f30a21c254bff84a63c8559018b5c002b2). The downloader pins the dataset revision and verifies SHA-256 before unpacking into `data/`. No account, model weights, raw prediction shards, GPU or Blender are required.
+
+The script recomputes the main measurements for all five experiments and compares them with the published JSON. For Experiment 2 it combines the original six models from Hugging Face with the five additional models in [the per-image calibration runs](results/exp2_calibration_runs.json). It also exports CSV tables and figures from the checked results. Set `REPRO_OUT_DIR` to keep these in a chosen folder. By default the script prints a temporary output directory.
+
+**Offline use.** Existing unpacked measurements take precedence. To prepare a machine before disconnecting, run the first command while online. The second command also works with an existing unpacked submission or a populated Hugging Face cache.
 
 ```bash
-python3 scripts/make_readme_figures.py
+python3 scripts/download_data.py --data-dir ./data
+HF_HUB_OFFLINE=1 SHADE_DATA_DIR=./data REPRO_OUT_DIR=./repro_out bash scripts/reproduce_main.sh
 ```
+
+To regenerate the light and dark README charts, run `python3 scripts/make_readme_figures.py` in the full environment.
 
 ### Level (b): Full Re-Render and Model Inference (Blender 4.3 + GPU)
+
+Install the full inference environment with `conda env create -f environment.yml && conda activate shade-depth`. The [per-experiment stimulus archives](https://huggingface.co/datasets/iabhishekbasu/SHADE/tree/main) are optional for CPU reproduction.
 
 Install Blender 4.3 (`bpy==4.3.0`) in a separate Python 3.11 environment so its bundled OpenColorIO/OpenImageIO libraries stay isolated from PyTorch:
 

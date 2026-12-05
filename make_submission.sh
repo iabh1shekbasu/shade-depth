@@ -100,7 +100,7 @@ cp -a "${REPO_DIR}/docs" "${STAGE}/docs"
 cp -a "${REPO_DIR}/notebooks" "${STAGE}/notebooks"
 mkdir -p "${STAGE}/survey"
 cp -a "${REPO_DIR}/survey/ANALYSIS_PLAN.md" "${STAGE}/survey/ANALYSIS_PLAN.md"
-for f in environment.yml requirements.txt LICENSE LICENSE-DATA THIRD_PARTY.md CHANGELOG.md; do
+for f in environment.yml requirements.txt requirements-cpu.txt LICENSE LICENSE-DATA THIRD_PARTY.md CHANGELOG.md; do
   if [[ -f "${REPO_DIR}/${f}" ]]; then
     cp -a "${REPO_DIR}/${f}" "${STAGE}/${f}"
   fi

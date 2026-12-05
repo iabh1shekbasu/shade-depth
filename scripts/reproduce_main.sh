@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Level (a) CPU-only reproduction of SHADE final results (Exps 1 to 5 in presentation order).
 # No GPU and no Blender required: recomputes every experiment from packaged per-unit measurements
-# (shade_eval_bundle_v1.tar.gz unpacked to SHADE_DATA_DIR or data/), regenerates all CSV tables
+# (shade_eval_bundle_v1.tar.gz automatically fetched to SHADE_DATA_DIR or data/), regenerates all CSV tables
 # and 5 figures, diffs against results/*_final.json, and prints PASS or FAIL per experiment.
 set -euo pipefail
 
@@ -11,11 +11,7 @@ ENV_PYTHON="${ENV_PYTHON:-python3}"
 DATA_DIR="${SHADE_DATA_DIR:-${REPO_DIR}/data}"
 OUT_DIR="${REPRO_OUT_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/shade_repro_main_XXXXXX")}"
 
-if [[ ! -d "${DATA_DIR}/exp1" ]]; then
-  echo "ERROR: Packaged evaluation data not found under DATA_DIR=${DATA_DIR}" >&2
-  echo "Unpack shade_eval_bundle_v1.tar.gz into data/ or set SHADE_DATA_DIR=/path/to/unpacked_bundle." >&2
-  exit 1
-fi
+"${ENV_PYTHON}" "${REPO_DIR}/scripts/download_data.py" --data-dir "${DATA_DIR}"
 
 echo "=== SHADE Final Results CPU Reproduction (Exps 1 to 5) ==="
 echo "Repo:    ${REPO_DIR}"

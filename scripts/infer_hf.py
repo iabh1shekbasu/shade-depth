@@ -59,7 +59,7 @@ def clip_frames(name, paths):
     return frames
 
 
-def predict(wrapper, group, seed, clip):
+def predict(wrapper, group, seed, clip, corridor_zoe=False):
     _, paths, fx, rotations = group
     if clip:
         frames = clip_frames(group[0], paths)
@@ -70,12 +70,13 @@ def predict(wrapper, group, seed, clip):
         if len(pred) != len(paths):
             raise ValueError("Incomplete video prediction")
         return {"preds": np.asarray(pred, dtype=np.float32)}
+    infer = wrapper.predict_corridor if corridor_zoe else wrapper.predict
     arrays = {}
     for path in paths:
         image = rgb(path)
         for angle in rotations:
             label = path.stem if len(rotations) == 1 else f"{path.stem}__rot{angle:03d}"
-            raw = wrapper.predict(image.rotate(-angle), seed=seed, fx_px=fx)
+            raw = infer(image.rotate(-angle), seed=seed, fx_px=fx)
             arrays[label] = np.asarray(raw, dtype=np.float32)
     return arrays
 
@@ -91,12 +92,14 @@ def save_group(dest, arrays):
 def run(wrapper, key, items, out, seed, resume):
     clip = key in ("exp4", "exp5")
     out.mkdir(parents=True, exist_ok=True)
+    corridor_zoe = key == "exp2" and wrapper.spec.key == "zoedepth"
+    # Recompute the eight corridor images even on resume to avoid stale postprocessing.
     total = 0
     for i, group in enumerate(items, 1):
         name, paths, _, rotations = group
         dest = out / (name + ".npz")
-        if not (resume and dest.is_file() and dest.stat().st_size):
-            save_group(dest, predict(wrapper, group, seed, clip))
+        if not (resume and not corridor_zoe and dest.is_file() and dest.stat().st_size):
+            save_group(dest, predict(wrapper, group, seed, clip, corridor_zoe))
         total += len(paths) * len(rotations)
         if i % 50 == 0:
             print(f"{out.name}: {i}/{len(items)} groups", flush=True)

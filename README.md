@@ -49,6 +49,7 @@ flowchart LR
 ### Metric vs. Relative Models and Background-Only Alignment
 
 - **Metric depth models** (`Depth Pro`, `MoGe-2`, `Metric3D v2`, `ZoeDepth`) predict physical distance directly in metres, so we read their eroded-mask median depth without rescaling to ground truth.
+  For the corridor experiment only, ZoeDepth uses the original study’s direct bicubic resize of its raw depth map. The other experiments use the standard processor postprocessing. The inference script refreshes all eight ZoeDepth corridor predictions even with `--resume` to replace older outputs.
 - **Relative and diffusion models** (`DA-V2`, `DA3`, `DPT-Large`, `Marigold`, `VDA`, `DepthCrafter`) output scale-and-shift-invariant depth or disparity. We fit a single affine map `(a, b)` on **static, untouched background pixels only** (never on the ball or cast shadow) to put every prediction onto the room's metric floor scale.
 - **Why erode the mask?** Shrinking the ground-truth object mask avoids boundary halo pixels where depth transitions sharply between the ball and the floor behind it.
 

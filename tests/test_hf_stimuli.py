@@ -26,6 +26,25 @@ class StimulusTests(unittest.TestCase):
         (path / "meta.json").write_text(json.dumps(obj))
         return path
 
+    def test_zoe_corridor_resize_is_scoped_and_replaces_old_results(self):
+        model = Mock()
+        model.spec.key = "zoedepth"
+        model.metadata.return_value = {}
+        model.predict_corridor.return_value = np.ones((3, 4))
+        model.predict.return_value = np.zeros((3, 4))
+        paths = [self.root / f"sphere_{v}.png" for v in ("shadow", "noshadow")]
+        for p in paths:
+            Image.new("RGB", (4, 3)).save(p)
+        items = [("room", paths, 500, (0,))]
+        out = self.root / "out"
+        run(model, "exp1", items, out, 0, False)
+        self.assertEqual(model.predict.call_count, 2)
+        model.predict_corridor.assert_not_called()
+        run(model, "exp2", items, out, 0, True)
+        self.assertEqual(model.predict_corridor.call_count, 2)
+        with np.load(out / "corridors.npz") as pairs:
+            np.testing.assert_array_equal(pairs["room__shadow"], np.ones((3, 4)))
+
     def test_room_and_corridor_counts(self):
         room = self.meta("room", {"fx_px": 500})
         (room / "BG_S1.png").touch()

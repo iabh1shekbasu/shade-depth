@@ -70,7 +70,7 @@ def build_derived_json_index(results_dir: Path, index: dict[str, set[str]]) -> N
     for n in (5, 10, 11, 12, 9, 2700, 60):
         index.setdefault(str(n), set()).add("exp1_cast_shadows_final.json(counts)")
 
-    for n in (4, 5, 6):
+    for n in (4, 7, 11, 40, 44):
         index.setdefault(str(n), set()).add("exp2_corridors_final.json(counts)")
 
     e3 = json.loads((results_dir / "exp3_light_from_above_final.json").read_text(encoding="utf-8"))
@@ -119,7 +119,7 @@ def build_protocol_and_toy_constants() -> dict[str, str]:
         "3": "Three / seeds / poles / catch trials",
         "4": "Four / corridors / worlds / CC BY 4.0",
         "5": "Five experiments / 5 min render",
-        "6": "Six notebooks / 6 corridor models",
+        "6": "Six notebooks / six locked study comparators",
         "8": "Human study 8-9 min / E4 8 layouts / 8 left-right pairs",
         "9": "Human study 8-9 min / 9 conditions",
         "10": "S3_med 10 deg / 10k steps",

@@ -33,6 +33,11 @@ corridor_models:
   - zoedepth
   - da3_large
   - da3mono_large
+  - da2_small
+  - da2_base
+  - da2_large
+  - dpt_large
+  - marigold
 
 stats:
   n_bootstrap: 10000

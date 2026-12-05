@@ -34,6 +34,13 @@ class DepthAnything3Wrapper(BaseModelWrapper):
     ) -> np.ndarray:
         """Predict native float32 relative depth map resized to input resolution."""
         w, h = image.size
+        if hasattr(self, "process_res"):
+            # Match the original corridor inference and interpolation exactly.
+            pred = self.model.inference([image.convert("RGB")], process_res=self.process_res).depth[0]
+            tensor = torch.as_tensor(pred, dtype=torch.float32)[None, None]
+            return torch.nn.functional.interpolate(
+                tensor, size=(h, w), mode="bilinear", align_corners=False
+            )[0, 0].cpu().numpy()
         pred = self.model.inference([image.convert("RGB")]).depth[0]
         arr = np.asarray(pred, dtype=np.float32)
         if arr.shape != (h, w):

@@ -162,7 +162,8 @@ def build_exp2(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], floa
     if not raw_p.exists():
         raise FileNotFoundError(f"Missing Exp 2 per-corridor measurements: {raw_p}")
     raw = json.loads(raw_p.read_text(encoding="utf-8"))
-    per_m = raw["corridors_per_model"]
+    from src.corridor_runs import add_corridor_runs
+    per_m = add_corridor_runs(raw, results_dir)["corridors_per_model"]
 
     meta_order = [
         ("depthpro", "Depth Pro", "raw_metric"),
@@ -171,6 +172,11 @@ def build_exp2(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], floa
         ("metric3d_vitl", "Metric3D v2", "raw_metric_exact_fx"),
         ("da3mono_large", "DA3-Mono-Large", "bg_aligned_relative"),
         ("zoedepth", "ZoeDepth", "raw_metric"),
+        ("da2_small", "DA-V2-Small", "bg_aligned_relative"),
+        ("da2_base", "DA-V2-Base", "bg_aligned_relative"),
+        ("da2_large", "DA-V2-Large", "bg_aligned_relative"),
+        ("dpt_large", "DPT-Large", "bg_aligned_relative"),
+        ("marigold", "Marigold", "bg_aligned_relative"),
     ]
     r_gt = float(raw["R_GT_corridors"])
     ln_gt = math.log(r_gt)
@@ -235,6 +241,8 @@ def build_exp2(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], floa
             "shadow_gain_R": round(r_on - r_off, 4),
             "shadow_gain_brunswik_pp": round((br_on - br_off) * 100.0, 2),
             "shadow_gain_thouless": round(th_on - th_off, 4),
+            "mae_ratio_off": round(float(np.mean(np.abs(np.array(r_off_list) - r_gt))), 5),
+            "mae_ratio_on": round(float(np.mean(np.abs(np.array(r_on_list) - r_gt))), 5),
             "per_corridor": per_corr,
         })
 
@@ -243,6 +251,10 @@ def build_exp2(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], floa
         "hypothesis": "H1",
         "hypothesis_text": "Models use cast shadows like people, but some get the effect from shading on the object instead.",
         "n_corridors": 4,
+        "n_models": len(corridors_out),
+        "calibration": "Four native metric models and seven models aligned on the background. Fit reference depth (inverse depth for disparity) from predictions per image, excluding both spheres plus six pixels.",
+        "improved_pairs": sum(abs(c["R_shadow_on"] - r_gt) < abs(c["R_shadow_off"] - r_gt)
+                              for m in corridors_out for c in m["per_corridor"]),
         "corridor_ids": [c["corridor"] for c in corridors_out[0]["per_corridor"]],
         "conditions": ["shadow_off", "shadow_on"],
         "condition_note": "shadow_off uses the same control as Experiment 1 N2: identical room, lighting, and sphere placement with only the balls' shadows switched off.",
@@ -783,7 +795,7 @@ def build_roster(results_dir: Path) -> dict[str, Any]:
         models_out.append(rec)
     return {
         "course": src["course"],
-        "date": "2026-12-04",
+        "date": "2026-12-06",
         "n_checkpoints": len(models_out),
         "models": models_out,
     }
@@ -955,6 +967,7 @@ def main() -> None:
     e5, d5 = build_exp5(results_dir)
     roster = build_roster(results_dir)
 
+    from src.corridor_runs import STUDY_MODELS
     survey_v5_bench = {
         "version": "survey-v5-model-benchmarks",
         "part1_corridors": {
@@ -973,7 +986,7 @@ def main() -> None:
                     "thouless_shadow_on": m["thouless_shadow_on"],
                     "per_corridor": m["per_corridor"],
                 }
-                for m in e2["corridors"]
+                for m in e2["corridors"] if m["model"] in STUDY_MODELS
             ],
         },
         "part2_footprints": p2_bench,

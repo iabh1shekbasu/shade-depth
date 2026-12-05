@@ -109,6 +109,7 @@ done
 # Copy only canonical final-design results JSON and CSV tables (no legacy mixed results JSONs)
 mkdir -p "${STAGE}/results/csv"
 cp -a "${REPO_DIR}"/results/*_final.json "${STAGE}/results/"
+cp -a "${REPO_DIR}/results/exp2_calibration_runs.json" "${STAGE}/results/"
 cp -a "${REPO_DIR}/results/survey_v5_model_benchmarks.json" "${STAGE}/results/"
 cp -a "${REPO_DIR}"/results/csv/*_final.csv "${STAGE}/results/csv/"
 
@@ -171,8 +172,8 @@ This submission package contains the code, configurations, canonical result tabl
 | Exp | Hypothesis | Name | Natural Stimulus Scope | Models | Canonical Results File |
 |---:|---|---|---|---|---|
 | 1 | H1 | Cast shadows | 12 rooms x 9 conditions (2,700 posed + 60 BG) | 11 | `results/exp1_cast_shadows_final.json` |
-| 2 | H1 | Corridors | 4 rendered 768x768 corridors (`shadow off` vs `shadow on`, `R_GT = 1.901`) | 6 | `results/exp2_corridors_final.json` |
-| 3 | H2 | Light from above | 40 3D footprints/craters (overhead 24-dir + upright angled + upright cropped Cam B) + ordinary SUN397 rotation fine-tuning | 18 (+ 3 FT) | `results/exp3_light_from_above_final.json` |
+| 2 | H1 | Corridors | 4 rendered 768x768 corridors (`shadow off` vs `shadow on`, `R_GT = 1.901`) | 11 | `results/exp2_corridors_final.json` |
+| 3 | H2 | Light from above | 40 3D footprints/craters (overhead 24-dir + upright angled + upright cropped Cam B) + ordinary SUN397 rotation fine-tuning | 18 (including 3 FT) | `results/exp3_light_from_above_final.json` |
 | 4 | H2 | Moving light | 24 orbiting-sun layouts (3 static poles + bare floor, 16 frames/clip) | 14 | `results/exp4_moving_light_final.json` |
 | 5 | H3 | Shadow vs. size | 52 layouts across 4 worlds (`E1`-`E4`), 4x5 factorial grid + `cal_real` (2,184 clips) | 14 | `results/exp5_shadow_vs_size_final.json` |
 

@@ -168,7 +168,10 @@ def verify_canonical_invariants(results_dir: Path) -> None:
     assert abs(dp1["s1_vs_n2"] - 0.8556) < 1e-3
 
     e2 = json.loads((results_dir / "exp2_corridors_final.json").read_text(encoding="utf-8"))
-    assert e2["n_corridors"] == 4 and abs(e2["R_GT"] - 1.901) < 1e-3 and len(e2["corridors"]) == 6
+    assert e2["n_corridors"] == 4 and abs(e2["R_GT"] - 1.901) < 1e-3 and len(e2["corridors"]) == 11
+    assert {m["model"] for m in e2["corridors"]} == {m["model"] for m in e1["models"]}
+    assert e2["improved_pairs"] == 40
+    assert all(len(m["per_corridor"]) == 4 and m["mae_ratio_on"] < m["mae_ratio_off"] for m in e2["corridors"])
     assert e2["conditions"] == ["shadow_off", "shadow_on"]
 
     e3 = json.loads((results_dir / "exp3_light_from_above_final.json").read_text(encoding="utf-8"))

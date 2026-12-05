@@ -58,7 +58,7 @@ For each participant `i` and condition `c in {shadow_off, shadow_on}` (and optio
 4. **Contact-shadow effect (paired within-participant difference):**
    `Delta_B_i = B_{i, shadow_on} - B_{i, shadow_off}` and `Delta_T_i = T_{i, shadow_on} - T_{i, shadow_off}`.
 
-Group estimates report mean across valid participants with 95% percentile bootstrap confidence intervals (`10,000` participant-level resamples, seed `42`), directly compared against the 6 depth models evaluated on the same 4 corridors (`results/exp2_corridors_final.json`).
+Group estimates report mean across valid participants with 95% percentile bootstrap confidence intervals (`10,000` participant-level resamples, seed `42`), directly compared against the 6 original depth models evaluated on the same 4 corridors (`results/survey_v5_model_benchmarks.json`, Part 1). The five subsequently added benchmark models are outside this locked comparison.
 
 ---
 

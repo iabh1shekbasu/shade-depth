@@ -1,0 +1,1259 @@
+{
+  "description": "Four corridors, paired conditions. R is the original forward fit. released_code_R records the former inverse fit for sensitivity analysis only. DA3 reruns audit the published six and do not replace them.",
+  "revisions": {
+    "SHADE_repository": "088e030c62c6bdad5de50d9f192f97369f4de06e",
+    "Intel/dpt-large": "bc15f29aa3a80d532f2ed650b5e16ac48d8958f9",
+    "depth-anything/Depth-Anything-V2-Base-hf": "b1958afc87fb45a9e3746cb387596094de553ed8",
+    "depth-anything/Depth-Anything-V2-Large-hf": "7581137eff8d4e94f6e796d3baea0e9fa79b22d2",
+    "depth-anything/Depth-Anything-V2-Small-hf": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+    "prs-eth/marigold-depth-v1-1": "9571e7123e258cf052b4e54241f17971c290e9a8",
+    "DA3_source": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+    "depth-anything/DA3-LARGE": "c54c26b16ec04d218e8d584ecf4bce082a9fcc20",
+    "depth-anything/DA3MONO-LARGE": "f465978e618db8cc79c83b8bbf24964857db1875"
+  },
+  "models": {
+    "da2_base": {
+      "info": {
+        "model": "da2_base",
+        "checkpoint": "depth-anything/Depth-Anything-V2-Base-hf",
+        "precision": "fp32",
+        "input_size": "SizeDict(height=518, width=518, longest_edge=None, shortest_edge=None, max_height=None, max_width=None)",
+        "raw_output_type": "disparity",
+        "kind": "disp",
+        "video": false
+      },
+      "rows": [
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.022616286545674456,
+          "offset": 0.047291406123339846,
+          "near": 3.1166892598272202,
+          "far": 5.970775063153453,
+          "R": 1.9157428172625892,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 1.9160991582260636
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.022238760847775013,
+          "offset": 0.04586954156861339,
+          "near": 3.1949838554984997,
+          "far": 6.2428322707673525,
+          "R": 1.9539479863172298,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 1.9542820194008816
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.027741861065804195,
+          "offset": 0.030092398194596554,
+          "near": 2.4015791657159777,
+          "far": 3.1498412039143,
+          "R": 1.3115708400873158,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 1.3117140013607842
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.024233798088521972,
+          "offset": 0.030101094442516324,
+          "near": 3.196291116839748,
+          "far": 6.1470870379908416,
+          "R": 1.9231937308853826,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.9238722243033386
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.025898247761410684,
+          "offset": 0.04674911925441047,
+          "near": 2.535215760314301,
+          "far": 3.7118394877484207,
+          "R": 1.4641118700241311,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 1.4642186178377838
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.022888366230283303,
+          "offset": 0.0461089455068551,
+          "near": 3.1895047391572477,
+          "far": 6.124694530473006,
+          "R": 1.9202650666358043,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 1.9205843181064692
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.026562184697217574,
+          "offset": 0.05729768909902208,
+          "near": 1.9791059638746102,
+          "far": 2.3232836652099405,
+          "R": 1.1739056460936097,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 1.1739390657900484
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.021721643810618044,
+          "offset": 0.05646067344110128,
+          "near": 3.2061429292964796,
+          "far": 6.18369486540684,
+          "R": 1.9287021825828963,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 1.9290191230954559
+        }
+      ]
+    },
+    "da2_large": {
+      "info": {
+        "model": "da2_large",
+        "checkpoint": "depth-anything/Depth-Anything-V2-Large-hf",
+        "precision": "fp32",
+        "input_size": "SizeDict(height=518, width=518, longest_edge=None, shortest_edge=None, max_height=None, max_width=None)",
+        "raw_output_type": "disparity",
+        "kind": "disp",
+        "video": false
+      },
+      "rows": [
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.0006137196772907283,
+          "offset": 0.038189494252471756,
+          "near": 3.151445435767429,
+          "far": 6.00681014987579,
+          "R": 1.9060492311563795,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 1.9064357920603174
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.0006018391332293965,
+          "offset": 0.03747256826887163,
+          "near": 3.1965916496502236,
+          "far": 6.1518458478659,
+          "R": 1.924501632399323,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 1.9250648735708018
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.0008023633904996275,
+          "offset": 0.03521853448187831,
+          "near": 2.2589270254651743,
+          "far": 2.634631256581746,
+          "R": 1.1663197734504964,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 1.1663716519719705
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.0006276374638971646,
+          "offset": 0.03503801650090316,
+          "near": 3.2160559459661404,
+          "far": 6.180100905468157,
+          "R": 1.9216397380212809,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.9218313061409094
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.0007644334071388369,
+          "offset": 0.030719081892034067,
+          "near": 2.416713749484795,
+          "far": 2.798502897290896,
+          "R": 1.157978638507557,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 1.1579933122959754
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.0006026251121569582,
+          "offset": 0.03211996710500284,
+          "near": 3.1875530844833913,
+          "far": 6.135915275377133,
+          "R": 1.924960969354832,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 1.925086448546503
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.0007673663753287888,
+          "offset": 0.04809706342730208,
+          "near": 2.2667485334836677,
+          "far": 2.6744556987886186,
+          "R": 1.1798643119351062,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 1.179883194492802
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.0005804912186157419,
+          "offset": 0.050439157525842826,
+          "near": 3.209908792709136,
+          "far": 6.179785593014496,
+          "R": 1.925221553662529,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 1.925346316722254
+        }
+      ]
+    },
+    "da2_small": {
+      "info": {
+        "model": "da2_small",
+        "checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
+        "precision": "fp32",
+        "input_size": "SizeDict(height=518, width=518, longest_edge=None, shortest_edge=None, max_height=None, max_width=None)",
+        "raw_output_type": "disparity",
+        "kind": "disp",
+        "video": false
+      },
+      "rows": [
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.05203287231792796,
+          "offset": 0.04211017968346459,
+          "near": 3.068961565974134,
+          "far": 5.59866420360558,
+          "R": 1.8242861903773893,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 1.8245689517336483
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.05128166467421069,
+          "offset": 0.043396512705856566,
+          "near": 3.1602844034789936,
+          "far": 6.0503871215280665,
+          "R": 1.9145071610857265,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 1.9148326440031334
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.06095348789501413,
+          "offset": 0.02482595344446642,
+          "near": 2.3182226264036703,
+          "far": 3.2252461587274612,
+          "R": 1.3912581656278993,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 1.3914762403918495
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.05226581380091083,
+          "offset": 0.028499616206879602,
+          "near": 3.1670564056501656,
+          "far": 6.168242134758469,
+          "R": 1.947626232281199,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.9480593654527694
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.05790911803576286,
+          "offset": 0.04058814119608667,
+          "near": 2.5731921726073366,
+          "far": 4.457512601436106,
+          "R": 1.732289041171552,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 1.7325011485134088
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.05156290691852793,
+          "offset": 0.04252935268538591,
+          "near": 3.155375698550122,
+          "far": 6.052985395192202,
+          "R": 1.9183089348040285,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 1.9187120972514906
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.0569972135754726,
+          "offset": 0.05267374236490191,
+          "near": 2.244436051637785,
+          "far": 2.8306115453412968,
+          "R": 1.2611682757794656,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 1.2612276011868933
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.04885754978367542,
+          "offset": 0.053578301159592556,
+          "near": 3.164492489614272,
+          "far": 5.940782974483717,
+          "R": 1.8773256672218726,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 1.877997444518117
+        }
+      ]
+    },
+    "da3_large": {
+      "info": {
+        "model": "da3_large",
+        "checkpoint": "depth-anything/DA3-LARGE",
+        "precision": "default_da3",
+        "input_size": "process_res=504",
+        "raw_output_type": "depth",
+        "kind": "depth",
+        "video": false
+      },
+      "rows": [
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 6.485471535266823,
+          "offset": 0.314668897912866,
+          "near": 3.310171232461054,
+          "far": 6.089449446449299,
+          "R": 1.8396176568551412,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 1.841696070017587
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 6.473301488565716,
+          "offset": 0.3075756159153009,
+          "near": 3.3010885709546836,
+          "far": 6.07160712838888,
+          "R": 1.8392742266327484,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 1.8413103651461584
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 5.705971362162505,
+          "offset": 0.4459609529554456,
+          "near": 3.0371703298811434,
+          "far": 2.515597967771561,
+          "R": 0.8282702958809711,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 0.8274457776863172
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 5.752352164560192,
+          "offset": 0.4347527199501693,
+          "near": 3.295776142125003,
+          "far": 6.016400194426243,
+          "R": 1.8254881202420123,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.8285292970649045
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 6.390115442270638,
+          "offset": 0.4671865880320176,
+          "near": 3.2396222857148187,
+          "far": 4.8007978106965705,
+          "R": 1.4819004770604856,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 1.484107106340604
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 6.490230665169969,
+          "offset": 0.4146265023867448,
+          "near": 3.3328729667057813,
+          "far": 6.039612859870083,
+          "R": 1.8121341317847013,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 1.8154203273918172
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 6.320310287013257,
+          "offset": 0.4756693491934687,
+          "near": 1.5841834228422873,
+          "far": 1.5663636321600043,
+          "R": 0.9887514346979396,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 0.9885721931323393
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 6.396172441168054,
+          "offset": 0.44016738483666096,
+          "near": 3.367978387383909,
+          "far": 6.094141755771463,
+          "R": 1.8094361230462386,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 1.8143084395673508
+        }
+      ]
+    },
+    "da3mono_large": {
+      "info": {
+        "model": "da3mono_large",
+        "checkpoint": "depth-anything/DA3MONO-LARGE",
+        "precision": "default_da3",
+        "input_size": "process_res=504",
+        "raw_output_type": "depth",
+        "kind": "depth",
+        "video": false
+      },
+      "rows": [
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 4.20699251325357,
+          "offset": 1.111693932761563,
+          "near": 3.088582897560036,
+          "far": 6.180711860529485,
+          "R": 2.0011481205222674,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 2.0081873667636434
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 4.227046450121631,
+          "offset": 1.1276722255413318,
+          "near": 3.129020361541257,
+          "far": 6.462266928485203,
+          "R": 2.0652684168862656,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 2.073227373997593
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 3.8588391780417712,
+          "offset": 1.057889435611174,
+          "near": 2.041173147772983,
+          "far": 2.05108738702161,
+          "R": 1.0048571279998681,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 1.0049404440866139
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 3.943096452208759,
+          "offset": 1.3058045668371374,
+          "near": 3.1923473368979947,
+          "far": 6.321602402803213,
+          "R": 1.9802364015144784,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.992796755144649
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 4.244017328837661,
+          "offset": 1.0491148653247988,
+          "near": 2.5482009622974537,
+          "far": 2.5321248382093273,
+          "R": 0.993691186713299,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 0.9936518952316256
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 4.302926521233376,
+          "offset": 1.2035747892494566,
+          "near": 3.139865127408491,
+          "far": 6.399227423145076,
+          "R": 2.0380580577442577,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 2.0437052182002318
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 4.193334265082463,
+          "offset": 0.9823463839644209,
+          "near": 1.9487935744743532,
+          "far": 1.9367117434737458,
+          "R": 0.9938003536347526,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 0.9937518666054475
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 4.263679324725642,
+          "offset": 1.2651847444163797,
+          "near": 3.180898077159285,
+          "far": 6.368744967922414,
+          "R": 2.002184544564235,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 2.0075207084419717
+        }
+      ]
+    },
+    "dpt_large": {
+      "info": {
+        "model": "dpt_large",
+        "checkpoint": "Intel/dpt-large",
+        "precision": "fp32",
+        "input_size": "SizeDict(height=384, width=384, longest_edge=None, shortest_edge=None, max_height=None, max_width=None)",
+        "raw_output_type": "disparity",
+        "kind": "disp",
+        "video": false
+      },
+      "rows": [
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.009928949991080347,
+          "offset": 0.01853342314556672,
+          "near": 2.937654431959185,
+          "far": 5.149758986262263,
+          "R": 1.7530172814873184,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 1.7552572528696109
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.009689244039004752,
+          "offset": 0.017919397351161215,
+          "near": 3.1022739043484973,
+          "far": 5.696009100777967,
+          "R": 1.836075497006824,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 1.8384951150324467
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.009623490050856666,
+          "offset": 0.013876170497362034,
+          "near": 3.4328567280271876,
+          "far": 5.64814610975683,
+          "R": 1.645319498376717,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 1.6468753429330556
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.009378272013683337,
+          "offset": 0.010839101247434063,
+          "near": 3.3712563965121882,
+          "far": 6.340890674412087,
+          "R": 1.880868711431205,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.8832663573345885
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.010962359800531146,
+          "offset": 0.015342068664258857,
+          "near": 2.7416692522056745,
+          "far": 3.0752371853283424,
+          "R": 1.1216660006871042,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 1.121802353461535
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.010241225772122485,
+          "offset": 0.01881136515430107,
+          "near": 3.178583981458985,
+          "far": 5.629303042934015,
+          "R": 1.7710096935523278,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 1.7723422501103747
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 0.01045252835127231,
+          "offset": 0.009622894659463338,
+          "near": 2.553236723905436,
+          "far": 3.2290003211245075,
+          "R": 1.2646693864662193,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 1.2652559851890972
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 0.009620228158980037,
+          "offset": 0.014744723159025835,
+          "near": 3.0901753113176875,
+          "far": 5.29380201883252,
+          "R": 1.7131073436008974,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 1.7157460704179814
+        }
+      ]
+    },
+    "marigold": {
+      "info": {
+        "model": "marigold",
+        "checkpoint": "prs-eth/marigold-depth-v1-1",
+        "precision": "fp16",
+        "input_size": "768_default(steps=4,ens=10)",
+        "raw_output_type": "affine_depth",
+        "kind": "depth",
+        "video": false
+      },
+      "rows": [
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 11.872213478967781,
+          "offset": 2.259129659240462,
+          "near": 3.383019008964524,
+          "far": 4.950377270378544,
+          "R": 1.4633016418946336,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 1.465150457099829
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 11.894771241146564,
+          "offset": 2.3087511652119765,
+          "near": 3.487773900540469,
+          "far": 5.575747660888219,
+          "R": 1.5986551364537118,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 1.6019273462363908
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 1,
+          "state": "noshadow",
+          "slope": 11.892820496219004,
+          "offset": 2.2244921494652345,
+          "near": 3.3539616741305647,
+          "far": 5.038003638927201,
+          "R": 1.502105309606194,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 1.5039848667221072
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 1,
+          "state": "shadow",
+          "slope": 11.911016816006512,
+          "offset": 2.290600848462436,
+          "near": 3.4901356230236384,
+          "far": 5.652206180323649,
+          "R": 1.6194803843831507,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 1.6225645530800195
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 2,
+          "state": "noshadow",
+          "slope": 11.855657106588128,
+          "offset": 2.244414186969354,
+          "near": 3.3457514743367325,
+          "far": 4.984008779592807,
+          "R": 1.4896530175125593,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "30db9dbb212d93a514867af52a59eaf968a7c1571a48a870268fca6e4fb7eb7a",
+          "released_code_R": 1.4916078084458364
+        },
+        {
+          "scene": "01_oak_parquet_gallery",
+          "seed": 2,
+          "state": "shadow",
+          "slope": 11.88793038192048,
+          "offset": 2.2965707116937404,
+          "near": 3.4749153735735536,
+          "far": 5.596516230307897,
+          "R": 1.6105474892623122,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "c90a4765ae47b2c395e28c888b5c3c55c6a50d6d31f795e16771ef6eed52a1ec",
+          "released_code_R": 1.6137489569411005
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 11.68840516205121,
+          "offset": 2.258259536858847,
+          "near": 2.6463511145050784,
+          "far": 2.8917619650754895,
+          "R": 1.0927355592480812,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 1.0928656399648033
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 11.706971755349079,
+          "offset": 2.269047708840959,
+          "near": 3.395157784917018,
+          "far": 5.633087200063094,
+          "R": 1.659153287393026,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.6598679514097474
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 1,
+          "state": "noshadow",
+          "slope": 11.70097864739105,
+          "offset": 2.218849914098245,
+          "near": 2.6869890439422903,
+          "far": 2.8583900983474324,
+          "R": 1.063789264340902,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 1.0638976830107039
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 1,
+          "state": "shadow",
+          "slope": 11.720290075072324,
+          "offset": 2.2376725746039052,
+          "near": 3.3958237972322065,
+          "far": 5.691381100144016,
+          "R": 1.6759942329112665,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.6767963255821912
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 2,
+          "state": "noshadow",
+          "slope": 11.677864366881098,
+          "offset": 2.2531869703641174,
+          "near": 2.6680134511700744,
+          "far": 2.877921352540099,
+          "R": 1.0786757282943864,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "b1f452f44b467e7bcb11876ed864f5b472952c9adad9629aa9a65d655526baa8",
+          "released_code_R": 1.0787719872028176
+        },
+        {
+          "scene": "02_travertine_courtyard",
+          "seed": 2,
+          "state": "shadow",
+          "slope": 11.699975028295894,
+          "offset": 2.2617309919255772,
+          "near": 3.3486061135726937,
+          "far": 5.669462976485391,
+          "R": 1.6930814745591354,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "400b98514efaa95d5b181a973c8edbafa7d070396cb99f340a4d9809bba508b5",
+          "released_code_R": 1.6937569416890446
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 11.689263501920728,
+          "offset": 2.4023982501639916,
+          "near": 2.4217953358242985,
+          "far": 2.4360644563100418,
+          "R": 1.0058919596857208,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 1.0059328378229417
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 11.639920529000316,
+          "offset": 2.477125464652722,
+          "near": 3.5328457958352457,
+          "far": 5.7735873332172645,
+          "R": 1.6342596498334443,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 1.6380327400319616
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 1,
+          "state": "noshadow",
+          "slope": 11.70659209806306,
+          "offset": 2.3865787291622835,
+          "near": 2.404285271241759,
+          "far": 2.4089965958051502,
+          "R": 1.0019595530612546,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 1.0019737564065436
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 1,
+          "state": "shadow",
+          "slope": 11.662226089753775,
+          "offset": 2.4601247804016317,
+          "near": 3.5306806909844974,
+          "far": 5.825542563138194,
+          "R": 1.6499771780590546,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 1.6541477217201168
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 2,
+          "state": "noshadow",
+          "slope": 11.686246744193458,
+          "offset": 2.39261689653281,
+          "near": 2.422841793126145,
+          "far": 2.4235327752754023,
+          "R": 1.0002851949108762,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "191f8097c64a611e38dfed3abc47543e4c581b68dca1503a3e1259d3a356494e",
+          "released_code_R": 1.000287323978961
+        },
+        {
+          "scene": "04_polished_terrazzo_hall",
+          "seed": 2,
+          "state": "shadow",
+          "slope": 11.63766138261675,
+          "offset": 2.4703883797111894,
+          "near": 3.501753389938211,
+          "far": 5.831558647200353,
+          "R": 1.6653253378597435,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "e44d6e729428eaf9dccbca3491df0353e17b0edc2e92f5bd0e956ae8fdbf18a4",
+          "released_code_R": 1.6698961542693143
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "noshadow",
+          "slope": 11.70494405920922,
+          "offset": 2.373465630890194,
+          "near": 2.3759925881268686,
+          "far": 2.533404861313501,
+          "R": 1.0662511633972434,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 1.0666316570035503
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 0,
+          "state": "shadow",
+          "slope": 11.699847400614336,
+          "offset": 2.4084607374206626,
+          "near": 3.5160329614412213,
+          "far": 5.887565750591625,
+          "R": 1.6744910571538876,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 1.6773609901902833
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 1,
+          "state": "noshadow",
+          "slope": 11.70952876476557,
+          "offset": 2.3549905051767586,
+          "near": 2.3643820167993477,
+          "far": 2.4872086949644556,
+          "R": 1.0519487448696543,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 1.0522123113210458
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 1,
+          "state": "shadow",
+          "slope": 11.698445501996435,
+          "offset": 2.3974286302512837,
+          "near": 3.51629240598544,
+          "far": 5.9560866125480505,
+          "R": 1.6938541864179406,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 1.6967901882394838
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 2,
+          "state": "noshadow",
+          "slope": 11.704248246437523,
+          "offset": 2.365226047887173,
+          "near": 2.3669826740809667,
+          "far": 2.4852403121328703,
+          "R": 1.0499613450266676,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "a53c97d31f6acc06c232e4ea4b4386d60a9ba6de75ae83a08558e194d06a3bc3",
+          "released_code_R": 1.0502258579151218
+        },
+        {
+          "scene": "05_industrial_concrete_loft",
+          "seed": 2,
+          "state": "shadow",
+          "slope": 11.694493224002809,
+          "offset": 2.404567552348658,
+          "near": 3.480226810684366,
+          "far": 5.91634164061122,
+          "R": 1.6999873750894432,
+          "valid": [
+            1.0,
+            1.0
+          ],
+          "sha256": "466fbe4d53b033f9d8f4db9019f66c52f42204dafda21d03a6178baca161d8b5",
+          "released_code_R": 1.7027543278388775
+        }
+      ]
+    }
+  }
+}

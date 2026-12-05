@@ -25,7 +25,7 @@ def render_experiment2(
     width, height = rcfg["smoke_resolution"] if smoke else rcfg["resolution"]
     samples = int(rcfg["smoke_samples"] if smoke else rcfg["samples"])
     n_corridors = 1 if smoke else int(rcfg["n_corridors"])
-    shadow_modes = [True] if smoke else [False, True]
+    shadow_modes = [False, True]  # The paired score always requires both conditions.
 
     out_dir.mkdir(parents=True, exist_ok=True)
     aux_dir = out_dir / "_exr_tmp"

@@ -153,13 +153,15 @@ def _infer_exp3(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
 
 def _infer_exp2(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
     """Run single-frame inference on Experiment 2 calibrated corridor renders (flat or corridor subdirs)."""
+    if (stim_dir / "corridors_stim").is_dir():
+        stim_dir = stim_dir / "corridors_stim"
     out_dir.mkdir(parents=True, exist_ok=True)
     arrays: dict[str, np.ndarray] = {}
     subdirs = sorted(p for p in stim_dir.iterdir() if p.is_dir() and (p / "gt_and_masks.npz").exists())
     if subdirs:
         for sdir in subdirs:
             meta = json.loads((sdir / "meta.json").read_text(encoding="utf-8")) if (sdir / "meta.json").exists() else {}
-            fx_px = meta.get("fx_px")
+            fx_px = meta.get("fx_px", 787.3166751664497)
             for tag, fname in (("noshadow", "sphere_noshadow.png"), ("shadow", "sphere_shadow.png")):
                 png = sdir / fname
                 if png.exists():
@@ -217,6 +219,10 @@ def run_inference(
             raise KeyError(f"Unknown model key '{key}'.")
         wpath = _weights_for_model(key, weights_dir)
         wrapper = load_model(key, device=dev, local_files_only=local_only, weights_path=wpath)
+        if exp == "exp2" and key == "marigold":
+            wrapper.inference_steps = 4
+        if exp == "exp2" and key in ("da3_large", "da3mono_large"):
+            wrapper.process_res = 504
         run_seeds = seed_list if key in _STOCHASTIC_KEYS else [seed_list[0]]
         for seed in run_seeds:
             tag = f"{key}_s{seed}" if key in _STOCHASTIC_KEYS else key

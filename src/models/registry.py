@@ -17,17 +17,17 @@ from src.models.vda import VideoDepthAnythingWrapper
 from src.models.zoedepth import ZoeDepthWrapper
 
 MODEL_SPECS: dict[str, ModelSpec] = {
-    "da2_small": ModelSpec("da2_small", "DA-V2-Small", "relative", "depth-anything/Depth-Anything-V2-Small-hf", "24.8M", "disparity", ("exp1", "exp3", "exp4", "exp5")),
-    "da2_base": ModelSpec("da2_base", "DA-V2-Base", "relative", "depth-anything/Depth-Anything-V2-Base-hf", "97.5M", "disparity", ("exp1", "exp3", "exp4", "exp5")),
-    "da2_large": ModelSpec("da2_large", "DA-V2-Large", "relative", "depth-anything/Depth-Anything-V2-Large-hf", "335.3M", "disparity", ("exp1", "exp3", "exp4", "exp5")),
+    "da2_small": ModelSpec("da2_small", "DA-V2-Small", "relative", "depth-anything/Depth-Anything-V2-Small-hf", "24.8M", "disparity", ("exp1", "exp2", "exp3", "exp4", "exp5")),
+    "da2_base": ModelSpec("da2_base", "DA-V2-Base", "relative", "depth-anything/Depth-Anything-V2-Base-hf", "97.5M", "disparity", ("exp1", "exp2", "exp3", "exp4", "exp5")),
+    "da2_large": ModelSpec("da2_large", "DA-V2-Large", "relative", "depth-anything/Depth-Anything-V2-Large-hf", "335.3M", "disparity", ("exp1", "exp2", "exp3", "exp4", "exp5")),
     "da3_large": ModelSpec("da3_large", "DA3-Large", "relative", "depth-anything/DA3-LARGE", "410.9M (351.6M depth)", "depth", ("exp1", "exp2", "exp3", "exp4", "exp5")),
     "da3mono_large": ModelSpec("da3mono_large", "DA3-Mono-Large", "relative", "depth-anything/DA3MONO-LARGE", "334.2M", "depth", ("exp1", "exp2", "exp3", "exp4", "exp5")),
-    "dpt_large": ModelSpec("dpt_large", "DPT-Large", "relative", "Intel/dpt-large", "343M", "disparity", ("exp1", "exp3", "exp4", "exp5")),
+    "dpt_large": ModelSpec("dpt_large", "DPT-Large", "relative", "Intel/dpt-large", "343M", "disparity", ("exp1", "exp2", "exp3", "exp4", "exp5")),
     "depthpro": ModelSpec("depthpro", "Depth Pro", "metric", "apple/DepthPro-hf", "952M", "metric_depth", ("exp1", "exp2", "exp3", "exp4", "exp5")),
     "moge2": ModelSpec("moge2", "MoGe-2", "metric", "Ruicheng/moge-2-vitl", "331M", "metric_depth", ("exp1", "exp2", "exp3", "exp4", "exp5")),
     "metric3d_vitl": ModelSpec("metric3d_vitl", "Metric3D v2", "metric", "JUGGHM/Metric3D/metric_depth_vit_large_800k.pth", "304M", "metric_depth", ("exp1", "exp2", "exp3", "exp4", "exp5")),
     "zoedepth": ModelSpec("zoedepth", "ZoeDepth", "metric", "Intel/zoedepth-nyu-kitti", "345M", "metric_depth", ("exp1", "exp2", "exp3", "exp4", "exp5")),
-    "marigold": ModelSpec("marigold", "Marigold (ens=10)", "diffusion", "prs-eth/marigold-depth-v1-1", "865.9M UNet (~1.3B full, 3 seeds)", "affine_depth", ("exp1", "exp3", "exp4", "exp5")),
+    "marigold": ModelSpec("marigold", "Marigold (ens=10)", "diffusion", "prs-eth/marigold-depth-v1-1", "865.9M UNet (~1.3B full, 3 seeds)", "affine_depth", ("exp1", "exp2", "exp3", "exp4", "exp5")),
     "vda_small": ModelSpec("vda_small", "VDA-Small", "video", "depth-anything/Video-Depth-Anything-Small", "28.4M", "disparity", ("exp4", "exp5"), is_video=True),
     "vda_large": ModelSpec("vda_large", "VDA-Large", "video", "depth-anything/Video-Depth-Anything-Large", "381.8M", "disparity", ("exp4", "exp5"), is_video=True),
     "depthcrafter": ModelSpec("depthcrafter", "DepthCrafter", "video_diffusion", "tencent/DepthCrafter + svd-xt", "~1.5B (3 seeds)", "disparity", ("exp4", "exp5"), is_video=True),

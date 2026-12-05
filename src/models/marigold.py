@@ -38,5 +38,6 @@ class MarigoldWrapper(BaseModelWrapper):
     ) -> np.ndarray:
         """Predict affine depth (H, W) or unit normals (H, W, 3) using deterministic generator."""
         gen = torch.Generator(device=self.device).manual_seed(seed)
-        out = self.pipe(image.convert("RGB"), ensemble_size=10, generator=gen)
+        options = {"num_inference_steps": self.inference_steps} if hasattr(self, "inference_steps") else {}
+        out = self.pipe(image.convert("RGB"), ensemble_size=10, generator=gen, **options)
         return np.squeeze(out.prediction).astype(np.float32)

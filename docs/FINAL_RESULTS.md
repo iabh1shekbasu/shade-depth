@@ -30,7 +30,9 @@ Counts: 12 rooms x 9 natural lighting conditions x 5 heights x 5 shadow position
 
 ---
 
-## Experiment 2 (H1): Corridors (4 Rendered Corridors, Shadow Off vs Shadow On, 6 Models)
+## Experiment 2 (H1): Corridors (4 Rendered Corridors, Shadow Off vs Shadow On, 11 Models)
+
+Contact shadows reduced mean absolute depth-ratio error for all 11 models. The predicted ratio moved closer to the true value in 40 of 44 model–corridor pairs.
 
 Counts: 4 rendered PBR corridors at 768x768 (64 samples), ground-truth depth ratio `R_GT = 1.901`. `shadow off` uses the same control as Experiment 1 `N2`: identical scene and light, only the balls' shadows switched off. Paired with the human study Part 1 (`survey/ANALYSIS_PLAN.md`).
 
@@ -42,6 +44,11 @@ Counts: 4 rendered PBR corridors at 768x768 (64 samples), ground-truth depth rat
 | Metric3D v2 | raw_metric_exact_fx | 1.5131 | 57.0% | 0.645 | 1.8084 | 89.7% | 0.922 |
 | DA3-Mono-Large | bg_aligned_relative | 1.2484 | 27.6% | 0.345 | 2.0215 | 113.4% | 1.096 |
 | ZoeDepth | raw_metric | 1.1286 | 14.3% | 0.188 | 1.5069 | 56.3% | 0.638 |
+| DA-V2-Small | bg_aligned_relative | 1.5523 | 61.3% | 0.685 | 1.9144 | 101.5% | 1.011 |
+| DA-V2-Base | bg_aligned_relative | 1.4663 | 51.8% | 0.596 | 1.9315 | 103.4% | 1.025 |
+| DA-V2-Large | bg_aligned_relative | 1.3526 | 39.1% | 0.470 | 1.9241 | 102.6% | 1.019 |
+| DPT-Large | bg_aligned_relative | 1.4462 | 49.5% | 0.574 | 1.8003 | 88.8% | 0.915 |
+| Marigold | bg_aligned_relative | 1.1555 | 17.3% | 0.225 | 1.6562 | 72.8% | 0.785 |
 
 ---
 

@@ -29,7 +29,7 @@ Standard depth benchmarks evaluate upright, naturally lit photos where 3D geomet
 
 | Hypothesis | Claim | Verdict | Primary Evidence |
 |---|---|---|---|
-| **H1** (Exps. 1 and 2) | **Models use cast shadows like people, but some get the effect from shading on the object instead.** | **Supported** | Every model pulls a suspended ball toward its cast shadow (`Depth Pro` `+0.856`), and contact shadows bring 5 of 6 corridor models to `89.7%` to `113.4%` of true separation (`Thouless 0.922` to `1.096`). Yet under the shadow-off control (`N2`), all five Depth Anything models keep `43%` to `75%` of their raw slope from bounce shading on the ball alone. |
+| **H1** (Exps. 1 and 2) | **Models use cast shadows like people, but some get the effect from shading on the object instead.** | **Supported** | Every model pulls a suspended ball toward its cast shadow (`Depth Pro` `+0.856`), and contact shadows reduce mean absolute depth-ratio error for all 11 corridor models. Yet under the shadow-off control (`N2`), all five Depth Anything models keep `43%` to `75%` of their raw slope from bounce shading on the ball alone. |
 | **H2** (Exps. 3 and 4) | **Light-from-above stays anchored to the 2D image top, and video depth models do not separate a moving light from a moving object.** | **Supported** | Rotation fine-tuning on ordinary SUN397 photos cuts upside-down global error by `54.9%` to `62.0%`, yet overhead footprint flips stay `60.0%` to `62.5%` for Base and Large (`97.3%` of angled rescue comes from local oblique surface tilt). Under an orbiting sun with 3 static poles, video models (`+18.1%` signed mean) do not beat single-frame models (`+18.0%`). |
 | **H3** (Exp. 5) | **Models follow shadow and retinal size in the expected directions, while cue weights shift with the environment.** | **Supported** | All 14 models show positive shadow pull (`b_A > 0`) and negative size opposition (`b_B < 0`), while `b_A` varies significantly across four 3D worlds in `12` of `14` models after Holm correction. |
 
@@ -152,13 +152,17 @@ $$
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig_exp2_dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/readme/fig_exp2_light.png">
-  <img alt="Experiment 2 results chart comparing shadow off in grey and shadow on in coral across six corridor models with Brunswik and Thouless ratios, plus per-corridor breakdown for Depth Pro and MoGe-2" src="docs/readme/fig_exp2_light.png" width="100%">
+  <img alt="Experiment 2 results chart comparing shadow off in grey and shadow on in coral across 11 corridor models with Brunswik and Thouless ratios, plus per-corridor breakdown for Depth Pro and MoGe-2" src="docs/readme/fig_exp2_light.png" width="100%">
 </picture>
 
-**Takeaway:** Under **shadow off**, every model compresses corridor separation (`R = 1.129` to `1.513`, Brunswik `14.3%` to `57.0%`, Thouless `0.188` to `0.645`). Switching **shadow on** brings `5` of `6` models to `89.7%` to `113.4%` of true separation (`Thouless 0.922` to `1.096`), led by `Depth Pro` (`1.504 -> 1.941`, `104.4%`, `T = 1.032`) and `MoGe-2` (`1.298 -> 1.855`, `94.9%`, `T = 0.962`). Specular floor reflections in oak parquet and polished terrazzo still leave partial contact cues under shadow off (`Depth Pro R = 1.888` in oak vs. `1.204` in matte concrete).
+**Takeaway.** Contact shadows reduced mean absolute depth-ratio error for all 11 models. The predicted ratio moved closer to the true value in 40 of 44 model–corridor pairs. Recovery ranged from 14.3% to 61.3% without shadows and 56.3% to 113.4% with shadows. DA-V2-Large rose from 39.1% to 102.6%. A score above 100% means the model exaggerated the separation.
+
+All 11 models receive RGB alone. Four predict metres directly. For the other seven, we fit a separate affine map per image from the prediction to known background depth (DA3 and Marigold) or inverse depth (DA-V2 and DPT). We exclude both spheres and a six-pixel margin, discard the largest 5% of fit residuals and refit. We invert calibrated disparity before measuring median depth inside each sphere mask eroded by three pixels. We average Marigold ratios across seeds 0, 1 and 2 within each corridor, then weight the four corridors equally.
+
+[Per-image calibration runs](results/exp2_calibration_runs.json) supplement the original six models in the Hugging Face evaluation bundle. The CPU reproduction script combines both sources. [See the calibration checks and model selection rationale](docs/DESIGN_DECISIONS.md#experiment-2-corridors-h1).
 
 <details>
-<summary>Full per-model table for Experiment 2 (6 corridor models, 4 corridors, R_GT = 1.901)</summary>
+<summary>Full per-model table for Experiment 2 (11 corridor models, 4 corridors, R_GT = 1.901)</summary>
 
 | Model | Mode | Shadow off `R` | Shadow off Brunswik | Shadow off Thouless | Shadow on `R` | Shadow on Brunswik | Shadow on Thouless |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -168,6 +172,11 @@ $$
 | Metric3D v2 | `raw_metric_exact_fx` | 1.513 | 57.0% | 0.645 | **1.808** | **89.7%** | **0.922** |
 | DA3-Mono-Large | `bg_aligned_relative` | 1.248 | 27.6% | 0.345 | **2.022** | **113.4%** | **1.096** |
 | ZoeDepth | `raw_metric` | 1.129 | 14.3% | 0.188 | **1.507** | **56.3%** | **0.638** |
+| DA-V2-Small | `bg_aligned_relative` | 1.552 | 61.3% | 0.685 | **1.914** | **101.5%** | **1.011** |
+| DA-V2-Base | `bg_aligned_relative` | 1.466 | 51.8% | 0.596 | **1.932** | **103.4%** | **1.025** |
+| DA-V2-Large | `bg_aligned_relative` | 1.353 | 39.1% | 0.470 | **1.924** | **102.6%** | **1.019** |
+| DPT-Large | `bg_aligned_relative` | 1.446 | 49.5% | 0.574 | **1.800** | **88.8%** | **0.915** |
+| Marigold | `bg_aligned_relative` | 1.156 | 17.3% | 0.225 | **1.656** | **72.8%** | **0.785** |
 
 </details>
 
@@ -373,17 +382,17 @@ $$
 
 | # | Model | Family | Params | Exp 1 `S1-N2` / `N2` | Exp 2 Shadow On (Brunswik / T) | Exp 3 Overhead / Crop B | Exp 4 Orbit + Poles | Exp 5 `b_A` (world var.) |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | **DA-V2-Small** | relative | 24.8M | +0.650 / +0.486 | n/a | 28.7% / 17.5% | +39.3% | +0.267 (varies) |
-| 2 | **DA-V2-Base** | relative | 97.5M | +0.428 / +0.584 | n/a | 57.5% / 15.0% | -22.9% | +0.193 (varies) |
-| 3 | **DA-V2-Large** | relative | 335.3M | +0.240 / +0.716 | n/a | 80.0% / 0.0% | -1.2% | +0.247 (varies) |
+| 1 | **DA-V2-Small** | relative | 24.8M | +0.650 / +0.486 | 101.5% / 1.011 | 28.7% / 17.5% | +39.3% | +0.267 (varies) |
+| 2 | **DA-V2-Base** | relative | 97.5M | +0.428 / +0.584 | 103.4% / 1.025 | 57.5% / 15.0% | -22.9% | +0.193 (varies) |
+| 3 | **DA-V2-Large** | relative | 335.3M | +0.240 / +0.716 | 102.6% / 1.019 | 80.0% / 0.0% | -1.2% | +0.247 (varies) |
 | 4 | **DA3-Large** | relative | 410.9M (351.6M depth) | +0.471 / +0.611 | 91.2% / 0.934 | 27.5% / 32.5% | +33.6% | +1.020 (varies) |
 | 5 | **DA3-Mono-Large** | relative | 334.2M | +0.422 / +0.760 | 113.4% / 1.096 | 77.5% / 10.0% | -24.4% | +0.422 (varies) |
-| 6 | **DPT-Large** | relative | 343M | +0.362 / +0.254 | n/a | 32.5% / 55.0% | +57.3% | +0.513 (varies) |
+| 6 | **DPT-Large** | relative | 343M | +0.362 / +0.254 | 88.8% / 0.915 | 32.5% / 55.0% | +57.3% | +0.513 (varies) |
 | 7 | **Depth Pro** | metric | 952M | +0.856 / +0.141 | 104.4% / 1.032 | 43.8% (F) / 30.0% | -2.2% | +0.208 (stable) |
 | 8 | **MoGe-2** | metric | 331M | +0.757 / +0.173 | 94.9% / 0.962 | 44.6% / 20.0% | -20.2% | +0.094 (varies) |
 | 9 | **Metric3D v2** | metric | 304M | +0.539 / +0.056 | 89.7% / 0.922 | 35.0% / 27.5% | -0.3% | +0.281 (varies) |
 | 10 | **ZoeDepth** | metric | 345M | +0.792 / +0.014 | 56.3% / 0.638 | 30.0% (F) / 5.0% | +78.9% | +0.479 (varies) |
-| 11 | **Marigold (ens=10)** | diffusion | 865.9M UNet (~1.3B full, 3 seeds) | +0.460 / +0.183 | n/a | 32.1% (F) / 10.0% | +60.1% | +0.355 (varies) |
+| 11 | **Marigold (ens=10)** | diffusion | 865.9M UNet (~1.3B full, 3 seeds) | +0.460 / +0.183 | 72.8% / 0.785 | 32.1% (F) / 10.0% | +60.1% | +0.355 (varies) |
 | 12 | **VDA-Small** | video | 28.4M | n/a | n/a | n/a | +38.5% | +0.266 (stable) |
 | 13 | **VDA-Large** | video | 381.8M | n/a | n/a | n/a | -3.5% | +0.456 (varies) |
 | 14 | **DepthCrafter** | video_diffusion | ~1.5B (3 seeds) | n/a | n/a | n/a | +19.3% | +0.954 (varies) |

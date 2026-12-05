@@ -81,6 +81,8 @@ print(f"[{'PASS' if ok1 else 'FAIL'}] Exp 1 (H1 Cast shadows)     : max_abs_diff
 # --- Exp 2 (H1): Corridors (shadow off vs shadow on, Brunswik & Thouless) ---
 e2_ref = json.loads((res_dir / "exp2_corridors_final.json").read_text(encoding="utf-8"))
 b2 = json.loads((data_dir / "exp2" / "corridors_meas.json").read_text(encoding="utf-8"))
+from src.corridor_runs import add_corridor_runs
+add_corridor_runs(b2, res_dir)
 r_gt = float(b2["R_GT_corridors"])
 e2_max_diff = 0.0
 for ref in e2_ref["corridors"]:

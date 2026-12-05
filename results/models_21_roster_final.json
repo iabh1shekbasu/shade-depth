@@ -1,6 +1,6 @@
 {
   "course": "CV8508",
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "n_checkpoints": 21,
   "models": [
     {
@@ -13,6 +13,7 @@
       "raw_type": "disparity",
       "experiments": [
         "Exp 1",
+        "Exp 2 (Corridors)",
         "Exp 3 (Footprints + SUN397 FT)",
         "Exp 4",
         "Exp 5"
@@ -28,6 +29,7 @@
       "raw_type": "disparity",
       "experiments": [
         "Exp 1",
+        "Exp 2 (Corridors)",
         "Exp 3 (Footprints + SUN397 FT)",
         "Exp 4",
         "Exp 5"
@@ -43,6 +45,7 @@
       "raw_type": "disparity",
       "experiments": [
         "Exp 1",
+        "Exp 2 (Corridors)",
         "Exp 3 (Footprints + SUN397 FT)",
         "Exp 4",
         "Exp 5"
@@ -90,6 +93,7 @@
       "raw_type": "disparity",
       "experiments": [
         "Exp 1",
+        "Exp 2 (Corridors)",
         "Exp 3 (Footprints)",
         "Exp 4",
         "Exp 5"
@@ -169,6 +173,7 @@
       "raw_type": "affine_depth",
       "experiments": [
         "Exp 1",
+        "Exp 2 (Corridors)",
         "Exp 3 (Footprints)",
         "Exp 4",
         "Exp 5"

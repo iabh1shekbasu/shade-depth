@@ -7,7 +7,30 @@ import math
 import numpy as np
 from scipy import ndimage
 
-from src.measure.alignment import align_depth_map, erode_mask, masked_median
+from src.measure.alignment import fit_affine_2pass, erode_mask, masked_median
+
+
+def calibrate_corridor(raw: np.ndarray, raw_type: str, gt: np.ndarray, bg: np.ndarray) -> np.ndarray:
+    """Fit reference = slope * prediction + offset on background only.
+
+    This is the direction used for the original corridor DA3 measurements.
+    Disparity predicts inverse metres. Other relative maps predict metres.
+    """
+    if raw_type not in {"depth", "affine_depth", "disparity"}:
+        raise ValueError(f"Unsupported corridor prediction type: {raw_type}")
+    raw = np.asarray(raw, dtype=np.float64)
+    gt = np.asarray(gt, dtype=np.float64)
+    keep = bg & np.isfinite(raw) & np.isfinite(gt) & (gt > 0.2) & (gt < 30.0)
+    target = gt[keep]
+    if raw_type == "disparity":
+        target = 1.0 / target
+    slope, offset = fit_affine_2pass(raw[keep], target)
+    if not np.isfinite([slope, offset]).all() or slope <= 0:
+        raise ValueError("Degenerate or reversed corridor calibration")
+    fitted = slope * raw + offset
+    if raw_type == "disparity":
+        return np.divide(1.0, fitted, out=np.full_like(fitted, np.nan), where=fitted > 1e-4)
+    return fitted
 
 
 def corridor_depth_ratio(
@@ -58,8 +81,8 @@ def measure_corridor_pair(
 ) -> dict[str, float]:
     """Evaluate one calibrated corridor under shadow off vs shadow on.
 
-    Metric models are evaluated in raw metric metres. Relative models (DA3-Large,
-    DA3-Mono-Large) are 2-pass affine-aligned to ``gt_z_empty`` over background pixels
+    Metric models are evaluated in raw metric metres. Relative and diffusion predictions
+    are 2-pass affine-aligned to ``gt_z_empty`` over background pixels
     excluding a 6-px dilation around both spheres.
     """
     mn = np.asarray(mask_near, dtype=bool)
@@ -72,8 +95,8 @@ def measure_corridor_pair(
             raise ValueError("Relative models in Exp 2 require gt_z_empty for background alignment.")
         gt64 = np.asarray(gt_z_empty, dtype=np.float64)
         bg = (~ndimage.binary_dilation(mn | mf, iterations=6)) & np.isfinite(gt64) & (gt64 > 0.2) & (gt64 < 30.0)
-        z_off = align_depth_map(pred_shadow_off, raw_output_type, gt64, bg, force_align=True)
-        z_on = align_depth_map(pred_shadow_on, raw_output_type, gt64, bg, force_align=True)
+        z_off = calibrate_corridor(pred_shadow_off, raw_output_type, gt64, bg)
+        z_on = calibrate_corridor(pred_shadow_on, raw_output_type, gt64, bg)
     r_off = corridor_depth_ratio(z_off, mn, mf, erode_px=erode_px)
     r_on = corridor_depth_ratio(z_on, mn, mf, erode_px=erode_px)
     return {

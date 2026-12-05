@@ -218,7 +218,7 @@ def plot_exp2(data: dict[str, Any], th: dict[str, str], out_path: Path) -> None:
     y = np.arange(len(rows))
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(12.8, 4.9), gridspec_kw={"width_ratios": [1.65, 1.0]}
+        1, 2, figsize=(14.8, 6.1), gridspec_kw={"width_ratios": [1.85, 1.0]}
     )
     fig.subplots_adjust(wspace=0.28, top=0.77)
 
@@ -272,7 +272,7 @@ def plot_exp2(data: dict[str, Any], th: dict[str, str], out_path: Path) -> None:
     ax2.legend(loc="lower left", bbox_to_anchor=(0.0, 1.01), fontsize=7.7, ncol=2, columnspacing=0.9)
 
     fig.suptitle(
-        "Experiment 2: Contact shadows bring 5 of 6 models to 89.7 to 113.4% of true corridor depth",
+        "Experiment 2: Contact shadows reduce mean absolute depth-ratio error for all 11 models",
         fontsize=12.0, fontweight="bold", x=0.02, ha="left", y=0.98
     )
     save_fig(fig, out_path)

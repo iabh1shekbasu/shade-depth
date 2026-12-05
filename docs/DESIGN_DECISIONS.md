@@ -15,6 +15,17 @@ This document summarizes the key methodological choices across Experiments 1 to 
 
 ## Experiment 2: Corridors (H1)
 
+All 11 models receive RGB alone. Four predict metres directly. For the other seven, we fit a separate affine map per image from the prediction to known background depth (DA3 and Marigold) or inverse depth (DA-V2 and DPT). We exclude both spheres and a six-pixel margin, discard the largest 5% of fit residuals and refit. We invert calibrated disparity before measuring median depth inside each sphere mask eroded by three pixels. We average Marigold ratios across seeds 0, 1 and 2 within each corridor, then weight the four corridors equally.
+
+The original DA3 evaluation fitted reference values from predictions. An earlier code release inverted a fit in the other direction. These regressions differ when predictions contain noise. Repeating both fits on the same seven calibrated models changed shadow-on Brunswik recovery by less than 0.88 percentage points in every case. Both fits reduced mean absolute error with shadows for all seven. The original fit reproduced all 16 published DA3 ratios within 0.00007. The four metric models require no background fit.
+
+The expanded benchmark adds five models to the original six. The locked human study retains its original comparison group in [the survey benchmarks](../results/survey_v5_model_benchmarks.json). The extension is a separate model analysis.
+
+### Model coverage across the five experiments
+
+Experiments 1 and 2 use all 11 baseline image-depth checkpoints. Experiment 3 adds four normal estimators because local orientation distinguishes bumps from dents, plus three rotation-trained variants for a targeted intervention. Experiments 4 and 5 add the three video models to the same 11 image baselines. The normal estimators do not produce object distance. The rotation-trained variants could be evaluated for transfer as a separate ablation. Counting them in the baseline would overrepresent one architecture.
+
+
 - **Calibrated corridors (`768x768`, 64 samples):** 4 PBR architectural corridors (`01_oak_parquet_gallery`, `02_travertine_courtyard`, `04_polished_terrazzo_hall`, `05_industrial_concrete_loft`) containing two retinal-size-matched spheres at a ground-truth depth ratio `R_GT = 1.901`.
 - **Two conditions (`shadow off` vs `shadow on`):** `shadow off` uses the same control as Experiment 1 `N2`: identical corridor, lighting, and floor-level sphere placement, with only the balls' shadows switched off (`visible_shadow = False`). Remaining glossy floor reflections in Oak Parquet and Polished Terrazzo provide a weak floor cue even under `shadow off`.
 - **Dual constancy ratios:** Every model and human measurement is reported as both the linear Brunswik ratio (`(R - 1) / (R_GT - 1)`, `% of truth`) and the logarithmic Thouless ratio (`ln(R) / ln(1.901)`).

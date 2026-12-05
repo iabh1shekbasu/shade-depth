@@ -19,7 +19,7 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE_DIR="$(cd "${REPO_DIR}/.." && pwd)"
 RELEASE_DIR="${SHADE_RELEASE_DIR:-${WORKSPACE_DIR}/shade_dataset_release}"
-ARCHIVE_DIR="${SHADE_ARCHIVE_DIR:-${WORKSPACE_DIR}/blender_cvpr_upgrade}"
+ARCHIVE_DIR="${SHADE_ARCHIVE_DIR:-${WORKSPACE_DIR}/shade_renders}"
 ENV_PYTHON="${ENV_PYTHON:-${WORKSPACE_DIR}/notebooks/env/bin/python}"
 if [[ ! -x "${ENV_PYTHON}" ]]; then
   ENV_PYTHON="$(command -v python3)"

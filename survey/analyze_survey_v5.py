@@ -13,9 +13,11 @@ Matches directly against ``results/survey_v5_model_benchmarks.json``.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import re
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -132,16 +134,50 @@ def score_part2_participant(p2: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+RESPONSE_FORMS = {"part1-corridors": "part1", "part2-footprints": "part2"}
+
+
+def read_exports(directory: Path) -> Iterator[dict[str, Any]]:
+    """Yield JSON bundles and Netlify answer rows, never consent records."""
+    for path in sorted(directory.glob("*.json")):
+        yield json.loads(path.read_text(encoding="utf-8"))
+
+    for path in sorted(directory.glob("*.csv")):
+        stem = path.stem.lower()
+        part = next((key for form, key in RESPONSE_FORMS.items()
+                     if stem == form or stem.startswith((form + "-", form + "_", form + " "))), None)
+        if part is None:
+            continue
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            headers = {h.strip().lower().replace(" ", "_"): h for h in reader.fieldnames or []}
+            if "payload" not in headers:
+                raise ValueError(f"{path.name}: missing payload column")
+            for row in reader:
+                try:
+                    data = json.loads(row[headers["payload"]] or "")
+                    if not isinstance(data, dict) or not isinstance(data.get("trials"), list):
+                        raise ValueError("expected a survey response")
+                    meta = data.setdefault("meta", {})
+                    column_id = (row.get(headers.get("participant_id", "")) or "").strip()
+                    pid = meta.get("participant_id") or column_id
+                    if not pid or (column_id and column_id != pid):
+                        raise ValueError("missing or inconsistent participant ID")
+                    meta["participant_id"] = pid
+                except (TypeError, ValueError, AttributeError) as exc:
+                    raise ValueError(f"{path.name}, line {reader.line_num}: invalid response payload or ID") from exc
+                yield {"participant_id": pid, part: data}
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Analyze SHADE human study participant JSON exports.")
-    parser.add_argument("--input-dir", type=Path, required=True, help="Directory of exported participant JSON bundles (P_XXXXXXXX or V5_XXXXXXXX).")
+    parser = argparse.ArgumentParser(description="Analyze SHADE human study participant JSON or Netlify CSV exports.")
+    parser.add_argument("--input-dir", type=Path, required=True, help="Directory containing JSON bundles or part1-corridors.csv and part2-footprints.csv.")
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON output path.")
     args = parser.parse_args()
 
     p1_rows, p2_rows = [], []
     skipped_demo = 0
-    for path in sorted(args.input_dir.glob("*.json")):
-        obj = json.loads(path.read_text(encoding="utf-8"))
+    for obj in read_exports(args.input_dir):
         pid = obj.get("participant_id") or (obj.get("part1") or {}).get("meta", {}).get("participant_id", "")
         if is_demo_id(pid):
             skipped_demo += 1

@@ -8,12 +8,16 @@ and independently recomputes EVERY debrief number against results/survey_v5_mode
 
 from __future__ import annotations
 
+import csv
 import functools
 import http.server
 import json
 import math
 import os
 import socketserver
+import subprocess
+import sys
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -187,6 +191,33 @@ def check_parity(label: str, disp_m: dict[str, Any], rec: dict[str, Any], dom_ti
     return rows
 
 
+FORM_NAMES = ["consent-registry", "part1-corridors", "part2-footprints"]
+
+
+def check_csv_exports(state: dict[str, Any]) -> None:
+    """Round-trip browser responses through the Netlify CSV and JSON readers."""
+    with tempfile.TemporaryDirectory() as tmp:
+        exports = Path(tmp)
+        pid = state["p1Data"]["meta"]["participant_id"]
+        bundle = {"participant_id": pid, "part1": state["p1Data"], "part2": state["p2Data"]}
+        script = Path(__file__).with_name("analyze_survey_v5.py")
+        cmd = [sys.executable, str(script), "--input-dir", str(exports)]
+        backup = exports / "session.json"
+        backup.write_text(json.dumps(bundle), encoding="utf-8")
+        expected = subprocess.check_output(cmd)
+        backup.unlink()
+        (exports / "consent-registry.csv").write_text("participant_id,participant_name\n" + pid + ",Private\n")
+        for i, form in enumerate(FORM_NAMES[1:], 1):
+            with (exports / f"{form}.csv").open("w", encoding="utf-8-sig", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(["participant_id", "payload"])
+                writer.writerow([pid, json.dumps(bundle[f"part{i}"])])
+        actual = subprocess.check_output(cmd)
+        assert actual == expected and b"Private" not in actual
+        counts = json.loads(actual)
+        assert counts["n_part1_total"] == counts["n_part2_total"] == 1
+
+
 def main() -> None:
     raw_bench = json.loads(BENCH_RAW_PATH.read_text(encoding="utf-8"))
     httpd, port = start_server(SURV_DIR)
@@ -198,6 +229,20 @@ def main() -> None:
             browser = p.chromium.launch(executable_path=CHROME, headless=True)
 
             # -----------------------------------------------------------------
+            # Netlify scans static forms before the survey JavaScript runs.
+            static = browser.new_page(java_script_enabled=False)
+            static.goto(f"{base_url}/index.html")
+            forms = static.locator('form[data-netlify="true"][method="POST" i]')
+            assert forms.count() == len(FORM_NAMES)
+            for i, name in enumerate(FORM_NAMES):
+                form = forms.nth(i)
+                assert form.get_attribute("name") == name
+                assert form.locator('input[type="hidden"][name="form-name"]').input_value() == name
+                assert form.locator('[name="participant_name"]').count() == int(i == 0)
+                assert form.locator('[name="payload"]').count() == int(i != 0)
+            static.close()
+            print("Static Netlify forms verified", FORM_NAMES)
+
             # 1. FULL E2E TEST MODE (?test=1&seed=12345) AT 1440x900 DESKTOP
             # -----------------------------------------------------------------
             ctx = browser.new_context(viewport={"width": 1440, "height": 900})
@@ -329,7 +374,9 @@ def main() -> None:
             assert "Test Participant Private Name" not in json.dumps(state["p1Data"])
             assert "Test Participant Private Name" not in json.dumps(state["p2Data"])
             assert len(posts) == 0, f"Unexpected real POSTs in test mode: {posts}"
-            assert len(state["skippedPosts"]) == 3, f"Expected 3 skipped posts, got {state['skippedPosts']}"
+            assert [post["formName"] for post in state["skippedPosts"]] == FORM_NAMES
+            check_csv_exports(state)
+            print("Netlify CSV and JSON analysis match")
             assert state["cardUrl"].startswith("data:image/png;base64,")
             assert state["overflow"] <= 2, f"Desktop horizontal overflow: {state['overflow']}"
             assert not errors, f"Desktop console/page errors: {errors}"
@@ -394,6 +441,7 @@ def main() -> None:
             # -----------------------------------------------------------------
             ctx_m = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
             pm = ctx_m.new_page()
+            pm.on("request", lambda r: posts.append(r.url) if r.method == "POST" else None)
             errs_m: list[str] = []
             pm.on("pageerror", lambda e: errs_m.append(str(e)))
             pm.on("console", lambda m: errs_m.append(m.text) if m.type == "error" else None)
@@ -419,6 +467,28 @@ def main() -> None:
             pm.wait_for_function("() => document.querySelector('#hud1_bot').textContent.length > 0")
             assert pm.locator(".p1-touch").is_visible()
             pm.screenshot(path=str(OUT_DIR / "part1_corridor_mobile.png"))
+            for _ in range(21):
+                pm.wait_for_function("() => document.querySelector('#hud1_bot').textContent.length > 0")
+                pm.tap("#t_up")
+                pm.tap("#t_ok")
+                if pm.locator("#p_break1").is_visible():
+                    pm.tap("#b_break1")
+            pm.check('input[name="q_device"][value="laptop"]')
+            pm.check('input[name="q_vision"][value="yes"]')
+            pm.tap("#b_demo")
+            pm.tap("#b_start_p2")
+            for i in range(36):
+                pm.wait_for_function("() => document.querySelector('#p2_img').style.visibility === 'visible'")
+                choice = pm.evaluate("i => window.__v5.trials2[i].true_polarity", i)
+                pm.tap("#b_bump" if choice == "bump" else "#b_dent")
+                pm.wait_for_function("i => window.__v5.p2Data.trials.length === i + 1", arg=i)
+                if i < 2:
+                    pm.wait_for_function("() => document.querySelector('#p2_img').style.visibility === 'hidden'")
+                if pm.locator("#p_break2").is_visible():
+                    pm.tap("#b_break2")
+            pm.wait_for_selector("#deb_tile_p1", state="visible")
+            assert pm.evaluate("() => window.__v5.testModeSkippedPosts.map(p => p.formName)") == FORM_NAMES
+            assert not posts, f"Unexpected submissions: {posts}"
             assert not errs_m, f"Mobile errors: {errs_m}"
             ctx_m.close()
 

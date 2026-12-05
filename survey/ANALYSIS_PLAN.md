@@ -15,7 +15,13 @@
 
 - **Target sample size:** `N >= 20` complete, valid participants (completing both Part 1 and mandatory Part 2).
 - **Eligibility:** Adults aged 18 or older with normal or corrected-to-normal vision, completing the study on a laptop, desktop, or tablet at roughly arm's length (~57 cm) in a quiet setting.
-- **Privacy separation:** Participant names (optional, used only for thank-you and deduplication) are posted exclusively to the internal Netlify consent form (`v5-consent-registry`), strictly separated from behavioral payloads (`v5-part1-corridors`, `v5-part2-footprints`), which carry only a crypto-random study ID (`P_XXXXXXXX`; analysis code accepts both `P_XXXXXXXX` and earlier `V5_XXXXXXXX` IDs). Raw responses are never committed or published.
+- **Privacy separation:** Participant names (optional, used only for thank-you and deduplication) are posted exclusively to the internal Netlify consent form (`consent-registry`), strictly separated from behavioral payloads (`part1-corridors`, `part2-footprints`), which carry only a crypto-random study ID (`P_XXXXXXXX`; analysis code accepts both `P_XXXXXXXX` and earlier `V5_XXXXXXXX` IDs). Raw responses are never committed or published.
+
+### Analyzing Netlify exports
+
+Save the two response exports as `part1-corridors.csv` and `part2-footprints.csv` in a private directory. Keep `consent-registry.csv` separate. The analyzer reads the JSON in each response row’s `payload` column and ignores the consent export. It also accepts the existing participant JSON bundles. Use only one copy of each response per analysis.
+
+From the shade-depth repository, run `python survey/analyze_survey_v5.py --input-dir /path/to/exports`. Keep any output file outside the input directory.
 
 ---
 

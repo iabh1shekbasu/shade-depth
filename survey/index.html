@@ -245,16 +245,16 @@
 <div class="mode-banner" id="mode_banner"></div>
 
 <!-- THREE SEPARATE NETLIFY FORMS (NAME STRICTLY SEPARATED FROM ANSWERS) -->
-<form name="v5-consent-registry" method="POST" data-netlify="true" hidden>
-  <input type="hidden" name="form-name" value="v5-consent-registry">
+<form name="consent-registry" method="POST" data-netlify="true" hidden>
+  <input type="hidden" name="form-name" value="consent-registry">
   <input name="participant_id">
   <input name="participant_name">
   <input name="consented_18_plus">
   <input name="timestamp_utc">
 </form>
 
-<form name="v5-part1-corridors" method="POST" data-netlify="true" hidden>
-  <input type="hidden" name="form-name" value="v5-part1-corridors">
+<form name="part1-corridors" method="POST" data-netlify="true" hidden>
+  <input type="hidden" name="form-name" value="part1-corridors">
   <input name="participant_id">
   <input name="version">
   <input name="calibration_status">
@@ -270,8 +270,8 @@
   <textarea name="payload"></textarea>
 </form>
 
-<form name="v5-part2-footprints" method="POST" data-netlify="true" hidden>
-  <input type="hidden" name="form-name" value="v5-part2-footprints">
+<form name="part2-footprints" method="POST" data-netlify="true" hidden>
+  <input type="hidden" name="form-name" value="part2-footprints">
   <input name="participant_id">
   <input name="version">
   <input name="n_trials">
@@ -613,7 +613,7 @@
     $('b_intro').disabled = true;
     try {
       consentName = ($('pname').value || '').trim();
-      const res = await postNetlifyForm('v5-consent-registry', {
+      const res = await postNetlifyForm('consent-registry', {
         participant_id: PARTICIPANT_ID,
         participant_name: consentName || '(not_provided)',
         consented_18_plus: 'true',
@@ -821,7 +821,7 @@
       const box = $('p1_status');
       box.className = 'status-warn';
       box.textContent = 'Saving your Part 1 responses...';
-      const res = await postNetlifyForm('v5-part1-corridors', {
+      const res = await postNetlifyForm('part1-corridors', {
         participant_id: PARTICIPANT_ID,
         version: D1.version,
         calibration_status: p1Data.meta.calibration_status,
@@ -837,7 +837,7 @@
         payload: JSON.stringify(p1Data)
       });
       if (!consentSaved && res.ok) {
-        const cr = await postNetlifyForm('v5-consent-registry', {
+        const cr = await postNetlifyForm('consent-registry', {
           participant_id: PARTICIPANT_ID,
           participant_name: consentName || '(not_provided)',
           consented_18_plus: 'true',
@@ -1045,7 +1045,7 @@
       box.style.display = 'block';
       box.className = 'status-warn';
       box.textContent = 'Saving your Part 2 responses...';
-      const res = await postNetlifyForm('v5-part2-footprints', {
+      const res = await postNetlifyForm('part2-footprints', {
         participant_id: PARTICIPANT_ID,
         version: D2.version,
         n_trials: String(p2Data.trials.length),

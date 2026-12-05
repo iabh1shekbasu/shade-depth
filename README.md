@@ -17,7 +17,7 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square&logo=python&logoColor=white)](environment.yml)
 [![Reproduces on CPU](https://img.shields.io/badge/Reproduces_on_CPU-~30_s-e05a47?style=flat-square)](#reproduce)
 
-[Hugging Face Dataset](https://huggingface.co/datasets/iabhishekbasu/SHADE) · [Project Website](https://abasu.ai/CV8505-Project-Results/) · [Visual Study Guide](https://claude.ai/artifact/8P13pFsxgEfm8GWsms2HLa) · [Teaching Notebooks](notebooks/explain/00_index.ipynb) · [Human Study](https://incandescent-hotteok-387c0c.netlify.app/) · [Experiment Numbering](docs/EXPERIMENT_NUMBERING.md)
+[Hugging Face Dataset](https://huggingface.co/datasets/iabhishekbasu/SHADE) · [Visual Study Guide](https://claude.ai/artifact/8P13pFsxgEfm8GWsms2HLa) · [Teaching Notebooks](notebooks/explain/00_index.ipynb) · [Human Study](https://incandescent-hotteok-387c0c.netlify.app/) · [Experiment Numbering](docs/EXPERIMENT_NUMBERING.md)
 
 </div>
 

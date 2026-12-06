@@ -89,12 +89,17 @@ def save_group(dest, arrays):
         path.replace(dest)
 
 
-def run(wrapper, key, items, out, seed, resume):
+def run(wrapper, key, items, out, seed, resume, rendered=False):
     clip = key in ("exp4", "exp5")
     out.mkdir(parents=True, exist_ok=True)
     corridor_zoe = key == "exp2" and wrapper.spec.key == "zoedepth"
     # Recompute the eight corridor images even on resume to avoid stale postprocessing.
     total = 0
+    if key == "exp4" and wrapper.spec.is_video:
+        # A repeated first frame isolates the video model's own temporal drift.
+        controls = [(name.replace("/light_ref/", "/static/"), [paths[0]] * 16, fx, rots)
+                    for name, paths, fx, rots in items if "/light_ref/" in name]
+        items = list(items) + controls
     for i, group in enumerate(items, 1):
         name, paths, _, rotations = group
         dest = out / (name + ".npz")
@@ -105,7 +110,8 @@ def run(wrapper, key, items, out, seed, resume):
             print(f"{out.name}: {i}/{len(items)} groups", flush=True)
     if not total:
         raise ValueError(f"No predictions requested for {key}")
-    info = dict(wrapper.metadata(), seed=seed, n_frames=total, archive_sha256=HASHES[key])
+    info = dict(wrapper.metadata(), seed=seed, n_frames=total, archive_sha256=None if rendered else HASHES[key],
+                input_source="local render" if rendered else "pinned archive")
     if key == "exp2":
         # Also export the paired format consumed by analyze_exp2.py.
         pairs = {}
@@ -149,12 +155,16 @@ def main():
     p.add_argument("--data-dir", type=Path, default=ROOT / "data/hf-stimuli")
     p.add_argument("--out-dir", type=Path, default=ROOT / "outputs/hf")
     p.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
+    p.add_argument("--rendered", action="store_true", help="Use local rendered folders under --data-dir, without fetching stimuli")
+    p.add_argument("--smoke", action="store_true", help="Allow a single locally rendered scene for integration tests")
     p.add_argument("--core-only", action="store_true", help="Omit the extra Exp 3 lighting sweep")
     p.add_argument("--resume", action="store_true", help="Reuse groups written by a previous identical run")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--download-only", action="store_true")
     mode.add_argument("--plan", action="store_true", help="Show model and input counts without network access")
     args = p.parse_args()
+    if args.smoke and not args.rendered:
+        p.error("--smoke requires --rendered")
     wanted = set(args.models or list_models())
     plan = {}
     for exp in dict.fromkeys(args.experiments):
@@ -172,7 +182,10 @@ def main():
               + ", ".join(keys), flush=True)
         if args.plan:
             continue
-        inputs = {b: validate(fetch(args.data_dir, b), b) for b in bundles}
+        inputs = {}
+        for b in bundles:
+            root = args.data_dir / b if args.rendered else fetch(args.data_dir, b)
+            inputs[b] = validate(root, b, smoke=args.smoke)
         if args.download_only:
             continue
         import torch
@@ -188,7 +201,7 @@ def main():
                 tag = f"{model}_s{seed}" if model in STOCHASTIC else model
                 for b, items in inputs.items():
                     out = args.out_dir / exp / b / tag if b == "sweep" else args.out_dir / exp / tag
-                    run(wrapper, b, items, out, seed, args.resume)
+                    run(wrapper, b, items, out, seed, args.resume, args.rendered)
             del wrapper
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()

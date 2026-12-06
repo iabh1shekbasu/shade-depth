@@ -46,11 +46,11 @@ def make_figure4(results_dir: Path, out_path: Path) -> Path:
     ax2.errorbar(vp, y - 0.18, xerr=[p_lo, p_hi], fmt="none", ecolor="#111111", elinewidth=0.9, capsize=2.2)
     ax2.axvline(0.0, color="#222222", linestyle="--", linewidth=1.0)
     ax2.set_xlabel("Signed False Motion / Real-Motion Gain G (%)", fontsize=9.8)
-    ax2.set_title("(b) Effect of 3 Reference Poles vs. Bare Floor (14/14 Lower)", fontsize=10.8, fontweight="bold")
+    ax2.set_title("(b) Effect of 3 Reference Poles vs. Bare Floor (signed drift)", fontsize=10.8, fontweight="bold")
     ax2.legend(loc="lower right", fontsize=8.5)
     ax2.grid(axis="x", alpha=0.25)
 
-    fig.suptitle("Experiment 4 (H2): Moving Light, Still Ball Under Physically Orbiting Sun (24 Layouts, 14 Models)", fontsize=12, fontweight="bold")
+    fig.suptitle(f"Experiment 4 (H2) • Moving light, still ball • {data['n_layouts']} layouts, {len(models)} models", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160)

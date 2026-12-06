@@ -266,13 +266,13 @@ def _analyze_archive_relief(
         mean_a = 100.0 * float(np.mean([m["camA_flip180"] for m in valid_crop]))
         mean_c = 100.0 * float(np.mean([m["camB_crop_front_vs_back_flip"] for m in valid_crop]))
         mean_b = 100.0 * float(np.mean([m["camB_full_front_vs_back_flip"] for m in valid_crop]))
-        tot_drop = max(mean_a - mean_b, 1e-8)
+        tot_drop = mean_a - mean_b
         rescue_split = {
             "camA_rot180_pct": round(mean_a, 2),
             "camB_crop_upright_front_vs_back_pct": round(mean_c, 2),
             "camB_full_upright_front_vs_back_pct": round(mean_b, 2),
-            "local_oblique_pct": round(100.0 * (mean_a - mean_c) / tot_drop, 1),
-            "horizon_pct": round(100.0 * (mean_c - mean_b) / tot_drop, 1),
+            "local_oblique_pct": round(100.0 * (mean_a - mean_c) / tot_drop, 1) if tot_drop > 0 else None,
+            "horizon_pct": round(100.0 * (mean_c - mean_b) / tot_drop, 1) if tot_drop > 0 else None,
         }
 
     return {
@@ -339,7 +339,7 @@ def _analyze_clean_renders(stim_dir: Path, preds_dir: Path, sphere_dir: Path | N
                     if ck0 in zp.files and ck1 in zp.files:
                         h_gt, w_gt = gt.shape
                         sx, sy = w_gt / 512.0, h_gt / 512.0
-                        x0, y0, x1, y1 = int(round(128 * sx)), int(round(224 * sy)), int(round(384 * sx)), int(round(480 * sy))
+                        x0, y0, x1, y1 = int(round(128 * sx)), int(round(256 * sy)), int(round(384 * sx)), int(round(512 * sy))
                         v0c = _score_one_frame(zp[ck0], mkey, gt[y0:y1, x0:x1], masks["inner"][y0:y1, x0:x1], masks["ring"][y0:y1, x0:x1], 0)
                         v1c = _score_one_frame(zp[ck1], mkey, gt[y0:y1, x0:x1], masks["inner"][y0:y1, x0:x1], masks["ring"][y0:y1, x0:x1], 180)
                         if np.isfinite(v0c) and np.isfinite(v1c):

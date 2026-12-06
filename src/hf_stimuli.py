@@ -104,6 +104,8 @@ def groups(root, key):
         for p in sorted(root.glob("orbit/L*/meta.json")):
             layout = p.parent
             m = meta(layout)
+            # Historical CAMD inference used a 50 degree fallback when metadata
+            # lacked intrinsics, even though the Blender camera was set to 52.
             fallback = m["render"]["W"] / (2 * math.tan(math.radians(m.get("fov_deg", 50)) / 2))
             fx = m.get("camera", {}).get("FX", m.get("fx_px", fallback))
             for version in ("ball", "light_ref", "light_noref"):
@@ -130,11 +132,17 @@ def frames16(folder):
     return [folder / f"f{i:02d}.png" for i in range(16)]
 
 
-def validate(root, key):
+def validate(root, key, smoke=False):
+    if key == "exp5":
+        from src.rendering.factorial_design import verify_layout
+        for path in root.glob("stim/E*/L*/meta.json"):
+            verify_layout(json.loads(path.read_text()), path)
     items = list(groups(root, key))
     n = sum(len(paths) * len(rots) for _, paths, _, rots in items)
-    if n != COUNTS[key] or len({g[0] for g in items}) != len(items):
-        raise ValueError(f"Incomplete or duplicate {key} inputs in {root}: {n} vs {COUNTS[key]}")
+    expected = ({"exp3": 12, "sweep": 576, "exp4": 96, "exp5": 672}.get(key, COUNTS[key])
+                if smoke else COUNTS[key])
+    if n != expected or len({g[0] for g in items}) != len(items):
+        raise ValueError(f"Incomplete or duplicate {key} inputs in {root}: {n} vs {expected}")
     for _, paths, _, _ in items:
         for path in paths:
             if not path.is_file() or path.stat().st_size == 0:

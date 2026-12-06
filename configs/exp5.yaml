@@ -15,11 +15,11 @@ rendering:
   resolution: [512, 384]
   samples: 28
   bg_plate_samples: 64
-  smoke_resolution: [256, 192]
+  smoke_resolution: [512, 384]
   smoke_samples: 8
   n_frames: 16
   n_clips_per_layout: 42
-  smoke_frames: 4
+  smoke_frames: 16
   worlds:
     - E1_kersten_room
     - E2_open_lawn
@@ -31,7 +31,7 @@ rendering:
     E3_open_wood_plank: 12
     E4_granite_cobblestone: 8
   n_layouts: 52
-  velocity_grid: [0.0, 0.2, 0.5, 1.0]
+  visibility_grid: [0.0, 0.2, 0.5, 1.0]
   size_lambda_grid: [-1.0, 0.0, 0.5, 1.0, 1.5]
   core_2x2:
     shadow_absent_v: 0.0

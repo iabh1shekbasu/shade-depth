@@ -4,7 +4,7 @@ All numbers in this document are generated directly from `results/*_final.json`.
 
 ## Hypotheses
 
-- **H1 (Experiments 1 and 2):** Models use cast shadows like people, but some get the effect from shading on the object instead. Evidence: the shadow-off control (`N2`, where Depth Anything models get 43 to 75% of the effect from shading on the ball), confirmed by the fully lit room (`N1`).
+- **H1 (Experiments 1 and 2):** Models use cast shadows like people, but some get the effect from shading on the object instead. Evidence: the shadow-off control (`N2`, where Depth Anything models retain 43 to 75% of the response, potentially through shading or other cues), confirmed by the fully lit room (`N1`).
 - **H2 (Experiments 3 and 4):** Models rely on 2D light-from-above and stationary-light assumptions rather than recovering global scene lighting or separating light motion from object motion.
 - **H3 (Experiment 5):** Models combine cast-shadow and retinal-size cues in the expected directions, with shadow weight depending on the 3D environment.
 
@@ -12,7 +12,7 @@ All numbers in this document are generated directly from `results/*_final.json`.
 
 ## Experiment 1 (H1): Cast Shadows (12 Rooms, 9 Natural Conditions, 11 Models)
 
-Counts: 12 rooms x 9 natural lighting conditions x 5 heights x 5 shadow positions = 2,700 posed PNGs plus 60 empty room backgrounds (512x512, 64 samples). No matched human study.
+Counts: 12 rooms x 9 natural lighting conditions x 5 viewing rays x 5 poses on each ray = 2,700 posed PNGs plus 60 empty room backgrounds (512x512, 64 samples). No matched human study.
 
 | Model | Family | `S1 - N2` [95% CI] | `S1 - N1` | `N2` 1D Slope | `N2` 2P Slope | `S2a` (2 lights) | `S2b` (3 lights) | `S2c` (4 lights) | `S3_hard` | `S3_med` | `S3_soft` |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -57,6 +57,8 @@ Counts: 4 rendered PBR corridors at 768x768 (64 samples), ground-truth depth rat
 Counts: 40 rendered footprints and craters (512x512, 40 samples), 24-direction overhead sweeps (`Cam A`), upright angled views (`Cam B` full 512x512 and upright horizon-free crop 256x256, lit from front `az=0` vs behind `az=180`). Paired with the human study Part 2.
 
 Across the 10 sphere-passing baseline models, mean polarity flip drops from **48.58%** (overhead `Cam A` 180-deg turn; 47.36% upright `az=0` vs `180`) to **21.25%** (upright cropped `Cam B`, no horizon) and **20.50%** (upright full `Cam B`, with horizon): **97.3%** of the rescue comes from local oblique surface tilt and **2.7%** from the horizon.
+
+Each material has left and right footprints plus small, medium and large craters. Rendering every variant as a bump and a dent gives 4 × 5 × 2 = 40 scenes. The footprint transfer test uses models saved after 10,000 steps for Small, 6,000 for Base and 4,500 for Large. The separate SUN397 comparison uses 10,000 steps and three seeds per size. Unequal training durations limit conclusions about the effect of model size on footprints.
 
 ### Footprint and Crater Metrics (18 Checkpoints)
 
@@ -121,6 +123,8 @@ The archived Experiment 4 analysis uses one DepthCrafter measurement series and 
 ---
 
 ## Experiment 5 (H3): Shadow vs Size Factorial (4 Worlds, 52 Layouts, 2,184 Clips, 14 Models)
+
+Each layout contains 20 cue combinations and one fixed-radius, real-motion calibration. Mirroring all 21 gives 42 clips per layout. The ball recedes and rises in the image. At each size trajectory, v controls how strongly the cast shadow appears by blending shadow-off and shadow-on radiance outside the ball. At v = 0 the evaluation restores the empty room or floor outside the ball.
 
 Counts: 52 layouts (`E1` Room: 20, `E2` Lawn: 12, `E3` Wood: 12, `E4` Granite: 8), 42 clips per layout, 16 frames per clip (512x384, 28 samples). All 14 models show `bA > 0` and `bB < 0`; 12 of 14 show significant across-world heterogeneity in `bA` after Holm-Bonferroni correction. No matched human study.
 

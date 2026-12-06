@@ -17,7 +17,7 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776ab?style=flat-square&logo=python&logoColor=white)](environment.yml)
 [![Reproduces on CPU](https://img.shields.io/badge/Reproduces_on_CPU-~30_s-e05a47?style=flat-square)](#reproduce)
 
-[Hugging Face Dataset](https://huggingface.co/datasets/iabhishekbasu/SHADE) · [Visual Study Guide](https://claude.ai/artifact/8P13pFsxgEfm8GWsms2HLa) · [Teaching Notebooks](notebooks/explain/00_index.ipynb) · [Human Study](https://incandescent-hotteok-387c0c.netlify.app/) · [Experiment Numbering](docs/EXPERIMENT_NUMBERING.md)
+[Hugging Face Dataset](https://huggingface.co/datasets/iabhishekbasu/SHADE) · [Visual Study Guide](docs/STUDY_GUIDE.md) · [Teaching Notebooks](notebooks/explain/00_index.ipynb) · [Human Study](https://incandescent-hotteok-387c0c.netlify.app/) · [Experiment Numbering](docs/EXPERIMENT_NUMBERING.md)
 
 </div>
 
@@ -48,28 +48,19 @@ flowchart LR
 
 ### Metric vs. Relative Models and Background-Only Alignment
 
-- **Metric depth models** (`Depth Pro`, `MoGe-2`, `Metric3D v2`, `ZoeDepth`) predict physical distance directly in metres, so we read their eroded-mask median depth without rescaling to ground truth.
+- **Metric depth models** (`Depth Pro`, `MoGe-2`, `Metric3D v2`, `ZoeDepth`) predict physical distance in metres. We use native metres for the corridor ratio and the shadow-versus-size range change. The cast-shadow and moving-light experiments apply background alignment to all depth models.
   For the corridor experiment only, ZoeDepth uses the original study’s direct bicubic resize of its raw depth map. The other experiments use the standard processor postprocessing. The inference script refreshes all eight ZoeDepth corridor predictions even with `--resume` to replace older outputs.
-- **Relative and diffusion models** (`DA-V2`, `DA3`, `DPT-Large`, `Marigold`, `VDA`, `DepthCrafter`) output scale-and-shift-invariant depth or disparity. We fit a single affine map `(a, b)` on **static, untouched background pixels only** (never on the ball or cast shadow) to put every prediction onto the room's metric floor scale.
+- **Relative and diffusion models** (`DA-V2`, `DA3`, `DPT-Large`, `Marigold`, `VDA`, `DepthCrafter`) output scale-and-shift-invariant depth or disparity. We use background pixels to calibrate the depth scale after inference. The corridor fit predicts the reference from the output. The other depth fits predict the output from the reference and invert the fitted relation. The factorial experiment fits one mapping across the whole clip.
 - **Why erode the mask?** Shrinking the ground-truth object mask avoids boundary halo pixels where depth transitions sharply between the ball and the floor behind it.
 
 ### A Concrete Toy Example
 
-Suppose a ball truly sits **4.0 m** from the camera, while its cast shadow lands on the floor **0.3 m** farther back (at **4.3 m**):
+Imagine two matched poses. The shadow offset increases by **0.30 m** between them. In each pose, subtract the ball depth predicted with the shadow off from the depth predicted with the shadow on.
 
-- **Model A** predicts the ball at **4.24 m** (it shifts `+0.24 m` toward the shadow):
+- For Model A, this difference increases by **0.24 m**. Its two-point slope is `0.24 / 0.30 = 0.8`.
+- For Model B, it increases by **0.09 m**. Its slope is `0.09 / 0.30 = 0.3`.
 
-$$
-w_s = \frac{4.24 - 4.00}{0.30} = 0.8
-$$
-
-- **Model B** predicts the ball at **4.09 m** (it shifts `+0.09 m` toward the shadow):
-
-$$
-w_s = \frac{4.09 - 4.00}{0.30} = 0.3
-$$
-
-A slope of `1.0` means the model pulls the ball all the way to the floor depth of its cast shadow; `0.0` means the shadow has no effect. Subtracting the shadow-off control (`N2`) ensures we measure pure cast-shadow pull rather than bounce shading on the ball.
+Model A is more sensitive to the shadow in this example. The actual analysis fits a line with an intercept across all elevated poses in each room. A zero slope difference means the shadow did not change the trend. It could still change the intercept. Neither slope is an accuracy score.
 
 ---
 
@@ -81,7 +72,7 @@ A slope of `1.0` means the model pulls the ball all the way to the floor depth o
 <img src="docs/readme/exp1_shadow_sweep.gif" alt="Side-by-side Experiment 1 animation comparing S1 cast shadow on the left against N2 shadow-off control on the right across five shadow offsets in Room 01 while the ball stays fixed in screen position and size" width="680">
 </div>
 
-We render a suspended matte sphere across **12 Cycles PBR rooms** and **9 natural lighting conditions** (`2,700` posed renders plus `60` empty room backgrounds): single directional key light (`S1`), two to four asymmetric lights (`S2a`, `S2b`, `S2c`), three light angular widths (`S3_hard` 0.5 deg, `S3_med` 10 deg, `S3_soft` 28 deg), an evenly wall-lit room (`N1`), and a shadow-off control (`N2`). Moving the ball along a single camera ray holds its 2D image position and pixel radius constant while varying physical height and floor shadow offset.
+We render a suspended matte sphere across **12 Cycles PBR rooms** and **9 natural lighting conditions** (`2,700` posed renders plus `60` empty room backgrounds): single directional key light (`S1`), two to four asymmetric lights (`S2a`, `S2b`, `S2c`), three light angular widths (`S3_hard` 0.5 deg, `S3_med` 10 deg, `S3_soft` 28 deg), an evenly wall-lit room (`N1`), and a shadow-off control (`N2`). Within each condition the lights stay fixed. We use five camera rays at different image rows. Along each ray the ball starts on the floor, then rises and moves closer at four elevated positions. We shrink its physical radius in proportion to distance so its centre and radius stay fixed in the image. Only the 20 elevated poses per room enter the slope.
 
 ### Why
 
@@ -191,6 +182,8 @@ All 11 models receive RGB alone. Four predict metres directly. For the other sev
 <img src="docs/readme/exp3_footprint_turn.gif" alt="Experiment 3 animation showing an overhead sand footprint rotating smoothly from 0 to 180 degrees on the left (flipping from dent to bump) beside an upright angled view lit from front versus behind on the right" width="560">
 </div>
 
+Each material has left and right footprints plus small, medium and large craters. Rendering every variant as a bump and a dent gives 4 × 5 × 2 = 40 scenes.
+
 We render **40 path-traced 3D footprints and craters** (20 physical bumps and 20 physical dents in sand, plaster, mud, and snow) across **24 directional light azimuths** (15 deg steps at 35 deg elevation) from overhead (`Cam A`) and upright angled views (`Cam B`, both full frame and a horizon-free `256x256` crop), evaluating **18 depth and normal models** alongside a **48-sphere convex sanity check** (`90%` pass threshold). To test whether training fixes the prior, we also run equal-step rotation fine-tuning on `6,141` ordinary SUN397 photos (`400` held-out validation photos, `10,000` steps, `3` seeds) for `DA-V2` Small, Base, and Large.
 
 ### Why
@@ -241,6 +234,8 @@ $$
 | DA-V2-Small | relative | 100.0% | 25.0% / 0.0% | **28.7%** [16.3, 42.5] | 17.5% [7.5, 30.0] | 30.0% [17.5, 45.0] | -4.5 deg (0.95) |
 | DA3-Large | relative | 95.8% | 45.0% / 32.5% | **27.5%** [17.5, 38.8] | 32.5% [17.5, 47.5] | 5.0% [0.0, 12.5] | -96.4 deg (0.26) |
 | **10-Model Mean (sphere-pass base)** | base | >= 90% | n/a | **48.6%** | **21.3%** (97.3% tilt) | **20.5%** (+2.7% horizon) | n/a |
+
+The footprint transfer test uses models saved after 10,000 steps for Small, 6,000 for Base and 4,500 for Large. The separate SUN397 comparison uses 10,000 steps and three seeds per size. Unequal training durations limit conclusions about the effect of model size on footprints.
 
 #### Equal-Step Rotation Fine-Tuning on Ordinary SUN397 Photos (10k steps, 3 seeds, 400 validation photos)
 
@@ -326,11 +321,11 @@ Seven models followed the shadow, four had intervals containing zero, and three 
 <img src="docs/readme/exp5_four_worlds.png" alt="Four Experiment 5 environments side by side: E1 Kersten room, E2 lawn, E3 wood planks, and E4 cobblestones" width="760">
 </div>
 
-Following Kersten et al. (1996), a ball rises across **16 frames** while its cast shadow recedes along the floor at speed `v in {0, 0.2, 0.5, 1}` (suggesting recession) and its retinal size changes at rate `lambda in {-1, 0, 0.5, 1, 1.5}` (positive `lambda` suggests approach). Crossing `4 x 5` conditions plus real-motion calibration across **52 layouts in four 3D worlds** (`E1` Kersten room `20`, `E2` lawn `12`, `E3` wood planks `12`, `E4` cobblestones `8`) yields `2,184` clips (`34,944` frames) across **14 models**.
+Following Kersten et al. (1996), a ball recedes and rises in the image across **16 frames**. We vary shadow visibility `v in {0, 0.2, 0.5, 1}` and the rate of image-size change `lambda in {-1, 0, 0.5, 1, 1.5}` (positive `lambda` suggests approach). Each layout contains 20 cue combinations and one fixed-radius, real-motion calibration. Mirroring all 21 gives 42 clips per layout. The ball recedes and rises in the image. At each size trajectory, v controls how strongly the cast shadow appears by blending shadow-off and shadow-on radiance outside the ball. At v = 0 the evaluation restores the empty room or floor outside the ball. Crossing `4 x 5` conditions plus real-motion calibration across **52 layouts in four 3D worlds** (`E1` Kersten room `20`, `E2` lawn `12`, `E3` wood planks `12`, `E4` cobblestones `8`) yields `2,184` clips (`34,944` frames) across **14 models**.
 
 ### Why
 
-If a model integrates shadow and retinal size with a stable 3D cue-combination rule, shadow weight `b_A` and size weight `b_B` should keep the right signs (`b_A > 0`, `b_B < 0`) and stay consistent when only the floor texture changes across worlds.
+If a model integrates shadow and retinal size with a stable 3D cue-combination rule, shadow weight `b_A` and size weight `b_B` should keep the right signs (`b_A > 0`, `b_B < 0`) and stay consistent across the four environments, which differ in more than floor texture.
 
 ### How We Measure
 
@@ -505,14 +500,14 @@ python scripts/infer_hf.py --device cuda --resume
 
 Use `--download-only` to stage just the stimuli, or select a subset with `--experiments exp4 exp5 --models vda_small`. The runner saves fresh raw predictions and metadata in `outputs/hf/`. Use the CPU workflow above to verify the published tables from saved measurements. The full sweep and clip runs can require substantial GPU time and disk space.
 
-### Level (b): Full Re-Render and Model Inference (Blender 4.3 + GPU)
+### Level (b): Scene Generation and Model Inference (Blender 4.3 + GPU)
 
 Install Blender 4.3 (`bpy==4.3.0`) in a separate Python 3.11 environment so its bundled OpenColorIO/OpenImageIO libraries stay isolated from PyTorch:
 
 ```bash
 conda create -n shade-blender python=3.11 -y
 conda activate shade-blender
-pip install bpy==4.3.0 numpy==1.26.4 scipy==1.14.1 Pillow==13.0.0
+pip install bpy==4.3.0 numpy==1.26.4 scipy==1.14.1 Pillow PyYAML
 ```
 
 Download pretrained checkpoints (and optional SUN397 split by image ID; SUN397 images are never redistributed in this repo), run the 1-scene-per-experiment end-to-end smoke test, or run any full pipeline:
@@ -521,18 +516,23 @@ Download pretrained checkpoints (and optional SUN397 split by image ID; SUN397 i
 python3 scripts/download_models.py --models all
 python3 scripts/download_sun397.py --out data/sun397
 
-# Fast 1-example-per-experiment smoke test (Cycles render + live inference + analysis)
+# Renders Exps 1–4. Exp 5 downloads the multi-GB archive unless SHADE_EXP5_DIR points to extracted exp5.
 BLENDER_PYTHON=/path/to/shade-blender/bin/python ENV_PYTHON=/path/to/shade-depth/bin/python bash scripts/smoke_test.sh
 ```
 
-| Exp | Full Pipeline Command | Hardware | Expected Runtime |
-|---:|---|---|---|
-| 1 | `BLENDER_PYTHON=... ENV_PYTHON=... DEVICE=auto MODELS=all bash scripts/run_exp1.sh` | CPU + 1 GPU | ~45 min render + ~20 min infer |
-| 2 | `BLENDER_PYTHON=... ENV_PYTHON=... DEVICE=auto MODELS=all bash scripts/run_exp2.sh` | CPU + 1 GPU | ~5 min render + ~2 min infer |
-| 3 | `BLENDER_PYTHON=... ENV_PYTHON=... DEVICE=auto MODELS=all bash scripts/run_exp3.sh` | CPU + 1 GPU | ~30 min render + ~25 min infer |
-| 3 (FT) | `python3 scripts/finetune_exp3.py --sun397-dir data/sun397 --out-dir outputs/exp3_ft` | 1 GPU (40+ GB) | ~3 h per size x 3 seeds (10k steps) |
-| 4 | `BLENDER_PYTHON=... ENV_PYTHON=... DEVICE=auto MODELS=all bash scripts/run_exp4.sh` | CPU + 1 GPU | ~20 min render + ~25 min infer |
-| 5 | `BLENDER_PYTHON=... ENV_PYTHON=... DEVICE=auto MODELS=all bash scripts/run_exp5.sh` | CPU + 1 GPU | ~4 h render + ~90 min infer |
+Choose a runner with `BLENDER_PYTHON` and `ENV_PYTHON` set as above. Start with one model, for example `MODELS=da2_small DEVICE=auto bash scripts/run_exp3.sh`. Use a fresh output folder when changing settings.
+
+| Experiment | Runner | What the runner measures |
+|---|---|---|
+| 1 | `bash scripts/run_exp1.sh` | 12 rooms, fixed lights within each condition, 20 elevated poses for each slope |
+| 2 | `bash scripts/run_exp2.sh` | Four paired corridors with size-matched sphere images |
+| 3 | `bash scripts/run_exp3.sh` | 40 reliefs, crop and sphere checks, plus the lighting sweep. Set `CORE_ONLY=1` to skip the sweep. |
+| 4 | `bash scripts/run_exp4.sh` | 24 orbiting-sun layouts, two light conditions and a moving-ball control, each mirrored at inference |
+| 5 | `bash scripts/run_exp5.sh` | 52 released layouts, 42 clips per layout, 16 frames per clip |
+
+**Experiment 5 inputs.** The default runner downloads and verifies the pinned Hugging Face stimuli, then runs fresh inference and scoring. It needs no CAMD access. For optional Cycles re-rendering, the port of the original factorial script requires the original external `svs.py` geometry sampler on `PYTHONPATH` and `EXP5_SEEDS=/path/to/seeds.json` (layout ID to integer seed, e.g. `E1/L00`). These two inputs are not bundled. The renderer checks the light, radius and endpoint ranges against the released layout metadata and rejects mismatches.
+
+Experiments 3–5 share the [inference runner](docs/HF_INFERENCE.md) with the pinned archives. Set `SKIP_RENDER=1 DATA_ROOT=/path/to/extracted` to use existing `exp3`, `sweep`, `exp4` or `exp5` subfolders. Do not mix smoke and full runs. The photographic consistency study is separate. Run `python scripts/finetune_exp3.py --sun397-dir data/sun397 --out-dir outputs/exp3_ft` for that study. The footprint runner fetches the evaluated transfer weights.
 
 ### Repository Layout
 

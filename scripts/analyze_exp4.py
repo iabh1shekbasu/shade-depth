@@ -195,18 +195,19 @@ def main() -> None:
         res = _analyze_clean_renders(stim_dir, meas_dirs[0], keys)
     else:
         models_out: list[dict[str, Any]] = []
-        static_max = 0.0
+        static_max = None
         for mkey in keys:
             spec = MODEL_SPECS[mkey]
             orb = _summarize_archive_mode(stim_dir, meas_dirs, mkey, align="g")
             if orb is None:
                 continue
             if "S_static_mean" in orb and np.isfinite(orb["S_static_mean"]):
-                static_max = max(static_max, abs(orb["S_static_mean"]))
+                static_max = max(static_max or 0.0, abs(orb["S_static_mean"]))
             models_out.append({
                 "key": mkey,
                 "label": spec.label,
                 "family": spec.family,
+                "is_video": spec.is_video,
                 "G": round(float(orb["G"]), 4),
                 "orbit_poles_pct": round(float(orb["A_ref_over_G_pct"]), 2),
                 "orbit_poles_ci": [round(float(x), 2) for x in orb["A_ref_over_G_ci_pct"]],
@@ -219,7 +220,7 @@ def main() -> None:
             "experiment": "exp4_moving_light",
             "hypothesis": "H2",
             "n_layouts": n_lay,
-            "static_drift_max": round(static_max, 5),
+            "static_drift_max": round(static_max, 5) if static_max is not None else None,
             "models": models_out,
         }
 

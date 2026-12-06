@@ -8014,7 +8014,7 @@ Exp 5 clips, masks, and saved per-clip measurements located (4 worlds, 52 layout
 <li><strong>Varied orthogonally (clean 2x2 core inside the 4x5 grid):</strong><ul>
 <li><strong>No cue (<code>v = 0.0, lambda = +0.0</code>):</strong> ball rises with no moving shadow and constant pixel diameter.</li>
 <li><strong>Size only, opposing growth (<code>v = 0.0, lambda = +1.0</code>):</strong> no moving shadow, ball grows in apparent radius across frames (implying approach).</li>
-<li><strong>Shadow only, receding (<code>v = 1.0, lambda = +0.0</code>):</strong> cast shadow slides away at full recession speed while ball diameter stays constant.</li>
+<li><strong>Shadow only, receding (<code>v = 1.0, lambda = +0.0</code>):</strong> cast shadow slides away at full shadow strength while ball diameter stays constant.</li>
 <li><strong>Both cues opposing (<code>v = 1.0, lambda = +1.0</code>):</strong> cast shadow recedes while ball simultaneously grows (direct cue conflict).</li>
 <li><strong>Real 3D ball recession (<code>cal_real</code>):</strong> physical ball genuinely receding in 3D space across the floor (shrinking naturally in perspective with its true physical shadow), used to normalize each model's depth scale.</li>
 </ul>
@@ -8740,7 +8740,7 @@ Because $b_0$ is large and positive, thresholding $\Delta z &gt; 0$ labels even 
 If per-world shadow weights across the Kersten room (<code>E1</code>), open lawn (<code>E2</code>), open wood planks (<code>E3</code>), and granite cobblestones (<code>E4</code>) had shown no significant omnibus variation across the 4 worlds (e.g. 0 or 1 of 14 significant after Holm correction) while maintaining $b_A &gt; 0$ and $b_B &lt; 0$, models would have demonstrated world-invariant 3D cue combination.</p>
 </li>
 <li><p><strong>What is the main limitation of Experiment 5?</strong>
-The shadow velocity grid ($v \in [0, 1]$) tests shadows moving <em>away</em> from the camera (receding) against <em>growing</em> ball size, rather than also testing shadows approaching against shrinking ball size; and world layout counts are slightly unbalanced (<code>20</code> in the Kersten room, <code>12</code> on the open lawn, <code>12</code> on open wood planks, and <code>8</code> on granite cobblestones), which our exact permutation ANOVA accounts for by preserving group sizes.</p>
+The shadow visibility grid ($v \in [0, 1]$) tests shadows moving <em>away</em> from the camera (receding) against <em>growing</em> ball size, rather than also testing shadows approaching against shrinking ball size; and world layout counts are slightly unbalanced (<code>20</code> in the Kersten room, <code>12</code> on the open lawn, <code>12</code> on open wood planks, and <code>8</code> on granite cobblestones), which our exact permutation ANOVA accounts for by preserving group sizes.</p>
 </li>
 <li><p><strong>What would we do next?</strong>
 Run a symmetric approaching-shadow vs shrinking-size grid, add a fifth world with glossy specular reflections, and collect human psychophysics data on matched four-world clips so human across-world invariance can be compared directly against the 12/14 model variation rate.</p>

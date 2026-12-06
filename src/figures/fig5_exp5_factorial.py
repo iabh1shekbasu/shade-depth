@@ -55,7 +55,7 @@ def make_figure5(results_dir: Path, out_path: Path) -> Path:
     ax2.legend(loc="lower right", fontsize=8.5)
     ax2.grid(axis="x", alpha=0.25)
 
-    fig.suptitle("Experiment 5 (H3): Clean 2x2 Factorial Shadow-vs.-Size Cue Combination (52 Layouts, 14 Models)", fontsize=12, fontweight="bold")
+    fig.suptitle(f"Experiment 5 (H3): Shadow and size effects ({data['n_layouts']} layouts, {len(models)} models)", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160)

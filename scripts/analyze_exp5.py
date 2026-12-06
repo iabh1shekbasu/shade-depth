@@ -190,6 +190,8 @@ def main() -> None:
             "by_world_bA": {e: core["per_world"][e]["bA"] for e in WORLD_ORDER if e in core["per_world"]},
         })
 
+    if not raw_records or not max_layouts:
+        raise ValueError("No complete factorial layout passed the real-motion calibration check.")
     holm_across_models(raw_records, coef_names=("bA", "bB", "bAB"), alpha=0.05)
     models_out = []
     for r in raw_records:

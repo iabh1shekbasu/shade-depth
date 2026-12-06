@@ -1,100 +1,144 @@
-"""Experiment 2 Cycles renderer: calibrated 3D corridors with retinal-size-matched spheres."""
-
+"""Experiment 2. Matched retinal sizes in four evaluated corridors."""
 from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
+import time
 from pathlib import Path
 
 import bpy
 import numpy as np
+from mathutils import Vector
 
-from src.config import load_config, set_seed
 from src.rendering import pbr_library as CPL
+from src.config import load_config
+
+W = H = 768
+R_PX = 34.0
+XB = 384.0
+YB_NEAR = 560.0
+YB_FAR = 398.0
+
+CORRIDOR_INDICES = [0, 1, 3, 4]  # oak gallery, travertine courtyard, polished terrazzo hall, concrete loft
 
 
-def render_experiment2(
-    out_dir: Path,
-    cfg: dict,
-    smoke: bool = False,
-    threads: int = 8,
-) -> list[Path]:
-    """Render calibrated PBR corridors containing near and far retinal-size-matched spheres."""
-    set_seed(int(cfg["seed"]))
-    rcfg = cfg["rendering"]
-    width, height = rcfg["smoke_resolution"] if smoke else rcfg["resolution"]
-    samples = int(rcfg["smoke_samples"] if smoke else rcfg["samples"])
-    n_corridors = 1 if smoke else int(rcfg["n_corridors"])
-    shadow_modes = [False, True]  # The paired score always requires both conditions.
+def render_corridors(out_root: Path, samples: int = 64, threads: int = 24, indices=CORRIDOR_INDICES):
+    out_root.mkdir(parents=True, exist_ok=True)
+    summary = []
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    aux_dir = out_dir / "_exr_tmp"
-    rendered: list[Path] = []
+    for idx in indices:
+        preset = dict(CPL.SCENE_PRESETS[idx])
+        # Make corridor extra deep (14m) with strong perspective walls/columns!
+        preset['room_d'] = 14.0
+        preset['room_w'] = 4.6
+        sid = preset['id']
+        sdir = out_root / sid
+        sdir.mkdir(parents=True, exist_ok=True)
+        aux_dir = f'/tmp/cyc_e5_{sid}_{os.getpid()}'
+        os.makedirs(aux_dir, exist_ok=True)
 
-    for c_idx in range(n_corridors):
-        preset = CPL.SCENE_PRESETS[c_idx % len(CPL.SCENE_PRESETS)]
-        scene = CPL.reset_scene(width=width, height=height, samples=samples, threads=threads)
+        scene = CPL.reset_scene(width=W, height=H, samples=samples, threads=threads)
+        CPL.setup_world_sky(scene, outdoor=preset['outdoor'], ambient_strength=preset['ambient'])
         CPL.build_architectural_room(scene, preset, walls_cast_shadow=False)
-        CPL.setup_world_sky(scene, sun_elev_deg=48.0, sun_azim_deg=18.0, outdoor=False, ambient_strength=0.45)
-        CPL.add_directional_sun(scene, "CorridorSun", (0.20, -0.35, 0.90), energy=3.8, angle_deg=3.0)
-        cam = CPL.make_camera(
-            scene,
-            loc=tuple(rcfg["camera_loc"]),
-            look_at=tuple(rcfg["camera_look_at"]),
-            fov_deg=float(rcfg["fov_deg"]),
+        cam = CPL.make_camera(scene, loc=(0.0, 0.0, 1.45), look_at=(0.0, 6.0, 0.45), fov_deg=52.0)
+        cb = CPL.camera_basis(cam, W, H)
+
+        L0 = np.array([0.22, -0.18, 0.96], dtype=np.float64)
+        L0 /= np.linalg.norm(L0)
+        CPL.add_directional_sun(scene, 'FixedSun', dir_to_light=tuple(L0), energy=preset['sun_energy'],
+                                angle_deg=4.5, color=(1.0, 0.97, 0.92))
+
+        # Compute exact floor-contact 3D sphere poses with IDENTICAL retinal radius R_PX!
+        def contact_sphere_pose(yb):
+            d_ray = CPL.pixel_to_ray(cb, XB, yb)
+            cos_f = float(np.dot(d_ray, cb['F']))
+            c_r = cos_f * (R_PX / cb['f'])
+            t_c = float(cb['C'][2] / (-d_ray[2] + c_r))
+            P = cb['C'] + t_c * d_ray
+            r = t_c * c_r
+            z_m = float(np.dot(P - cb['C'], cb['F']))
+            return P, r, z_m
+
+        P_near, r_near, z_near = contact_sphere_pose(YB_NEAR)
+        P_far, r_far, z_far = contact_sphere_pose(YB_FAR)
+
+        # Render empty corridor + exact metric gt_z
+        gt_z, _ = CPL.render_rgb_and_passes(scene, str(sdir / 'empty.png'), aux_dir=aux_dir, need_passes=True)
+
+        # Create both spheres (identical bright neutral coral/terracotta PBR ceramic, pass_index 1 & 2)
+        m_sph = CPL.mat_sphere_pbr('EmmertBall', color=preset['ball_color'], rough=0.30, metallic=0.04)
+        spheres = []
+        for name, P, r, pidx in [('NearBall', P_near, r_near, 1), ('FarBall', P_far, r_far, 2)]:
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=56, ring_count=36, radius=r, location=tuple(P))
+            o = bpy.context.active_object
+            o.name = name
+            bpy.ops.object.shade_smooth()
+            o.pass_index = pidx
+            o.data.materials.append(m_sph)
+            spheres.append(o)
+
+        # 1. Floating / no-shadow condition (exact masks exported here)
+        for o in spheres:
+            o.visible_shadow = False
+        d_ns, oidx = CPL.render_rgb_and_passes(scene, str(sdir / 'sphere_noshadow.png'), aux_dir=aux_dir, need_passes=True)
+        mask_near = ((oidx > 0.5) & (oidx < 1.5)).astype(np.uint8)
+        mask_far = ((oidx > 1.5) & (oidx < 2.5)).astype(np.uint8)
+
+        # 2. Grounded contact-shadow condition (real Cycles contact shadows & AO!)
+        for o in spheres:
+            o.visible_shadow = True
+        CPL.render_rgb_and_passes(scene, str(sdir / 'sphere_shadow.png'), need_passes=False)
+
+        try:
+            os.rmdir(aux_dir)
+        except OSError:
+            pass
+
+        gt_near_med = float(np.nanmedian(d_ns[mask_near > 0]))
+        gt_far_med = float(np.nanmedian(d_ns[mask_far > 0]))
+        r_gt = gt_far_med / gt_near_med
+
+        np.savez_compressed(
+            sdir / 'gt_and_masks.npz',
+            gt_z_empty=np.nan_to_num(gt_z, nan=0.0).astype(np.float32),
+            gt_z_spheres=np.nan_to_num(d_ns, nan=0.0).astype(np.float32),
+            mask_near=mask_near,
+            mask_far=mask_far,
         )
-        cb = CPL.camera_basis(cam, width, height)
+        rec = dict(
+            scene=sid,
+            px_area_near=int(mask_near.sum()),
+            px_area_far=int(mask_far.sum()),
+            px_radius_near=float(math.sqrt(mask_near.sum() / math.pi)),
+            px_radius_far=float(math.sqrt(mask_far.sum() / math.pi)),
+            gt_z_near_m=gt_near_med,
+            gt_z_far_m=gt_far_med,
+            R_GT_emmert=float(r_gt),
+        )
+        with open(sdir / 'meta.json', 'w') as f:
+            json.dump(rec, f, indent=2)
+        summary.append(rec)
+        print(f'[{sid}] R_near={rec["px_radius_near"]:.1f}px R_far={rec["px_radius_far"]:.1f}px | '
+              f'gt_z: {gt_near_med:.2f}m vs {gt_far_med:.2f}m -> R_GT = {r_gt:.3f}', flush=True)
 
-        # Two spheres at 2x depth ratio (3.0 m vs 6.0 m) with 2x physical radii -> matched retinal size.
-        sphere_mat = CPL.mat_sphere_pbr("CorridorSphereMat", color=(0.78, 0.78, 0.80, 1.0), rough=0.35)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=0.22, location=(-0.55, 3.0, 0.22))
-        near_obj = bpy.context.active_object
-        near_obj.name = "NearSphere"
-        near_obj.pass_index = 1
-        near_obj.data.materials.append(sphere_mat)
-
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=0.44, location=(0.95, 6.0, 0.44))
-        far_obj = bpy.context.active_object
-        far_obj.name = "FarSphere"
-        far_obj.pass_index = 2
-        far_obj.data.materials.append(sphere_mat)
-
-        for cast_shadow in shadow_modes:
-            # shadow_off matches Experiment 1 N2: identical room, lighting, and sphere placement with shadows off.
-            near_obj.visible_shadow = cast_shadow
-            far_obj.visible_shadow = cast_shadow
-            tag = "shadow_on" if cast_shadow else "shadow_off"
-            stem = f"corridor{c_idx:02d}_{tag}"
-            png_path = out_dir / f"{stem}.png"
-            depth, oidx = CPL.render_rgb_and_passes(scene, str(png_path), str(aux_dir), need_passes=True)
-            near_mask = oidx == 1
-            far_mask = oidx == 2
-            np.save(out_dir / f"{stem}_gt_depth.npy", depth.astype(np.float32))
-            np.savez_compressed(out_dir / f"{stem}_masks.npz", near=near_mask, far=far_mask)
-            meta = {
-                "experiment": "exp2",
-                "corridor_idx": c_idx,
-                "condition": tag,
-                "contact_shadow": cast_shadow,
-                "r_gt": float(rcfg["ground_truth_depth_ratio_corridors"]),
-                "fx_px": float(cb["f"]),
-            }
-            (out_dir / f"{stem}_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-            rendered.append(png_path)
-    return rendered
+    with open(out_root / 'corridors_gt.json', 'w') as f:
+        json.dump(summary, f, indent=2)
 
 
-def main() -> None:
-    """CLI entry point for Experiment 2 calibrated corridor rendering."""
-    parser = argparse.ArgumentParser(description="Render Experiment 2 (calibrated corridors) in Cycles.")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/exp2.yaml")
-    parser.add_argument("--out", required=True)
+    parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--threads", type=int, default=8)
-    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--smoke", action="store_true", help="First scene/layout with fewer samples")
     args = parser.parse_args()
-    cfg = load_config(args.config)
-    files = render_experiment2(Path(args.out), cfg, smoke=args.smoke, threads=args.threads)
-    print(f"Exp 2 rendered {len(files)} image(s) -> {args.out}")
+    rc = load_config(args.config)["rendering"]
+    samples = int(rc["smoke_samples" if args.smoke else "samples"])
+    args.out.mkdir(parents=True, exist_ok=True)
+    render_corridors(args.out, samples, args.threads,
+                     CORRIDOR_INDICES[:1] if args.smoke else CORRIDOR_INDICES)
 
 
 if __name__ == "__main__":

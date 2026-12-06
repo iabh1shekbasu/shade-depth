@@ -165,9 +165,10 @@ def _infer_exp2(wrapper: Any, stim_dir: Path, out_dir: Path, seed: int) -> int:
             for tag, fname in (("noshadow", "sphere_noshadow.png"), ("shadow", "sphere_shadow.png")):
                 png = sdir / fname
                 if png.exists():
-                    arrays[f"{sdir.name}__{tag}"] = _predict_single(
-                        wrapper, Image.open(png).convert("RGB"), seed=seed, fx_px=fx_px
-                    )
+                    predict = wrapper.predict_corridor if wrapper.spec.key == "zoedepth" else wrapper.predict
+                    with Image.open(png) as im:
+                        arrays[f"{sdir.name}__{tag}"] = np.asarray(
+                            predict(im.convert("RGB"), seed=seed, fx_px=fx_px), dtype=np.float32)
     else:
         for mp in sorted(stim_dir.glob("*_meta.json")):
             meta = json.loads(mp.read_text(encoding="utf-8"))
@@ -229,6 +230,8 @@ def run_inference(
             model_out = out_root / tag
             t0 = time.time()
             n_frames = _INFER_DISPATCH[exp](wrapper, stim_dir, model_out, seed=seed)
+            if not n_frames:
+                raise ValueError("No compatible inputs. Use scripts/infer_hf.py --rendered for the new Exp 3–5 layouts.")
             dt = time.time() - t0
             meta = {
                 **wrapper.metadata(),

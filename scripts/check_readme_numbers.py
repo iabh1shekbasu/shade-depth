@@ -112,6 +112,8 @@ def build_protocol_and_toy_constants() -> dict[str, str]:
         "0.8": "README toy example Model A slope (0.8)",
         "4.09": "README toy example Model B prediction (4.09 m)",
         "0.09": "README toy example Model B shift (+0.09 m)",
+        "6000": "DA-V2-Base footprint transfer checkpoint (da2_base_6k)",
+        "4500": "DA-V2-Large footprint transfer checkpoint (da2_large_4.5k)",
         # Protocol / rendering / survey / software constants
         "0": "Zero anchor / az=0 / v=0",
         "1": "Unit / single / v=1 / lam=1",

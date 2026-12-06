@@ -28,11 +28,11 @@ rendering:
   blender_version: "4.3.0"
   resolution: [512, 512]
   samples: 40
-  smoke_resolution: [256, 256]
+  smoke_resolution: [512, 512]
   smoke_samples: 8
   n_scenes: 40
-  materials: [sand, snow, mud, plaster]
-  shapes: [footprint, crater]
+  materials: [sand, plaster, mud, snow]
+  shapes: [footprint_L, footprint_R, crater_S, crater_M, crater_L]
   polarities: [dent, bump]
   elevations_deg: [35]
   azimuths_deg: [0, 180]
@@ -50,7 +50,7 @@ rendering:
       loc: [0.0, -0.72, 0.34]
       look_at: [0.0, 0.45, 0.14]
       fov_deg: 56.0
-  camB_horizon_free_crop_xyxy: [128, 224, 384, 480]
+  camB_horizon_free_crop_xyxy: [128, 256, 384, 512]
   camB_cropped_resolution: [256, 256]
   sphere_validity_pass_bar: 0.90
 

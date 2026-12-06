@@ -10,7 +10,8 @@ This document summarizes the key methodological choices across Experiments 1 to 
 
 ## Experiment 1: Cast Shadows (H1)
 
-- **Controlled room lighting (9 natural conditions):** 12 architectural rooms path traced at 512x512 (64 samples) across 5 camera rays and 5 heights (`2,700` posed PNGs + `60` empty room backgrounds). Conditions cover single key sun (`S1`), multi-light asymmetric sun rigs (`S2a` two lights, `S2b` three lights, `S2c` four lights), penumbra sharpness (`S3_hard` 0.5 deg, `S3_med` 10 deg, `S3_soft` 28 deg), a 16-panel wrap-around shadow-free room (`N1`), and the pixel-matched shadow-off control (`N2`).
+- **Controlled room lighting (9 natural conditions):** 12 architectural rooms path traced at 512x512 (64 samples) across 5 camera rays and 5 positions per ray (`2,700` posed PNGs + `60` empty room backgrounds). Conditions cover single key sun (`S1`), multi-light asymmetric sun rigs (`S2a` two lights, `S2b` three lights, `S2c` four lights), penumbra sharpness (`S3_hard` 0.5 deg, `S3_med` 10 deg, `S3_soft` 28 deg), a 16-panel wrap-around shadow-free room (`N1`), and the pixel-matched shadow-off control (`N2`).
+- **Fixed light within each condition.** Within each condition the lights stay fixed. We use five camera rays at different image rows. Along each ray the ball starts on the floor, then rises and moves closer at four floating positions. We shrink its physical radius in proportion to distance so its centre and radius stay fixed in the image. Only the 20 floating poses per room enter the slope.
 - **Shadow-off control (`N2`):** Uses the exact `S1` lighting and camera ray with `ball.visible_shadow = False` and composites the `S1` ball interior so ball pixels match `S1` (`0/255` eroded interior difference). Subtracting `N2` isolates pure cast-shadow pull from ball shading; `N1` independently confirms the ranking in 10 of 11 models.
 
 ## Experiment 2: Corridors (H1)
@@ -32,10 +33,10 @@ Experiments 1 and 2 use all 11 baseline image-depth checkpoints. Experiment 3 ad
 
 ## Experiment 3: Light From Above (H2)
 
-- **Natural 3D footprints and craters (`512x512`, 40 samples):** 40 physically displaced reliefs (4 materials x 2 shapes x 2 polarities) rendered from overhead (`Cam A`) and angled (`Cam B`) views, plus upright `256x256` horizon-free crops of `Cam B`.
+- **Natural 3D footprints and craters (`512x512`, 40 samples):** 40 physically displaced reliefs (4 materials x 5 shape variants x 2 polarities) rendered from overhead (`Cam A`) and angled (`Cam B`) views, plus upright `256x256` horizon-free crops of `Cam B`. Each material has left and right footprints plus small, medium and large craters. Rendering every variant as a bump and a dent gives 4 × 5 × 2 = 40 scenes. The crop uses columns 128–383 and rows 256–511, zero-based.
 - **Overhead vs angled protocols:** Overhead images have no natural gravitational up, so 24-direction sweeps and 180-deg image turns are physically natural. Angled views have a fixed ground plane and are evaluated upright only, measuring polarity flips between front light (`az = 0 deg`) and light from behind (`az = 180 deg`). Comparing overhead `Cam A`, upright cropped `Cam B`, and upright full `Cam B` cleanly separates local oblique surface tilt (97.3% of rescue) from the horizon background (2.7%).
 - **Lambertian sphere sanity check:** All 18 checkpoints are screened on 48 Lambertian convex spheres (pass bar >= 90% convex). Models failing this check are flagged and excluded from the rescue-split summary.
-- **Rotation fine-tuning on ordinary SUN397 photos:** `DA-V2-Small`, `DA-V2-Base`, and `DA-V2-Large` are fine-tuned for 10,000 steps (3 seeds, batch 16) on 6,141 ordinary upright and 180-deg rotated SUN397 photos, evaluated on 400 held-out ordinary photos and on the 40 rendered footprints.
+- **Rotation fine-tuning on ordinary SUN397 photos:** `DA-V2-Small`, `DA-V2-Base`, and `DA-V2-Large` are fine-tuned for 10,000 steps (3 seeds, batch 16) on 6,141 ordinary upright and 180-deg rotated SUN397 photos, evaluated on 400 held-out ordinary photos. The footprint transfer test uses models saved after 10,000 steps for Small, 6,000 for Base and 4,500 for Large. The separate SUN397 comparison uses 10,000 steps and three seeds per size. Unequal training durations limit conclusions about the effect of model size on footprints.
 
 ## Experiment 4: Moving Light (H2)
 
@@ -44,7 +45,7 @@ Experiments 1 and 2 use all 11 baseline image-depth checkpoints. Experiment 3 ad
 
 ## Experiment 5: Shadow vs Size (H3)
 
-- **4x5 factorial grid across 4 worlds (`512x384`, 28 samples, 16 frames):** 52 layouts (`E1` 20, `E2` 12, `E3` 12, `E4` 8), 42 clips per layout (`2,184` clips). Core 2x2 orthogonal contrasts estimate shadow main effect `bA`, opposing retinal-size main effect `bB`, and interaction `bAB`, with Holm-Bonferroni correction across all 14 models for across-world heterogeneity.
+- **4x5 factorial grid across 4 worlds (`512x384`, 28 samples, 16 frames):** 52 layouts (`E1` 20, `E2` 12, `E3` 12, `E4` 8), 42 clips per layout (`2,184` clips). Each layout contains 20 cue combinations and one fixed-radius, real-motion calibration. Mirroring all 21 gives 42 clips per layout. The ball recedes and rises in the image. At each size trajectory, v controls how strongly the cast shadow appears by blending shadow-off and shadow-on radiance outside the ball. At v = 0 the evaluation restores the empty room or floor outside the ball. Core 2x2 orthogonal contrasts estimate shadow main effect `bA`, opposing retinal-size main effect `bB`, and interaction `bAB`, with Holm-Bonferroni correction across all 14 models for across-world heterogeneity.
 
 ## Human Study
 

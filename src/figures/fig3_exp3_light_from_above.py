@@ -16,6 +16,26 @@ import numpy as np
 def make_figure3(results_dir: Path, out_path: Path) -> Path:
     """Render Figure 3 from ``results/exp3_light_from_above_final.json``."""
     data = json.loads((results_dir / "exp3_light_from_above_final.json").read_text(encoding="utf-8"))
+    if "sun397_rotation_finetune" not in data:
+        # Fresh relief-only runs have no held-out photo predictions.
+        rows = data["footprint_models"]
+        if not rows:
+            raise ValueError("No relief predictions to plot")
+        fig, ax = plt.subplots(figsize=(10, max(3, len(rows) * 0.48 + 2)))
+        y = np.arange(len(rows))
+        for delta, key, label in [(-0.22, "camA_flip180", "Overhead rotation"),
+                                  (0, "camB_crop_front_vs_back_flip", "Angled crop, relit"),
+                                  (0.22, "camB_full_front_vs_back_flip", "Angled full, relit")]:
+            vals = [float(r[key]) * 100 if r.get(key) is not None else np.nan for r in rows]
+            ax.barh(y + delta, vals, height=.21, label=label)
+        ax.set_yticks(y, [r["label"] for r in rows])
+        ax.set_xlabel("Judgments that reversed (%)")
+        ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=3)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.tight_layout()
+        fig.savefig(out_path)
+        plt.close(fig)
+        return out_path
     azs = np.array(data["azimuths_deg"], dtype=np.float64)
     fp = data["footprint_models"]
     by_m = {m["model"]: m for m in fp}

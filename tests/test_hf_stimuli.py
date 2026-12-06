@@ -86,6 +86,20 @@ class StimulusTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             predict(model, items[0], 0, True)
 
+    def test_orbit_video_control_repeats_first_frame(self):
+        paths = [self.root / f"f{i:02d}.png" for i in range(16)]
+        for i, path in enumerate(paths):
+            Image.new("RGB", (3, 2), (i, 0, 0)).save(path)
+        model = Mock()
+        model.metadata.return_value = {}
+        model.spec.is_video = True
+        model.predict_clip.return_value = np.ones((16, 2, 3))
+        run(model, "exp4", [("L00/light_ref/orig", paths, 525., (0,))], self.root / "out", 0, False)
+        self.assertEqual(model.predict_clip.call_count, 2)
+        self.assertTrue((self.root / "out/L00/static/orig.npz").exists())
+        control = model.predict_clip.call_args.args[0]
+        self.assertEqual([int(frame[0, 0, 0]) for frame in control], [0] * 16)
+
     def test_mirrored_clip_and_zero_shadow_plate(self):
         name = "E1/L00/v0.0_lam+0.0_mir"
         layout = self.meta("stim/E1/L00", {"clips": [{"rel_dir": name, "lam": 0, "mirror": True}]})

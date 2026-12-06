@@ -14,14 +14,14 @@ rendering:
   blender_version: "4.3.0"
   resolution: [512, 384]
   samples: 48
-  smoke_resolution: [256, 192]
+  smoke_resolution: [512, 384]
   smoke_samples: 8
   fov_deg: 52.0
   camera_loc: [0.0, 0.0, 1.40]
   camera_look_at: [0.0, 4.4, 0.25]
   n_layouts: 24
   n_frames: 16
-  smoke_frames: 4
+  smoke_frames: 16
   mode: orbiting_sun
   conditions:
     - light_ref

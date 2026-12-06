@@ -171,7 +171,7 @@ def main() -> None:
         for w, rows in by_env.items():
             if rows:
                 worlds_seen.add(w)
-        core = analyze_exp5_world_heterogeneity(by_env, v_hi=1.0, lam_hi=1.0, n_perm=args.n_perm)
+        core = analyze_exp5_world_heterogeneity(by_env, v_hi=1.0, lam_hi=1.0, n_perm=args.n_perm, seed_off=10)
         pooled = core["pooled"]
         max_layouts = max(max_layouts, int(pooled["n"]))
         raw_records.append({

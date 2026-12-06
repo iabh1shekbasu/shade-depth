@@ -95,7 +95,11 @@ Across the 10 sphere-passing baseline models, mean polarity flip drops from **48
 
 Counts: 24 layouts x 16 frames (512x384, 48 samples), evaluated unmirrored and horizontally mirrored. Signed drift normalized by each model's own real-motion gain `G` (negative = model moves ball opposite to shadow motion). Sign breakdown (95% CI): 7 positive, 4 near zero, 3 negative. Static control drift <= 0.22%. Reference poles lower positive drift in 14/14 models.
 
+**Video models showed lower mean absolute drift with poles.** The exploratory video minus single-frame difference was −10.5 percentage points (95% CI −17.4 to −4.4). We resampled the same 24 layouts for every model 10,000 times, keeping mirror pairs together and recomputing each gain ratio. The interval describes layout variation for these 14 models. It cannot establish that temporal processing caused the difference.
+
 Video vs single-frame comparison: Video models (`n=3`) average **+18.09%** signed (median `+19.27%`, mean abs `20.43%`, range `-3.51%` to `+38.51%`), compared with single-frame models (`n=11`) at **+18.00%** signed (median `-0.34%`, mean abs `30.93%`, range `-24.38%` to `+78.87%`).
+
+The archived Experiment 4 analysis uses one DepthCrafter measurement series and three Marigold seeds. A fresh three-seed DepthCrafter run can give a different estimate.
 
 | Model | Family | Real-Motion Gain `G` | Orbiting Sun + 3 Poles (%) [95% CI] | Bare Floor Orbiting Sun (%) [95% CI] | Sign |
 |---|---|---:|---:|---:|---|

@@ -202,7 +202,11 @@ for ref in e4_ref["models"]:
         abs(round(o_st["A_ref_over_G_pct"], 2) - ref["orbit_poles_pct"]),
         abs(round(o_st["A_noref_over_G_pct"], 2) - ref["orbit_bare_pct"]),
     )
-ok4 = e4_max_diff <= 0.01
+from scripts.build_final_results import build_exp4
+e4_rebuilt, _ = build_exp4(res_dir, data_dir)
+groups_match = e4_rebuilt["video_vs_single_frame"] == e4_ref["video_vs_single_frame"]
+print("Exp 4 group means and paired layout intervals match:", groups_match)
+ok4 = e4_max_diff <= 0.01 and groups_match
 all_pass &= ok4
 print(f"[{'PASS' if ok4 else 'FAIL'}] Exp 4 (H2 Moving light)     : max_abs_diff={e4_max_diff:.6f}")
 
@@ -258,14 +262,20 @@ recs5 = []
 for ref in e5_ref["models"]:
     mk = ref["model"]
     tags = [f"{mk}_s{s}" for s in (0, 1, 2) if (m5_root / "meas" / f"{mk}_s{s}").is_dir()] or [mk]
-    an = analyze_exp5_world_heterogeneity(_avg_seeds([_load_e5_tbl(t, mk) for t in tags]), v_hi=1.0, lam_hi=1.0, n_boot=10000, n_perm=10000, seed_off=0)
+    an = analyze_exp5_world_heterogeneity(_avg_seeds([_load_e5_tbl(t, mk) for t in tags]), v_hi=1.0, lam_hi=1.0, n_boot=10000, n_perm=10000, seed_off=10)
     recs5.append({"model": mk, **an})
 holm_across_models(recs5)
 e5_map = {m["model"]: m for m in e5_ref["models"]}
 e5_max_diff = 0.0
 for r in recs5:
     ref = e5_map[r["model"]]
-    assert r["holm_sig_bA"] == ref["holm_sig_bA"]
+    for effect in ("bA", "bB", "bAB"):
+        for prefix in ("holm_p_", "holm_sig_"):
+            field = prefix + effect
+            if r[field] != ref[field]:
+                raise ValueError(f"{r['model']} {field} differs from published analysis")
+        if r["pooled"][effect + "_ci"] != ref[effect + "_ci"]:
+            raise ValueError(f"{r['model']} {effect} confidence interval differs")
     for k in ("b0", "bA", "bB", "bAB"):
         e5_max_diff = max(e5_max_diff, abs(round(r["pooled"][k], 4) - ref[k]))
     for w in WORLD_ORDER:

@@ -648,6 +648,23 @@ def _exp4_per_version(meta: dict[str, Any], rows_by_run: dict[str, list[dict[str
     }
 
 
+def paired_drift_contrasts(video, single, video_draws, single_draws):
+    """Video minus single-frame drift in percentage points, holding models fixed.
+
+    Rows are models. Each column uses the same layout draw across both groups.
+    Take magnitudes after pooling layouts within each model, before pooling models.
+    """
+    result = {}
+    for key, transform in (("signed", np.asarray), ("absolute", np.abs)):
+        delta = np.mean(transform(video)) - np.mean(transform(single))
+        draws = np.mean(transform(video_draws), axis=0) - np.mean(transform(single_draws), axis=0)
+        result[key] = {
+            "difference_pp": round(float(delta), 2),
+            "ci95_pp": np.percentile(draws, [2.5, 97.5]).round(2).tolist(),
+        }
+    return result
+
+
 def build_exp4(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], float]:
     """Build final Exp 4 (orbiting sun with 3 static reference poles, signed with 95% bootstrap CI)."""
     src = json.loads((results_dir / "exp4_moving_light.json").read_text(encoding="utf-8"))
@@ -672,6 +689,7 @@ def build_exp4(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], floa
     max_diff = 0.0
     vid_signed, img_signed = [], []
     vid_abs, img_abs = [], []
+    vid_draws, img_draws = [], []
 
     for entry in src["models"]:
         k = entry["key"]
@@ -705,6 +723,7 @@ def build_exp4(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], floa
 
         max_diff = max(max_diff, abs(or_ref - float(entry["orbit_ref"])))
         is_video = "Video" in entry["family"]
+        (vid_draws if is_video else img_draws).append(br_ref)
         if is_video:
             vid_signed.append(or_ref)
             vid_abs.append(abs(or_ref))
@@ -746,6 +765,12 @@ def build_exp4(results_dir: Path, data_root: Path) -> tuple[dict[str, Any], floa
         "sign_breakdown": {"positive_ci": n_pos, "near_zero_ci": n_zero, "negative_ci": n_neg},
         "n_models_poles_reduce_positive_drift": n_poles_lower,
         "video_vs_single_frame": {
+            "paired_layout_bootstrap": {
+                "contrast": "video minus single-frame, three poles, fixed models",
+                "n_resamples": len(bidx),
+                "seed": 0,
+                **paired_drift_contrasts(vid_signed, img_signed, vid_draws, img_draws),
+            },
             "n_video": len(vid_signed),
             "video_signed_mean_pct": round(float(np.mean(vid_signed)), 2),
             "video_signed_median_pct": round(float(np.median(vid_signed)), 2),

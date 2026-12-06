@@ -25,7 +25,26 @@
     "single_frame_signed_median_pct": -0.34,
     "single_frame_abs_mean_pct": 30.93,
     "single_frame_min_pct": -24.38,
-    "single_frame_max_pct": 78.87
+    "single_frame_max_pct": 78.87,
+    "paired_layout_bootstrap": {
+      "contrast": "video minus single-frame, three poles, fixed models",
+      "n_resamples": 10000,
+      "seed": 0,
+      "signed": {
+        "difference_pp": 0.09,
+        "ci95_pp": [
+          -7.16,
+          8.03
+        ]
+      },
+      "absolute": {
+        "difference_pp": -10.5,
+        "ci95_pp": [
+          -17.41,
+          -4.37
+        ]
+      }
+    }
   },
   "models": [
     {

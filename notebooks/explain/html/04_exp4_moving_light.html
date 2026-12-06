@@ -7861,8 +7861,8 @@ a.anchor-link {
 </tr>
 <tr>
 <td><strong>Video depth models vs single-frame models</strong></td>
-<td>Video models outperform single-frame models by tracking poles over 16 frames</td>
-<td>Video models show no clear advantage over strong single-frame metric models</td>
+<td>Video models show lower mean absolute drift across the tested models</td>
+<td>Video models have lower mean absolute drift, with wide variation among individual models</td>
 </tr>
 <tr>
 <td><strong>Real ball motion calibration (<code>ball</code>)</strong></td>
@@ -8660,7 +8660,7 @@ Single-frame (n=11): signed mean +18.00%, median -0.34%, mean |x| = 30.93%
 <li><strong>4 models have CIs spanning zero</strong> (<code>VDA-Large -3.5%</code>, <code>Depth Pro -2.2%</code>, <code>DA-V2-Large -1.1%</code>, <code>Metric3D v2 -0.3%</code>).</li>
 <li><strong>3 models show negative reversals</strong> (<code>DA3-Mono-Large -24.4%</code>, <code>DA-V2-Base -22.9%</code>, <code>MoGe-2 -20.2%</code>), moving predicted ball depth opposite to the cast shadow as shading rotates across the sphere.</li>
 </ul>
-<p>Crucial for Hypothesis H2, <strong>video models (<code>n = 3</code>: signed mean <code>+18.1%</code>, median <code>+19.3%</code>, mean absolute drift <code>20.4%</code>) do not reliably outperform single-frame models (<code>n = 11</code>: signed mean <code>+18.0%</code>, median <code>-0.3%</code>, mean absolute drift <code>30.9%</code>)</strong>: single-frame metric models (<code>Metric3D v2 -0.3%</code>, <code>Depth Pro -2.2%</code>) and <code>DA-V2-Large</code> (<code>-1.1%</code>) stay closer to zero than <code>DepthCrafter</code> (<code>+19.3%</code>, $G = 0.486$) and <code>VDA-Small</code> (<code>+38.5%</code>). Reference poles reduce positive drift relative to the bare floor in all 14 models, yet only 4 of 14 models stay near zero overall.</p>
+<p>The ball stayed still, so zero drift is ideal. A model that predicts motion in the wrong direction still makes an error. We therefore take the magnitude of each model’s gain-normalized drift after averaging across layouts, then average those magnitudes across models. The three video models averaged 20.4% versus 30.9% for the eleven single-frame models. Signed means (+18.1% vs. +18.0%) hide cancellation across models. The exploratory video minus single-frame difference was −10.5 percentage points (95% CI −17.4 to −4.4). We resampled the same 24 layouts for every model 10,000 times, keeping mirror pairs together and recomputing each gain ratio. The interval describes layout variation for these 14 models. It cannot establish that temporal processing caused the difference. The archived Experiment 4 analysis uses one DepthCrafter measurement series and three Marigold seeds. A fresh three-seed DepthCrafter run can give a different estimate.</p>
 <hr/>
 <h2 id="10.-VIVA-CHECK:-5-Design-Questions-and-Short-Answers">10. VIVA CHECK: 5 Design Questions and Short Answers<a class="anchor-link" href="#10.-VIVA-CHECK:-5-Design-Questions-and-Short-Answers">¶</a></h2><ol>
 <li><p><strong>Why use an orbiting sun with 3 stationary vertical poles as the Experiment 4 stimulus?</strong>
